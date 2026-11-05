@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "SanusAnkh uses the camera only when you photograph your advance directive or insurance card for the emergency card. The image stays on your device.",
+    "NSPhotoLibraryUsageDescription": "SanusAnkh only uses photos you select yourself, e.g. of your advance directive or insurance card. The image stays on your device."
+  }
+}

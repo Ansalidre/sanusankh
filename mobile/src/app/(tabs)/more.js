@@ -20,6 +20,7 @@ import {
   Save,
   Settings as SettingsIcon,
   ShieldCheck,
+  ShieldPlus,
   Trash2,
   Video,
 } from "lucide-react-native";
@@ -34,10 +35,11 @@ import { TextField } from "@/components/ui/TextField";
 import { useToast } from "@/components/ui/Toast";
 import { LANGUAGES } from "@/data/languages";
 import { confirm } from "@/lib/confirm";
+import { deleteAllDeviceData } from "@/lib/deviceData";
 import { useI18n } from "@/lib/i18n";
 import { cancelMeasurementReminder } from "@/lib/reminders";
 import { deleteReports } from "@/lib/shareReport";
-import { measurementStore, prefs } from "@/lib/storage";
+import { measurementStore, prefs, requestStore } from "@/lib/storage";
 import { colors, TAP } from "@/lib/theme";
 
 const APP_VERSION = Constants.expoConfig?.version ?? "1.0.0";
@@ -92,6 +94,18 @@ export default function More() {
     });
   };
 
+  // Verschickte Anfragen liegen beim Bestatter und (ohne Kontaktdaten) als Vermittlung auf dem Server – das erreicht diese Löschung nicht.
+  const deleteAll = () => {
+    const codes = requestStore.list().map((r) => r.code);
+    const text = [t("settings.deleteAllText"), t("settings.deleteAllRequests"), codes.length ? t("settings.deleteAllCodes", { codes: codes.join(", ") }) : ""]
+      .filter(Boolean)
+      .join("\n\n");
+    confirm(t("settings.deleteAllTitle"), text, t("common.delete"), t("common.cancel"), async () => {
+      await deleteAllDeviceData();
+      toast(t("settings.deletedAll"));
+    });
+  };
+
   return (
     <Screen tab keyboard scrollRef={scrollRef}>
       <SectionHeader level={1} icon={SettingsIcon} title={t("settings.title")} />
@@ -105,6 +119,7 @@ export default function More() {
         <LinkRow to="/transport" icon={Car} label={t("transport.title")} />
         <LinkRow to="/cabinet" icon={BriefcaseMedical} label={t("cabinet.title")} />
         <LinkRow to="/measurements" icon={NotebookPen} label={t("meas.title")} />
+        <LinkRow to="/insurance" icon={ShieldPlus} label={t("ins.title")} />
         <LinkRow to="/care" icon={Leaf} label={t("care.title")} />
       </Card>
 
@@ -172,6 +187,9 @@ export default function More() {
         </View>
         <T>{t("settings.deviceDataText")}</T>
         <Button variant="outline" icon={Trash2} label={t("settings.measDelete")} onPress={deleteMeasurements} />
+        <Button variant="destructive" icon={Trash2} label={t("settings.deleteAll")} onPress={deleteAll} />
+        <Muted size="sm">{t("settings.deleteAllRequests")}</Muted>
+        <Button variant="link" size="sm" label={t("legal.impressum")} onPress={() => router.push("/legal/impressum")} style={styles.start} />
       </Card>
 
       <Card tone={colors.ampel.orange} border="#F0C9A6" style={styles.gap}>
@@ -210,6 +228,7 @@ const styles = StyleSheet.create({
   listTitle: { paddingHorizontal: 10, paddingTop: 6, paddingBottom: 4 },
   linkRow: { minHeight: TAP, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 10, borderRadius: 12 },
   flex: { flex: 1 },
+  start: { alignSelf: "flex-start" },
   titleRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   langGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   langButton: {

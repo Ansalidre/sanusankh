@@ -23,7 +23,8 @@ Vor der Wahl prüfen, ob die Lizenz die gewerbliche Nutzung **und Apps** abdeckt
 | Datenschutzbeauftragter, nur falls einer bestellt ist | Datenschutzerklärung |
 | Zuständige Datenschutz-Aufsichtsbehörde (nach Sitz des Anbieters) | Datenschutzerklärung, Beschwerderecht |
 | Teilnahme an Verbraucherstreitbeilegung: ja/nein | Impressum |
-| Speicherdauer der Vermittlungsdaten (siehe Abschnitt 3), vom Kunden festzulegen. Ohne Provision gibt es keine Abrechnungsunterlagen; Aufbewahrungspflichten werden erst mit einer Provision relevant. | Datenschutzerklärung |
+| Speicherdauer der Vermittlungsdaten (siehe Abschnitt 3), vom Kunden festzulegen. Ohne Provision gibt es keine Abrechnungsunterlagen; Aufbewahrungspflichten werden erst mit einer Provision relevant. **Stand des Codes (05.11.2026):** Es gibt keine automatische Löschung, die Vermittlungsdaten bleiben unbegrenzt in Netlify Blobs. Die Admin-Ansicht kann sie nicht löschen; eine Löschung auf Antrag geht derzeit nur von Hand im Netlify-Blob-Speicher. | Datenschutzerklärung |
+| E-Mail-Adresse für Löschanträge. Die App verweist im Dialog „Alle Daten auf diesem Gerät löschen“ für verschickte Anfragen auf die Kontaktadresse im Impressum. | Impressum |
 
 ## 2. Eingesetzte Dienste
 
@@ -34,7 +35,7 @@ Vor der Wahl prüfen, ob die Lizenz die gewerbliche Nutzung **und Apps** abdeckt
 | **Anthropic** (KI) | Anthropic Ireland, Limited (Vertragspartner für EU-Kunden); Verarbeitung durch Anthropic, PBC, USA | KI-Assistent und Übersetzung von App-Inhalten | Text der Frage, Sprache, gewähltes Land; zu übersetzende App-Texte (keine Personendaten) | Auftragsverarbeiter, Übermittlung in die USA möglich |
 | **OpenStreetMap Foundation** | OSMF, Vereinigtes Königreich | Karten (tile.openstreetmap.org), Suche nach Apotheken und Kliniken (Overpass-API), Ortssuche für Bestatter (Nominatim) | IP-Adresse; Standort-Koordinaten (nur nach Freigabe, nur für die Suche); eingegebener Ort bzw. eingegebene Postleitzahl | eigener Verantwortlicher ([Datenschutzerklärung der OSMF](https://osmfoundation.org/wiki/Privacy_Policy)) |
 | **Apple App Store / Google Play** | Apple Inc. / Google Ireland Ltd. | Bereitstellung und Updates der App | Store-Konto, Download, ggf. Absturzberichte (wenn der Nutzer sie freigibt) | eigene Verantwortliche |
-| **Gerätesicherung** (iCloud-Backup / Android-Sicherung im Google-Konto) | Apple / Google | Sicherung der App-Daten durch das Betriebssystem, nur wenn der Nutzer sie eingeschaltet hat | alle lokal gespeicherten App-Daten: Notfallpass (inkl. Gesundheitsdaten und Foto der Verfügung), Hausapotheke, Vorsorge-Angaben, eigene Anfragen, Messwerte | eigene Verantwortliche; SanusAnkh hat keinen Zugriff (siehe unten „Gerätesicherung“) |
+| **Gerätesicherung** (iCloud-Backup / Android-Sicherung im Google-Konto) | Apple / Google | Sicherung der App-Daten durch das Betriebssystem, nur wenn der Nutzer sie eingeschaltet hat | alle lokal gespeicherten App-Daten: Notfallpass (inkl. Gesundheitsdaten, Foto der Verfügung, Versicherungsangaben und Kartenfotos), Hausapotheke, Vorsorge-Angaben, eigene Anfragen, Messwerte | eigene Verantwortliche; SanusAnkh hat keinen Zugriff (siehe unten „Gerätesicherung“) |
 | **Bestatter, die über die App angefragt werden können** | jeweiliger Bestatter | Bearbeitung der Anfrage | Anfrage-Daten (siehe Brevo), per E-Mail und ggf. Webhook | eigener Verantwortlicher (bei der Zustimmung zur Listung festhalten; mit Provision im Kooperationsvertrag) |
 
 **Ohne Datenübermittlung:**
@@ -61,6 +62,7 @@ Vor der Wahl prüfen, ob die Lizenz die gewerbliche Nutzung **und Apps** abdeckt
 | Warnzeichen, Erste-Hilfe-Themen | feste Liste, Links zu Hilfsorganisationen | – | beim Antippen eines Links: Website der Organisation |
 | Apotheken- und Kliniksuche | nur nach Standortfreigabe | Standort wird nicht gespeichert | Koordinaten → OSM Overpass; Kartenkacheln → OSM |
 | Notfallpass | Angaben inkl. Gesundheitsdaten, Patientenverfügung (Ort, Vollmacht), optional Foto der Verfügung, Bestattungswünsche | **ja** (und ggf. Gerätesicherung) | niemanden; nur wenn der Nutzer selbst „Als Text teilen“ wählt |
+| Meine Versicherung (je Notfallpass-Profil) | gesetzlich/privat, Name der Krankenkasse bzw. Versicherung, Versichertennummer, Tarif (nur privat), Servicetelefon, Notiz; optional Foto der Karte (Vorder- und Rückseite) aus Kamera oder Fotoauswahl | **ja** (und ggf. Gerätesicherung), Fotos im privaten App-Ordner | niemanden. Im Vollbild-Notfallpass und im geteilten Text nur, wenn „Im Vollbild-Notfallpass anzeigen“ eingeschaltet ist (Standard: an), die Notiz nie. Teilen nur per eigenem Klick. |
 | Hausapotheke | Checkliste, Ablaufdaten, lokale Erinnerungen | ja (und ggf. Gerätesicherung) | niemanden |
 | Messwerte-Tagebuch | Blutdruck (systolisch, diastolisch, optional Puls), Blutzucker (Wert, Einheit, optional „nüchtern/nach dem Essen“), Datum, Uhrzeit, Notiz; optional Name für den Ausdruck; optional tägliche lokale Erinnerung | **ja** (und ggf. Gerätesicherung) | niemanden: nicht an Netlify, nicht an die KI. Die App bewertet die Werte nicht. |
 | Messwerte als PDF teilen | PDF entsteht auf dem Gerät (Cache-Ordner, nicht in der Gerätesicherung), wird beim nächsten Export und beim Löschen aller Messwerte entfernt | – | nur an den Empfänger, den der Nutzer selbst im Teilen-Menü des Handys wählt (z. B. E-Mail an die Arztpraxis) |
@@ -72,20 +74,22 @@ Vor der Wahl prüfen, ob die Lizenz die gewerbliche Nutzung **und Apps** abdeckt
 | Anfrage zurückziehen | Code + Geräteschlüssel | – | Netlify (Status „storniert“), E-Mail an den Bestatter über Brevo |
 | Admin-Ansicht (nur Betreiber) | Login mit Passwort | – | technisch notwendiges Sitzungs-Cookie, nur unter `/admin` |
 | Webseite | Impressum, Datenschutz, App-Beschreibung | – | Server-Logs bei Netlify (IP); keine Cookies, keine Skripte, keine externen Schriften |
+| Alle Daten auf diesem Gerät löschen | Einstellungen, mit Rückfrage | löscht Notfallpass-Profile mit Versicherung und allen Fotos, Hausapotheke, Messwerte, PDFs, „Meine Anfragen“, zwischengespeicherte Bestatter-Liste und alle geplanten Erinnerungen; Sprache, Land, Taxi-Nummer bleiben | erreicht weder Server noch Bestatter: Der Dialog sagt das und nennt den Weg über die Kontaktadresse im Impressum; vorhandene Anfrage-Codes werden zum Notieren angezeigt |
 
 **Berechtigungen der App:**
 
 - Standort: nur auf Anfrage, für die Suche.
-- Kamera und Fotos: nur für das Foto der Patientenverfügung; das Bild bleibt in der App.
+- Kamera: nur wenn der Nutzer die Patientenverfügung oder die Versicherungskarte fotografiert. Fotos: über die Fotoauswahl des Systems, ohne Leseberechtigung für die Mediathek. Das Bild wird in den privaten App-Ordner kopiert und bleibt auf dem Gerät.
 - Mitteilungen: Ablauf-Erinnerungen der Hausapotheke und, falls eingeschaltet, die tägliche Erinnerung des Messwerte-Tagebuchs. Beides sind lokale Mitteilungen ohne Server.
 
 **Besondere Kategorien (Art. 9 DSGVO):**
 
 - Der Notfallpass enthält Gesundheitsdaten. Er liegt auf dem Gerät und ggf. in der Gerätesicherung des Nutzers, nicht bei SanusAnkh.
-- Die Werte im Messwerte-Tagebuch sind Gesundheitsdaten. Sie liegen ebenfalls nur auf dem Gerät und ggf. in der Gerätesicherung. Ein PDF geht nur per eigenem Klick an einen selbst gewählten Empfänger. Löschen: in der App unter „Mehr & Einstellungen“ → „Alle Messwerte löschen“, einzelne Einträge beim Bearbeiten.
+- Die Werte im Messwerte-Tagebuch sind Gesundheitsdaten. Sie liegen ebenfalls nur auf dem Gerät und ggf. in der Gerätesicherung. Ein PDF geht nur per eigenem Klick an einen selbst gewählten Empfänger. Löschen: in der App unter „Mehr & Einstellungen“ → „Alle Messwerte löschen“ oder „Alle Daten auf diesem Gerät löschen“, einzelne Einträge beim Bearbeiten.
+- Versicherungsangaben (gesetzlich/privat, Kasse, Versichertennummer, Kartenfotos) gehören im Zusammenhang mit dem Notfallpass zu den Gesundheitsdaten im weiteren Sinn. Sie liegen auf dem Gerät und ggf. in der Gerätesicherung. Löschen: auf der Seite „Meine Versicherung“, mit dem Profil oder über „Alle Daten auf diesem Gerät löschen“.
 - Bestattungswünsche können religiöse Überzeugungen enthalten. Sie gehen nur an den Bestatter, wenn der Nutzer sie selbst an eine Anfrage anhängt. Die Rechtsgrundlage dafür ist die Einwilligung per Checkbox.
 
-**Gerätesicherung:** Die automatische Sicherung von Android und iOS bleibt bewusst eingeschaltet, damit Notfallpass, Hausapotheke und Messwerte beim Handywechsel erhalten bleiben.
+**Gerätesicherung:** Die automatische Sicherung von Android und iOS bleibt bewusst eingeschaltet, damit Notfallpass (mit Versicherungsangaben), Hausapotheke und Messwerte beim Handywechsel erhalten bleiben.
 
 - Android legt die App-Daten in einem privaten Ordner im Google-Konto des Nutzers ab. Ab Android 9 mit Displaysperre sind sie Ende-zu-Ende-verschlüsselt ([Android-Doku „Auto Backup“](https://developer.android.com/identity/data/autobackup)).
 - iOS nimmt die App-Daten in das iCloud-Backup des Nutzers auf, wenn es eingeschaltet ist.

@@ -86,6 +86,29 @@ if (!de.includes('"meas.hint": "Das Tagebuch speichert nur deine Werte. Besprich
   fail("locales/de meas.hint", "fester Hinweis fehlt oder wurde geändert");
 }
 
-console.log(`${codes.size} Länder, ${ids.size} Hausapotheken-Einträge, ${topics} Erste-Hilfe-Themen, ${measTexts} Tagebuch-Texte geprüft.`);
+// --- Meine Versicherung: kein Funktionsname wie „digitale Gesundheitskarte“, keine Jahreszahlen, nur amtliche Links ---
+const FORBIDDEN_NAMES = /\beGK\b|digitale (?:Versicherungs|Gesundheits)karte|digital (?:insurance|health) card/i;
+let insTexts = 0;
+for (const lang of ["de", "en", "tr", "ar", "ru", "uk", "pl", "it", "fr"]) {
+  const src = readFileSync(new URL(`../src/locales/${lang}.js`, import.meta.url), "utf8");
+  for (const m of src.matchAll(/^\s*"((?:ins\.|tile\.insurance)[\w.]*)": "(.*)",\r?$/gm)) {
+    insTexts++;
+    if (FORBIDDEN_NAMES.test(m[2])) fail(`locales/${lang} ${m[1]}`, `nicht erlaubter Begriff: „${m[2].match(FORBIDDEN_NAMES)[0]}“`);
+    if (/\b20\d\d\b/.test(m[2])) fail(`locales/${lang} ${m[1]}`, "keine Jahreszahlen (z. B. ab wann die GesundheitsID die Karte ersetzt)");
+  }
+}
+if (
+  !de.includes(
+    '"ins.hint": "Das ist eine Kopie deiner Angaben für den Notfall. Als Nachweis beim Arzt gilt deine Versicherungskarte oder das, was deine Krankenkasse bzw. Versicherung dafür vorsieht, zum Beispiel die GesundheitsID in ihrer App."',
+  )
+) {
+  fail("locales/de ins.hint", "fester Hinweis fehlt oder wurde geändert");
+}
+const insuranceLib = readFileSync(new URL("../src/lib/insurance.js", import.meta.url), "utf8");
+for (const [url] of insuranceLib.matchAll(/https?:\/\/[^\s"'`]+/g)) {
+  if (!/^https:\/\/(?:gesund\.bund\.de|www\.gematik\.de)\//.test(url)) fail("lib/insurance.js", `Link nur auf gesund.bund.de oder gematik.de: ${url}`);
+}
+
+console.log(`${codes.size} Länder, ${ids.size} Hausapotheken-Einträge, ${topics} Erste-Hilfe-Themen, ${measTexts} Tagebuch-Texte, ${insTexts} Versicherungs-Texte geprüft.`);
 console.log(`${problems} Probleme.`);
 process.exit(problems ? 1 : 0);

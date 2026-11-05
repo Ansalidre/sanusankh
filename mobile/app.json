@@ -74,8 +74,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "SanusAnkh greift nur auf deine Fotos zu, wenn du ein Foto deiner Patientenverfügung zum Notfallpass hinzufügst. Das Bild bleibt auf deinem Gerät.",
-          "cameraPermission": "SanusAnkh nutzt die Kamera nur, wenn du deine Patientenverfügung für den Notfallpass fotografierst. Das Bild bleibt auf deinem Gerät.",
+          "photosPermission": "SanusAnkh nutzt nur Fotos, die du selbst auswählst, z. B. von deiner Patientenverfügung oder Versicherungskarte. Das Bild bleibt auf deinem Gerät.",
+          "cameraPermission": "SanusAnkh nutzt die Kamera nur, wenn du für den Notfallpass deine Patientenverfügung oder Versicherungskarte fotografierst. Das Bild bleibt auf deinem Gerät.",
           "microphonePermission": false
         }
       ],
@@ -86,6 +86,17 @@
           "enableRemoteNotifications": false
         }
       ]
-    ]
+    ],
+    "locales": {
+      "de": "./native-locales/de.json",
+      "en": "./native-locales/en.json",
+      "fr": "./native-locales/fr.json",
+      "it": "./native-locales/it.json",
+      "pl": "./native-locales/pl.json",
+      "ru": "./native-locales/ru.json",
+      "tr": "./native-locales/tr.json",
+      "uk": "./native-locales/uk.json",
+      "ar": "./native-locales/ar.json"
+    }
   }
 }

@@ -1,10 +1,10 @@
 # SanusAnkh – App für iOS und Android
 
-Native App (React Native mit Expo SDK 58 und Expo Router): 112-Schnellzugriff, allgemeine Warnzeichen („Wann 112 anrufen?“), 18 Erste-Hilfe-Themen mit Links zu DRK, Johanniter und Malteser, Notrufnummern je Land, Apotheken- und Kliniksuche, Checkliste Hausapotheke (Verbandsmaterial und Hilfsmittel) mit Ablauf-Erinnerung, Messwerte-Tagebuch (Blutdruck, Blutzucker; Liste, Kurve, PDF), Notfallpass (inkl. Patientenverfügung und Bestattungswünschen), Bereich „Vorsorge“ (Patientenverfügung, Bestatter in der Nähe mit Anfragen bei Kooperations-Bestattern, neutrale Info zur Sterbegeldversicherung) und KI-Assistent für Fragen zur App, zu Anlaufstellen und zur Vorsorge – in 9 Sprachen (DE, EN, TR, AR mit RTL, RU, UK, PL, IT, FR) und für 7 Länder vorbereitet (DE vollständig; AT, CH, IT, FR, TR, PL mit Notrufnummern).
+Native App (React Native mit Expo SDK 58 und Expo Router): 112-Schnellzugriff, allgemeine Warnzeichen („Wann 112 anrufen?“), 18 Erste-Hilfe-Themen mit Links zu DRK, Johanniter und Malteser, Notrufnummern je Land, Apotheken- und Kliniksuche, Checkliste Hausapotheke (Verbandsmaterial und Hilfsmittel) mit Ablauf-Erinnerung, Messwerte-Tagebuch (Blutdruck, Blutzucker; Liste, Kurve, PDF), Notfallpass (inkl. Patientenverfügung, Versicherungsangaben und Bestattungswünschen), „Meine Versicherung“, Bereich „Vorsorge“ (Patientenverfügung, Bestatter in der Nähe mit Anfragen bei Kooperations-Bestattern, neutrale Info zur Sterbegeldversicherung) und KI-Assistent für Fragen zur App, zu Anlaufstellen und zur Vorsorge – in 9 Sprachen (DE, EN, TR, AR mit RTL, RU, UK, PL, IT, FR) und für 7 Länder vorbereitet (DE vollständig; AT, CH, IT, FR, TR, PL mit Notrufnummern).
 
 **Zweckbestimmung:** SanusAnkh ist kein Medizinprodukt. Die App fragt keine Beschwerden ab, wertet keine Eingaben aus, stellt keine Diagnosen, bewertet keine Dringlichkeit und gibt keine Behandlungs- oder Medikamentenempfehlungen. Sie formuliert keine eigenen Erste-Hilfe-Anleitungen, sondern verlinkt anerkannte Hilfsorganisationen. Diese Grenzen gelten auch für den KI-Assistenten (Systemprompt in `../netlify/functions/assistant.mjs`) und für die Store-Texte ([STORE-TEXTE.md](STORE-TEXTE.md)). Neue Funktionen bitte daran messen.
 
-Keine Konten: Notfallpass, Vorsorge-Angaben, Hausapotheke, Messwerte und Einstellungen liegen auf dem Gerät (AsyncStorage, Namespace `sanusankh.v1`; Foto der Verfügung im privaten App-Ordner). Die Gerätesicherung von Android und iOS ist bewusst nicht abgeschaltet: Sie nimmt diese Daten ins Google- bzw. Apple-Konto des Nutzers mit, damit sie beim Handywechsel erhalten bleiben. Die Texte sagen deshalb „auf deinem Gerät, nicht bei SanusAnkh“ statt „nur auf dem Gerät“. Gepflegte Inhalte (Länder, Hausapotheke, Vorsorge-Texte) sind JSON-Dateien in `src/content/`.
+Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapotheke, Messwerte und Einstellungen liegen auf dem Gerät (AsyncStorage, Namespace `sanusankh.v1`; Fotos der Verfügung und der Versicherungskarte im privaten App-Ordner `vorsorge/` bzw. `versicherung/`). „Alle Daten auf diesem Gerät löschen“ in den Einstellungen (`src/lib/deviceData.js`) entfernt alles außer Sprache, Land und Taxi-Nummer. Die Gerätesicherung von Android und iOS ist bewusst nicht abgeschaltet: Sie nimmt diese Daten ins Google- bzw. Apple-Konto des Nutzers mit, damit sie beim Handywechsel erhalten bleiben. Die Texte sagen deshalb „auf deinem Gerät, nicht bei SanusAnkh“ statt „nur auf dem Gerät“. Gepflegte Inhalte (Länder, Hausapotheke, Vorsorge-Texte) sind JSON-Dateien in `src/content/`.
 
 **Messwerte-Tagebuch** (`src/app/measurements/`, Logik in `src/lib/measurements.js`, PDF in `src/lib/measurementReport.js`):
 - Blutdruck und Blutzucker, als Liste, als Kurve über 7, 30 oder 90 Tage und als PDF (`expo-print`, geteilt mit `expo-sharing`), dazu eine optionale tägliche lokale Erinnerung.
@@ -12,6 +12,13 @@ Keine Konten: Notfallpass, Vorsorge-Angaben, Hausapotheke, Messwerte und Einstel
 - PDF-Sprache: Deutsch, bei anderer App-Sprache zweisprachig.
 - **Keine Bewertung (MDR):** keine Grenz- oder Zielwerte, keine Farben je Höhe, keine Durchschnitte und Trends, keine Hinweise zu Medikamenten oder Insulin. Die Eingabebereiche fangen nur Tippfehler ab.
 - `npm run check:content` meldet bewertende Wörter in den deutschen `meas.*`-Texten.
+
+**Meine Versicherung** (`src/app/insurance/`, Felder in `src/components/InsuranceFields.js`, Logik in `src/lib/insurance.js`):
+- Die Angaben gehören zum jeweiligen Notfallpass-Profil (`profile.insurance`) und sind dort auch als Abschnitt bearbeitbar. Die Kachel öffnet das als „Das bin ich“ markierte bzw. erste Profil, mit Umschalter.
+- Kasse von einem anderen Profil übernehmen (Art, Name, Servicetelefon), z. B. für familienversicherte Kinder; die Versichertennummer bleibt eigen.
+- Im Vollbild-Notfallpass sichtbar, wenn „Im Vollbild-Notfallpass anzeigen“ an ist; die Notiz nie.
+- Fester Hinweis: nur eine Kopie für den Notfall. Kein Funktionsname wie „digitale Gesundheitskarte“ oder „eGK“, keine Jahreszahlen zur GesundheitsID, Links nur auf gesund.bund.de und gematik. `npm run check:content` prüft das.
+- Begründungstexte für Kamera und Fotos (iOS) in `app.json` und `native-locales/` (9 Sprachen). Die Fotoauswahl braucht keine Berechtigung.
 
 **Sprache ≠ Land:** Die Sprache steuert nur die Texte. Das Land (Einstellung „Land“, beim ersten Start mit Vorschlag aus der Geräteregion abgefragt) steuert Notrufnummern, Kacheln und länderspezifische Inhalte. Der 112-Knopf funktioniert in allen Ländern.
 
@@ -145,6 +152,7 @@ src/app/                     Bildschirme (Expo Router)
   guide/[slug]  profile/…    Erste-Hilfe-Thema mit Links, Notfallpass anlegen/bearbeiten/Vollbild
   cabinet                    Hausapotheke (Checkliste)
   measurements/              Messwerte-Tagebuch: index (Liste, Kurve, PDF, Erinnerung), edit (Eintrag anlegen/bearbeiten)
+  insurance/                 Meine Versicherung: index (Anzeige je Profil, GesundheitsID), edit (Angaben bearbeiten)
   care/                      Vorsorge: index, directive, funeral, partner/[id], request, sent, requests, insurance
   numbers, pharmacy, telemedicine, transport, hospitals, legal/[page]
 src/components/              Screen, AppHeader, EmergencyCallButton, SourceLinks, CountryPicker, CareInfo, Such- und Formular-Bausteine
@@ -153,5 +161,5 @@ src/content/                 gepflegte Inhalte als JSON: countries, medicineCabi
 src/data/                    Sprachkonfiguration (languages.js), Warnzeichen, Erste-Hilfe-Themen
 src/locales/                 eine Datei pro Sprache (de, en, tr, ar, ru, uk, pl, it, fr)
 src/lib/                     i18n (Sprache + Land), content, storage, api, ai, partners, geo, links, reminders, scans, theme,
-                             measurements, measurementReport, shareReport, confirm
+                             measurements, measurementReport, shareReport, confirm, insurance, deviceData
 ```

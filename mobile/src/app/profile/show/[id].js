@@ -8,6 +8,7 @@ import NotFound from "@/components/NotFound";
 import { Icon } from "@/components/ui/Icon";
 import { T } from "@/components/ui/Text";
 import { useI18n } from "@/lib/i18n";
+import { hasInsurance, insuranceOf } from "@/lib/insurance";
 import { useCall } from "@/lib/links";
 import { profiles } from "@/lib/storage";
 import { colors } from "@/lib/theme";
@@ -66,6 +67,12 @@ export default function EmergencyPassView() {
   const p = profiles.get(id);
   const close = () => (router.canGoBack() ? router.back() : router.replace("/pass"));
   const hasCare = Boolean(p && (p.directive || p.proxyName || p.proxyPhone));
+  // Versicherung nur, wenn im Profil freigegeben – die Notiz nie.
+  const ins = insuranceOf(p);
+  const showIns = Boolean(p) && ins.showInPass && hasInsurance({ ...ins, note: "" });
+  const insLine = [ins.type && t(`ins.type.${ins.type}`), ins.provider, ins.number && `${t("ins.number")} ${ins.number}`, ins.plan && `${t("ins.planShort")} ${ins.plan}`, ins.phone]
+    .filter(Boolean)
+    .join(" · ");
 
   // Teilen nur auf ausdrücklichen Wunsch – Bestattungswünsche nur, wenn freigegeben.
   const share = () => {
@@ -78,6 +85,7 @@ export default function EmergencyPassView() {
       p.medications && `${t("pass.medications")}: ${lines(p.medications).join(", ")}`,
       p.doctorName && `${t("pass.doctor")}: ${p.doctorName} ${p.doctorPhone || ""}`.trim(),
       ...(p.contacts || []).map((c) => `${t("pass.contacts")}: ${[c.name, c.relation, c.phone].filter(Boolean).join(" · ")}`),
+      showIns && insLine && `${t("ins.section")}: ${insLine}`,
       p.directive && `${t("pass.directive")}: ${p.directive === "yes" ? t("common.yes") : t("common.no")}`,
       p.directive === "yes" && p.directiveLocation && `${t("pass.directiveLocation")}: ${p.directiveLocation}`,
       (p.proxyName || p.proxyPhone) && `${t("pass.proxyName")}: ${[p.proxyName, p.proxyPhone].filter(Boolean).join(" · ")}`,
@@ -164,6 +172,37 @@ export default function EmergencyPassView() {
             </T>
           )}
         </View>
+
+        {showIns && (
+          <View style={styles.block}>
+            <T weight="bold" size="lg" color={GREY} accessibilityRole="header">
+              {t("ins.section").toLocaleUpperCase(lang)}
+            </T>
+            {ins.type ? (
+              <T weight="semibold" size="xl" color={BLACK}>
+                {t(`ins.type.${ins.type}`)}
+              </T>
+            ) : null}
+            {ins.provider ? (
+              <T weight="bold" size="2xl" color={BLACK}>
+                {ins.provider}
+              </T>
+            ) : null}
+            {ins.number ? (
+              <T weight="semibold" size="xl" color={BLACK}>
+                {`${t("ins.number")}: `}
+                <T ltr weight="bold" size="xl" color={BLACK} selectable>
+                  {ins.number}
+                </T>
+              </T>
+            ) : null}
+            {ins.plan ? <T weight="semibold" size="xl" color={BLACK}>{`${t("ins.planShort")}: ${ins.plan}`}</T> : null}
+            {ins.phone ? <CallButton number={ins.phone} color={BLACK} /> : null}
+            {[ins.cardFront, ins.cardBack].filter(Boolean).map((uri, i) => (
+              <Image key={uri} source={{ uri }} style={styles.scan} resizeMode="contain" accessibilityLabel={t(i === 0 && ins.cardFront ? "ins.front" : "ins.back")} />
+            ))}
+          </View>
+        )}
 
         {hasCare && (
           <View style={styles.block}>

@@ -72,7 +72,8 @@ export const profiles = {
     const index = list.findIndex((p) => p.id === entry.id);
     if (index >= 0) list[index] = entry;
     else list.push({ ...entry, createdAt: now });
-    write("profiles", list);
+    // Nur ein Profil kann als „ich“ markiert sein.
+    write("profiles", entry.isSelf ? list.map((p) => (p.id === entry.id || !p.isSelf ? p : { ...p, isSelf: false })) : list);
     return entry;
   },
   remove(id) {
@@ -80,6 +81,9 @@ export const profiles = {
       "profiles",
       profiles.list().filter((p) => p.id !== id),
     );
+  },
+  clear() {
+    write("profiles", []);
   },
 };
 
@@ -94,6 +98,9 @@ export const cabinetStore = {
     const next = { ...all, [id]: { ...all[id], ...patch } };
     write("cabinet", next);
     return next;
+  },
+  clear() {
+    write("cabinet", {});
   },
 };
 
@@ -155,6 +162,9 @@ export const partnerCache = {
     write("partners", { ...read("partners", {}), [country]: entry });
     return entry;
   },
+  clear() {
+    write("partners", {});
+  },
 };
 
 /**
@@ -184,5 +194,8 @@ export const requestStore = {
       "requests",
       requestStore.list().filter((r) => r.code !== code),
     );
+  },
+  clear() {
+    write("requests", []);
   },
 };

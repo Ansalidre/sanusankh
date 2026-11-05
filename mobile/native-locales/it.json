@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "SanusAnkh usa la fotocamera solo quando fotografi le tue disposizioni anticipate o la tessera assicurativa per la tessera di emergenza. L'immagine resta sul tuo dispositivo.",
+    "NSPhotoLibraryUsageDescription": "SanusAnkh usa solo le foto che scegli tu, ad es. delle disposizioni anticipate o della tessera assicurativa. L'immagine resta sul tuo dispositivo."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "SanusAnkh używa aparatu tylko wtedy, gdy fotografujesz oświadczenie pro futuro lub kartę ubezpieczenia do karty ratunkowej. Zdjęcie pozostaje na twoim urządzeniu.",
+    "NSPhotoLibraryUsageDescription": "SanusAnkh używa tylko zdjęć wybranych przez ciebie, np. oświadczenia pro futuro lub karty ubezpieczenia. Zdjęcie pozostaje na twoim urządzeniu."
+  }
+}

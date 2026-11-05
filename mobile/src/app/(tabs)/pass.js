@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { H2, Muted } from "@/components/ui/Text";
 import { useI18n } from "@/lib/i18n";
+import { profileScans } from "@/lib/insurance";
 import { deleteScan } from "@/lib/scans";
 import { profiles } from "@/lib/storage";
 import { formatDate } from "@/lib/utils";
@@ -32,7 +33,7 @@ export default function EmergencyPass() {
         text: t("common.delete"),
         style: "destructive",
         onPress: () => {
-          deleteScan(profile.directiveScan);
+          profileScans(profile).forEach(deleteScan);
           profiles.remove(profile.id);
           setList(profiles.list());
         },
@@ -58,7 +59,7 @@ export default function EmergencyPass() {
               <View>
                 <H2>{p.name}</H2>
                 <Muted size="sm">
-                  {[p.birthDate && t("pass.born", { date: formatDate(p.birthDate, lang) }), p.bloodType && `${t("pass.blood")}: ${p.bloodType}`]
+                  {[p.isSelf && t("pass.selfBadge"), p.birthDate && t("pass.born", { date: formatDate(p.birthDate, lang) }), p.bloodType && `${t("pass.blood")}: ${p.bloodType}`]
                     .filter(Boolean)
                     .join(" · ")}
                 </Muted>

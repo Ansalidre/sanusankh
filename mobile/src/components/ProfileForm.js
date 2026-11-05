@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Alert, Image, StyleSheet, View } from "react-native";
 import { Camera, Image as ImageIcon, Plus, Save, Trash2 } from "lucide-react-native";
 import { DateField } from "@/components/DateField";
+import InsuranceFields from "@/components/InsuranceFields";
 import LegalNote from "@/components/LegalNote";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -10,13 +11,16 @@ import { SelectField } from "@/components/ui/SelectField";
 import { H2, Muted, T } from "@/components/ui/Text";
 import { TextField } from "@/components/ui/TextField";
 import { useI18n } from "@/lib/i18n";
-import { deleteScan, pickScan } from "@/lib/scans";
+import { EMPTY_INSURANCE, normalizeInsurance, profileScans } from "@/lib/insurance";
+import { deleteScan, deleteUnusedScans, pickScan } from "@/lib/scans";
 
 const BLOOD_TYPES = ["0+", "0−", "A+", "A−", "B+", "B−", "AB+", "AB−"];
 const UNKNOWN = "unknown";
 
 const EMPTY_PROFILE = {
   name: "",
+  isSelf: false, // „Das bin ich“ – öffnet sich unter „Meine Versicherung“
+  insurance: EMPTY_INSURANCE, // lib/insurance.js
   birthDate: "",
   bloodType: "",
   conditions: "",
@@ -46,6 +50,7 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
     ...EMPTY_PROFILE,
     ...initial,
     contacts: initial?.contacts?.length ? initial.contacts : EMPTY_PROFILE.contacts,
+    insurance: { ...EMPTY_INSURANCE, ...initial?.insurance },
   }));
   const [error, setError] = useState("");
 
@@ -80,15 +85,19 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
     }
     // Nicht mehr verwendete Bildkopien entfernen (ersetzt, gelöscht oder Verfügung auf „nein“ gesetzt)
     const scan = profile.directive === "yes" ? profile.directiveScan : "";
-    for (const uri of new Set([initial?.directiveScan, profile.directiveScan])) {
-      if (uri && uri !== scan) deleteScan(uri);
-    }
+    const next = { ...profile, directiveScan: scan, insurance: normalizeInsurance(profile.insurance) };
+    deleteUnusedScans([...profileScans(initial), ...profileScans(profile)], profileScans(next));
     onSubmit({
-      ...profile,
-      directiveScan: scan,
+      ...next,
       name: profile.name.trim(),
       contacts: profile.contacts.filter((c) => c.name.trim() || c.phone.trim()),
     });
+  };
+
+  // Abbrechen: neu gewählte, nicht gespeicherte Fotos wieder entfernen.
+  const cancel = () => {
+    deleteUnusedScans(profileScans(profile), profileScans(initial));
+    onCancel();
   };
 
   return (
@@ -105,6 +114,8 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
         textContentType="name"
         error={error || undefined}
       />
+
+      <CheckRow checked={profile.isSelf} onChange={set("isSelf")} label={t("pass.self")} hint={t("pass.selfHint")} />
 
       <DateField label={t("pass.birth")} value={profile.birthDate} onChange={set("birthDate")} />
 
@@ -147,6 +158,11 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
           </Card>
         ))}
         <Button variant="outline" icon={Plus} label={t("pass.addContact")} onPress={addContact} />
+      </View>
+
+      <View style={styles.contacts}>
+        <H2>{t("ins.section")}</H2>
+        <InsuranceFields value={profile.insurance} onChange={set("insurance")} profileId={initial?.id} saved={initial?.insurance} />
       </View>
 
       <View style={styles.contacts}>
@@ -216,7 +232,7 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
 
       <View style={styles.actions}>
         <Button size="lg" icon={Save} label={t("common.save")} onPress={submit} />
-        <Button size="lg" variant="outline" label={t("common.cancel")} onPress={onCancel} />
+        <Button size="lg" variant="outline" label={t("common.cancel")} onPress={cancel} />
       </View>
     </View>
   );

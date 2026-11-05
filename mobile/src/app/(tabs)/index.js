@@ -13,6 +13,7 @@ import {
   NotebookPen,
   Pill,
   ShieldCheck,
+  ShieldPlus,
   Stethoscope,
   Video,
 } from "lucide-react-native";
@@ -68,6 +69,7 @@ export default function Home() {
     { icon: Video, title: t("tile.tele"), subtitle: t("tile.teleSub"), onPress: () => router.push("/telemedicine") },
     { icon: Car, title: t("tile.transport"), subtitle: t("tile.transportSub"), onPress: () => router.push("/transport") },
     { icon: IdCard, title: t("tile.pass"), subtitle: t("tile.passSub"), onPress: () => router.navigate("/pass") },
+    { icon: ShieldPlus, title: t("tile.insurance"), subtitle: t("tile.insuranceSub"), onPress: () => router.push("/insurance") },
     { icon: Hospital, title: t("tile.hospital"), subtitle: t("tile.hospitalSub"), onPress: () => router.push("/hospitals") },
   ].filter(Boolean);
 

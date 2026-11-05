@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "SanusAnkh nutzt die Kamera nur, wenn du für den Notfallpass deine Patientenverfügung oder Versicherungskarte fotografierst. Das Bild bleibt auf deinem Gerät.",
+    "NSPhotoLibraryUsageDescription": "SanusAnkh nutzt nur Fotos, die du selbst auswählst, z. B. von deiner Patientenverfügung oder Versicherungskarte. Das Bild bleibt auf deinem Gerät."
+  }
+}

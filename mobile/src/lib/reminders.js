@@ -90,6 +90,12 @@ export async function scheduleMeasurementReminder({ time, title, body }) {
   }
 }
 
+/** Entfernt alle geplanten Erinnerungen der App (Hausapotheke und Messwerte). */
+export async function cancelAllReminders() {
+  if (!supported) return;
+  await Notifications.cancelAllScheduledNotificationsAsync().catch(() => {});
+}
+
 /** "expired" | "soon" | null für ein Ablaufdatum (YYYY-MM-DD). */
 export function expiryState(expires, today = new Date()) {
   if (!expires) return null;
