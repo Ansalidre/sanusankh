@@ -5,11 +5,12 @@
 import { cancelAllReminders } from "@/lib/reminders";
 import { deleteAllScans } from "@/lib/scans";
 import { deleteReports } from "@/lib/shareReport";
-import { cabinetStore, measurementStore, partnerCache, profiles, requestStore } from "@/lib/storage";
+import { cabinetOwnStore, cabinetStore, measurementStore, partnerCache, profiles, requestStore } from "@/lib/storage";
 
 export async function deleteAllDeviceData() {
   profiles.clear();
   cabinetStore.clear();
+  cabinetOwnStore.clear();
   measurementStore.clear();
   requestStore.clear();
   partnerCache.clear();

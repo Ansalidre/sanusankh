@@ -4,6 +4,7 @@ import { router, useFocusEffect } from "expo-router";
 import { IdCard, Maximize2, Pencil, Plus, Trash2 } from "lucide-react-native";
 import IconBubble from "@/components/IconBubble";
 import LegalNote from "@/components/LegalNote";
+import { RoleTag } from "@/components/Roles";
 import Screen from "@/components/Screen";
 import SectionHeader from "@/components/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -56,10 +57,11 @@ export default function EmergencyPass() {
         <>
           {list.map((p) => (
             <Card key={p.id} style={styles.item}>
+              <RoleTag profile={p} list={list} />
               <View>
                 <H2>{p.name}</H2>
                 <Muted size="sm">
-                  {[p.isSelf && t("pass.selfBadge"), p.birthDate && t("pass.born", { date: formatDate(p.birthDate, lang) }), p.bloodType && `${t("pass.blood")}: ${p.bloodType}`]
+                  {[p.birthDate && t("pass.born", { date: formatDate(p.birthDate, lang) }), p.bloodType && `${t("pass.blood")}: ${p.bloodType}`]
                     .filter(Boolean)
                     .join(" · ")}
                 </Muted>

@@ -28,6 +28,10 @@ Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapot
 
 **Datumsfelder** (`src/components/DateField.js`, Grenzen in `src/lib/dateLimits.js`): jede Art (`birth`, `past`, `expiry`, `upcoming`) hat ein Mindest- und Höchstdatum. Ohne Mindestdatum begrenzt der Android-Wähler bei gesetztem Höchstdatum auf 1970. Beim Geburtsdatum öffnet Android direkt die Jahresliste.
 
+**Rollen der Profile** (`src/lib/roles.js`, Auswahl in `src/components/Roles.js`): `role` ist `self` (höchstens eins, wird beim Speichern eines neuen „Ich“ zu `other`), `partner`, `child` (in der Übersicht durchnummeriert) oder `other`. Reihenfolge immer Ich, Partner, Kinder, weitere Personen. Ältere Profile ohne Rolle: das als „ich“ markierte bzw. erste wird `self`, die übrigen `other` (`migrateRoles` in `profiles.list()`). Die Kasse übernehmen können Kinder von Ich/Partner und Partner gegenseitig (`insuranceSources`).
+
+**Hausapotheke, eigene Einträge** (`src/lib/cabinet.js`, Speicher `cabinetOwn`, Fotos im Ordner `hausapotheke`): nur Freitext (Name, Menge oder Notiz), Ablaufdatum, bis 2 Fotos. Keine Vorschläge, Kategorien oder Anwendungshinweise (MDR), nie an die KI-Übersetzung. Erinnerungen wie bei der Checkliste, aber ohne den Namen im Mitteilungstext.
+
 Tests: `npm test` (`scripts/test-logic.mjs`, läuft auch in `npm run check`).
 
 **Sprache ≠ Land:** Die Sprache steuert nur die Texte. Das Land (Einstellung „Land“, beim ersten Start mit Vorschlag aus der Geräteregion abgefragt) steuert Notrufnummern, Kacheln und länderspezifische Inhalte. Der 112-Knopf funktioniert in allen Ländern.
@@ -160,7 +164,7 @@ scripts/                     check-i18n.mjs, check-content.mjs
 src/app/                     Bildschirme (Expo Router)
   (tabs)/                    index, emergency (Warnzeichen), guides (Erste-Hilfe-Themen), pass, more
   guide/[slug]  profile/…    Erste-Hilfe-Thema mit Links, Notfallpass anlegen/bearbeiten/Vollbild
-  cabinet                    Hausapotheke (Checkliste)
+  cabinet/                   Hausapotheke: index (Checkliste und eigene Einträge), edit (eigenen Eintrag anlegen/bearbeiten)
   measurements/              Messwerte-Tagebuch: index (Liste, Kurve, PDF, Erinnerung), edit (Eintrag anlegen/bearbeiten)
   insurance/                 Meine Versicherung: index (Anzeige je Profil, GesundheitsID), edit (Angaben bearbeiten)
   care/                      Vorsorge: index, directive, funeral, partner/[id], request, sent, requests, insurance
@@ -171,5 +175,5 @@ src/content/                 gepflegte Inhalte als JSON: countries, medicineCabi
 src/data/                    Sprachkonfiguration (languages.js), Warnzeichen, Erste-Hilfe-Themen
 src/locales/                 eine Datei pro Sprache (de, en, tr, ar, ru, uk, pl, it, fr)
 src/lib/                     i18n (Sprache + Land), content, storage, api, ai, partners, geo, links, reminders, scans, theme,
-                             measurements, measurementReport, shareReport, confirm, insurance, deviceData
+                             measurements, measurementReport, shareReport, confirm, insurance, deviceData, roles, cabinet, documents
 ```

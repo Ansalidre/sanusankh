@@ -1,5 +1,7 @@
+import { useLocalSearchParams } from "expo-router";
 import ProfileEditor from "@/components/ProfileEditor";
 
 export default function NewProfile() {
-  return <ProfileEditor />;
+  const { role } = useLocalSearchParams();
+  return <ProfileEditor role={role} />;
 }

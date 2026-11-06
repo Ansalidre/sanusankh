@@ -4,10 +4,10 @@ import { Icon } from "@/components/ui/Icon";
 import { T } from "@/components/ui/Text";
 import { colors } from "@/lib/theme";
 
-/** Farbiger Hinweis (Standard: orange Warnung). */
-export default function Notice({ children, tone = colors.ampel.orange, icon = TriangleAlert, size = "base", weight = "regular" }) {
+/** Farbiger Hinweis (Standard: orange Warnung). `alert={false}` für feste Erklärtexte, die Screenreader nicht ansagen sollen. */
+export default function Notice({ children, tone = colors.ampel.orange, icon = TriangleAlert, size = "base", weight = "regular", alert = true }) {
   return (
-    <View style={[styles.box, { backgroundColor: tone.soft }]} accessibilityRole="alert">
+    <View style={[styles.box, { backgroundColor: tone.soft }]} accessibilityRole={alert ? "alert" : undefined}>
       <Icon as={icon} size={20} color={tone.main} style={styles.icon} />
       <T size={size} weight={weight} color={tone.main} style={styles.flex}>
         {children}

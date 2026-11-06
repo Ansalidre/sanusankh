@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { Plus, Save, Trash2 } from "lucide-react-native";
+import { Info, Plus, Save, ShieldCheck, Trash2 } from "lucide-react-native";
 import { DateField } from "@/components/DateField";
 import { DocumentPages } from "@/components/Documents";
 import InsuranceFields from "@/components/InsuranceFields";
 import LegalNote from "@/components/LegalNote";
+import Notice from "@/components/Notice";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { CheckRow } from "@/components/ui/CheckRow";
@@ -14,14 +15,17 @@ import { TextField } from "@/components/ui/TextField";
 import { useI18n } from "@/lib/i18n";
 import { MAX_PAGES, migrateProfile, normalizePages, profileFiles } from "@/lib/documents";
 import { EMPTY_INSURANCE, normalizeInsurance } from "@/lib/insurance";
+import { ROLES, roleOf, selfProfile } from "@/lib/roles";
 import { deleteUnusedScans, SCAN_FOLDERS } from "@/lib/scans";
+import { profiles } from "@/lib/storage";
+import { colors } from "@/lib/theme";
 
 const BLOOD_TYPES = ["0+", "0−", "A+", "A−", "B+", "B−", "AB+", "AB−"];
 const UNKNOWN = "unknown";
 
 const EMPTY_PROFILE = {
   name: "",
-  isSelf: false, // „Das bin ich“ – öffnet sich unter „Meine Versicherung“
+  role: "other", // "self" | "partner" | "child" | "other" (lib/roles.js); „Ich“ öffnet sich unter „Meine Versicherung“
   insurance: EMPTY_INSURANCE, // lib/insurance.js
   birthDate: "",
   bloodType: "",
@@ -45,18 +49,29 @@ const EMPTY_PROFILE = {
   funeralShare: false,
 };
 
-/** Formular für einen Notfallpass. Speichert nichts selbst – `onSubmit(profile)` übernimmt das. */
-export default function ProfileForm({ initial: stored, onSubmit, onCancel }) {
+/** Hervorgehobener Erklärtext im Formular (kurze Sätze, einfache Sprache). */
+function Hint({ children }) {
+  return (
+    <Notice tone={colors.calm} icon={Info} alert={false}>
+      {children}
+    </Notice>
+  );
+}
+
+/** Formular für einen Notfallpass. Speichert nichts selbst – `onSubmit(profile)` übernimmt das. `role`: Rolle eines neuen Profils. */
+export default function ProfileForm({ initial: stored, role, onSubmit, onCancel }) {
   const { t } = useI18n();
   const nameRef = useRef(null);
   const initial = stored ? migrateProfile(stored) : null;
   const [profile, setProfile] = useState(() => ({
     ...EMPTY_PROFILE,
     ...initial,
+    role: initial ? roleOf(initial) : ROLES.includes(role) ? role : "other",
     contacts: initial?.contacts?.length ? initial.contacts : EMPTY_PROFILE.contacts,
     insurance: { ...EMPTY_INSURANCE, ...initial?.insurance },
   }));
   const [error, setError] = useState("");
+  const self = selfProfile(profiles.list(), initial?.id);
 
   const set = (key) => (value) => setProfile((p) => ({ ...p, [key]: value }));
   const setContact = (index, key, value) =>
@@ -93,6 +108,19 @@ export default function ProfileForm({ initial: stored, onSubmit, onCancel }) {
 
   return (
     <View style={styles.form}>
+      <Hint>{t("pass.formIntro")}</Hint>
+
+      <View style={styles.contacts}>
+        <SelectField
+          label={t("role.label")}
+          value={profile.role}
+          onChange={set("role")}
+          options={ROLES.map((r) => ({ value: r, label: t(`role.${r}`) }))}
+        />
+        <Muted>{t(`role.${profile.role}Text`)}</Muted>
+        {profile.role === "self" && self ? <Hint>{t("role.selfMove", { name: self.name })}</Hint> : null}
+      </View>
+
       <TextField
         inputRef={nameRef}
         label={`${t("pass.name")} *`}
@@ -106,8 +134,6 @@ export default function ProfileForm({ initial: stored, onSubmit, onCancel }) {
         error={error || undefined}
       />
 
-      <CheckRow checked={profile.isSelf} onChange={set("isSelf")} label={t("pass.self")} hint={t("pass.selfHint")} />
-
       <DateField kind="birth" label={t("pass.birth")} value={profile.birthDate} onChange={set("birthDate")} />
 
       <SelectField
@@ -118,6 +144,7 @@ export default function ProfileForm({ initial: stored, onSubmit, onCancel }) {
       />
 
       <TextField label={t("pass.conditions")} hint={t("pass.multiHint")} multiline value={profile.conditions} onChangeText={set("conditions")} />
+      <Hint>{t("pass.medHint")}</Hint>
       <TextField label={t("pass.medications")} hint={t("pass.multiHint")} multiline value={profile.medications} onChangeText={set("medications")} />
       <DocumentPages
         title={t("pass.medPlan")}
@@ -142,6 +169,7 @@ export default function ProfileForm({ initial: stored, onSubmit, onCancel }) {
 
       <View style={styles.contacts}>
         <H2>{t("pass.contacts")}</H2>
+        <Hint>{t("pass.contactsHint")}</Hint>
         {profile.contacts.map((contact, i) => (
           <Card key={i} style={styles.contact}>
             <TextField label={t("pass.contactName")} value={contact.name} onChangeText={(v) => setContact(i, "name", v)} />
@@ -162,12 +190,14 @@ export default function ProfileForm({ initial: stored, onSubmit, onCancel }) {
 
       <View style={styles.contacts}>
         <H2>{t("ins.section")}</H2>
-        <InsuranceFields value={profile.insurance} onChange={set("insurance")} profileId={initial?.id} saved={initial?.insurance} />
+        <InsuranceFields value={profile.insurance} onChange={set("insurance")} profileId={initial?.id} role={profile.role} saved={initial?.insurance} />
       </View>
 
       <View style={styles.contacts}>
         <H2>{t("pass.careTitle")}</H2>
-        <Muted size="sm">{t("pass.sensitive")}</Muted>
+        <Notice tone={colors.calm} icon={ShieldCheck} alert={false}>
+          {t("pass.sensitive")}
+        </Notice>
         <SelectField
           label={t("pass.directive")}
           value={profile.directive || UNKNOWN}

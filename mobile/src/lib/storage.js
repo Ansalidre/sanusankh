@@ -4,10 +4,12 @@
  * Kein Server, kein Konto – alles bleibt auf dem Gerät.
  */
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { normalizeOwnEntry } from "@/lib/cabinet";
 import { migrateProfile } from "@/lib/documents";
+import { migrateRoles, roleOf, sortProfiles } from "@/lib/roles";
 
 const NS = "sanusankh.v1";
-const KEYS = ["prefs", "profiles", "cabinet", "partners", "requests", "measurements"];
+const KEYS = ["prefs", "profiles", "cabinet", "cabinetOwn", "partners", "requests", "measurements"];
 // Nicht mehr genutzte Daten älterer Versionen (Verlauf des früheren Symptom-Checks) – werden beim Start gelöscht.
 const LEGACY_KEYS = ["history"];
 
@@ -59,10 +61,11 @@ export const prefs = {
 };
 
 export const profiles = {
-  // Ältere Profile (einzelnes Foto der Verfügung bzw. der Karte) werden beim Lesen umgestellt; gespeichert wird beim nächsten Sichern.
+  // Ältere Profile (ohne Rolle, einzelnes Foto der Verfügung bzw. der Karte) werden beim Lesen umgestellt;
+  // gespeichert wird beim nächsten Sichern. Reihenfolge: Ich, Partner, Kinder, weitere Personen.
   list() {
     const list = read("profiles", []);
-    return Array.isArray(list) ? list.map(migrateProfile) : [];
+    return Array.isArray(list) ? sortProfiles(migrateRoles(list.filter(Boolean)).map(migrateProfile)) : [];
   },
   get(id) {
     return profiles.list().find((p) => p.id === id) || null;
@@ -74,8 +77,9 @@ export const profiles = {
     const index = list.findIndex((p) => p.id === entry.id);
     if (index >= 0) list[index] = entry;
     else list.push({ ...entry, createdAt: now });
-    // Nur ein Profil kann als „ich“ markiert sein.
-    write("profiles", entry.isSelf ? list.map((p) => (p.id === entry.id || !p.isSelf ? p : { ...p, isSelf: false })) : list);
+    // Nur ein Profil kann „Ich“ sein – ein bisheriges wird „Weitere Person“.
+    const self = roleOf(entry) === "self";
+    write("profiles", self ? list.map((p) => (p.id === entry.id || roleOf(p) !== "self" ? p : { ...p, role: "other" })) : list);
     return entry;
   },
   remove(id) {
@@ -103,6 +107,36 @@ export const cabinetStore = {
   },
   clear() {
     write("cabinet", {});
+  },
+};
+
+/**
+ * Eigene Einträge der Hausapotheke (frei vom Nutzer eingetragen, keine Vorschläge) – nur auf dem Gerät:
+ * [{ id, name, note, expires: "YYYY-MM-DD" | "", photoDocs: [Seiten wie lib/documents.js], createdAt, updatedAt }]
+ */
+export const cabinetOwnStore = {
+  list() {
+    const list = read("cabinetOwn", []);
+    return Array.isArray(list) ? list.filter((e) => e && e.id) : [];
+  },
+  get(id) {
+    return cabinetOwnStore.list().find((e) => e.id === id) || null;
+  },
+  save(entry) {
+    const now = new Date().toISOString();
+    const saved = { ...normalizeOwnEntry(entry), id: entry.id || newId(), updatedAt: now, createdAt: entry.createdAt || now };
+    const list = cabinetOwnStore.list();
+    write("cabinetOwn", list.some((e) => e.id === saved.id) ? list.map((e) => (e.id === saved.id ? saved : e)) : [...list, saved]);
+    return saved;
+  },
+  remove(id) {
+    write(
+      "cabinetOwn",
+      cabinetOwnStore.list().filter((e) => e.id !== id),
+    );
+  },
+  clear() {
+    write("cabinetOwn", []);
   },
 };
 

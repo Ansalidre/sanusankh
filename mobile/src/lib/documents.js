@@ -8,7 +8,7 @@
 export const PAGE_TYPES = ["image", "pdf"];
 
 /** Höchstzahl der Seiten je Dokument. */
-export const MAX_PAGES = { medication: 20, directive: 30, insurance: 4 };
+export const MAX_PAGES = { medication: 20, directive: 30, insurance: 4, cabinet: 2 };
 
 /** Größte Datei, die übernommen wird (Fotos und PDF). */
 export const MAX_FILE_BYTES = 30 * 1024 * 1024;

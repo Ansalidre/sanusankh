@@ -2,9 +2,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { cabinetNeedsCheck, normalizeOwnEntry, OWN_LIMITS, ownEntryFiles } from "../src/lib/cabinet.js";
 import { clampDate, DATE_KINDS, dateBounds, EARLIEST_YEAR } from "../src/lib/dateLimits.js";
 import { addPages, MAX_PAGES, migrateProfile, movePage, normalizePages, profileFiles, removePage } from "../src/lib/documents.js";
-import { copyProvider, hasInsurance, normalizeInsurance } from "../src/lib/insurance.js";
+import { copyProvider, hasInsurance, normalizeInsurance, ownProfile } from "../src/lib/insurance.js";
+import { childNumber, insuranceSources, migrateRoles, roleLabel, selfProfile, sortProfiles } from "../src/lib/roles.js";
 import { formatDate } from "../src/lib/utils.js";
 
 const src = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
@@ -67,10 +69,10 @@ describe("Datumsfelder", () => {
   });
 
   it("alle Datumsfelder der App nennen eine bekannte Art", () => {
-    const uses = ["components/ProfileForm.js", "app/cabinet.js", "app/care/request.js", "app/measurements/edit.js"].flatMap((f) =>
+    const uses = ["components/ProfileForm.js", "app/cabinet/index.js", "app/cabinet/edit.js", "app/care/request.js", "app/measurements/edit.js"].flatMap((f) =>
       [...src(f).matchAll(/<DateField\b[^>]*>/g)].map((m) => [f, m[0]]),
     );
-    assert.equal(uses.length, 4);
+    assert.equal(uses.length, 5);
     for (const [f, tag] of uses) {
       const kind = /kind="(\w+)"/.exec(tag)?.[1];
       assert.ok(kind in DATE_KINDS, `${f}: ${tag}`);
@@ -144,5 +146,97 @@ describe("Dokumente", () => {
     assert.deepEqual(normalizeInsurance({ cardDocs: [page("k")] }).cardDocs.map((p) => p.uri), ["k"]);
     const child = copyProvider({ number: "K1", cardDocs: [page("kind")] }, { provider: "AOK", type: "statutory", cardDocs: [page("eltern")] });
     assert.deepEqual([child.provider, child.number, child.cardDocs[0].uri], ["AOK", "K1", "kind"]);
+  });
+});
+
+describe("Rollen der Profile", () => {
+  const p = (id, extra = {}) => ({ id, name: id, ...extra });
+
+  it("Umstellung: das erste Profil wird „Ich“, die übrigen „Weitere Person“", () => {
+    const list = migrateRoles([p("a"), p("b"), p("c")]);
+    assert.deepEqual(list.map((x) => x.role), ["self", "other", "other"]);
+  });
+
+  it("Umstellung: ein als „ich“ markiertes Profil bleibt „Ich“, das alte Feld entfällt", () => {
+    const list = migrateRoles([p("a"), p("b", { isSelf: true })]);
+    assert.deepEqual(list.map((x) => x.role), ["other", "self"]);
+    assert.ok(list.every((x) => !("isSelf" in x)));
+  });
+
+  it("Umstellung ist wiederholbar und ändert gespeicherte Rollen nicht", () => {
+    const once = migrateRoles([p("a"), p("b")]);
+    assert.deepEqual(migrateRoles(once), once);
+    // „Ich“ gelöscht: kein anderes Profil wird von selbst „Ich“
+    assert.deepEqual(migrateRoles([p("k", { role: "child" }), p("o", { role: "other" })]).map((x) => x.role), ["child", "other"]);
+  });
+
+  it("höchstens ein „Ich“; unbekannte Rolle wird „Weitere Person“", () => {
+    const list = migrateRoles([p("a", { role: "self" }), p("b", { role: "self" }), p("c", { role: "oma" })]);
+    assert.deepEqual(list.map((x) => x.role), ["self", "other", "other"]);
+  });
+
+  it("Reihenfolge: Ich, Partner, Kinder, weitere Personen (innerhalb wie angelegt)", () => {
+    const list = [p("oma", { role: "other" }), p("k1", { role: "child" }), p("me", { role: "self" }), p("k2", { role: "child" }), p("pa", { role: "partner" })];
+    assert.deepEqual(sortProfiles(list).map((x) => x.id), ["me", "pa", "k1", "k2", "oma"]);
+  });
+
+  it("Kinder werden durchnummeriert, ein einzelnes Kind nicht", () => {
+    const list = [p("k1", { role: "child" }), p("me", { role: "self" }), p("k2", { role: "child" })];
+    assert.deepEqual([childNumber(list[0], list), childNumber(list[2], list)], [1, 2]);
+    assert.deepEqual(roleLabel(list[2], list), ["role.childN", { n: 2 }]);
+    assert.deepEqual(roleLabel(list[0], [list[0]]), ["role.child", {}]);
+    assert.deepEqual(roleLabel(list[1], list), ["role.self", {}]);
+  });
+
+  it("„Meine Versicherung“ öffnet das „Ich“-Profil", () => {
+    const list = [p("k", { role: "child" }), p("me", { role: "self" })];
+    assert.equal(ownProfile(list).id, "me");
+    assert.equal(selfProfile(list, "me"), null);
+  });
+
+  it("Kasse übernehmen: Kind vom Elternteil (Ich, Partner), Partner gegenseitig, sonst nicht", () => {
+    const ins = (provider) => ({ insurance: { provider } });
+    const list = [
+      p("me", { role: "self", ...ins("AOK") }),
+      p("pa", { role: "partner", ...ins("TK") }),
+      p("k1", { role: "child", ...ins("AOK") }),
+      p("oma", { role: "other", ...ins("DAK") }),
+      p("pa2", { role: "partner" }),
+    ];
+    const ids = (role, id) => insuranceSources(role, list, id).map((x) => x.id);
+    assert.deepEqual(ids("child", "k1"), ["me", "pa"]);
+    assert.deepEqual(ids("child", undefined), ["me", "pa"]);
+    assert.deepEqual(ids("partner", "pa"), ["me"]);
+    assert.deepEqual(ids("self", "me"), ["pa"]);
+    assert.deepEqual(ids("other", "oma"), []);
+  });
+});
+
+describe("Hausapotheke: eigene Einträge", () => {
+  it("nur, was der Nutzer einträgt: getrimmt, gekürzt, Datum geprüft", () => {
+    const e = normalizeOwnEntry({ name: "  Mein Spray  ", note: "x".repeat(400), expires: "2027-03-01", photoDocs: [{ uri: "f.jpg" }, { uri: "" }] });
+    assert.equal(e.name, "Mein Spray");
+    assert.equal(e.note.length, OWN_LIMITS.note);
+    assert.equal(e.expires, "2027-03-01");
+    assert.deepEqual(e.photoDocs.map((d) => d.uri), ["f.jpg"]);
+    assert.equal(normalizeOwnEntry({ name: "a", expires: "morgen" }).expires, "");
+    assert.deepEqual(ownEntryFiles(e), ["f.jpg"]);
+  });
+
+  it("Hinweis auf der Startseite auch bei eigenen Einträgen", () => {
+    const state = (d) => (d === "alt" ? "expired" : null);
+    assert.equal(cabinetNeedsCheck({ a: { have: false, expires: "alt" } }, [], state), false);
+    assert.equal(cabinetNeedsCheck({}, [{ expires: "alt" }], state), true);
+    assert.equal(cabinetNeedsCheck({ a: { have: true, expires: "alt" } }, [], state), true);
+  });
+
+  it("keine Vorschläge, Kategorien oder KI für eigene Einträge (MDR)", () => {
+    const form = src("app/cabinet/edit.js");
+    assert.doesNotMatch(form, /SelectField|Segmented|options=|lib\/ai|autoComplete="(?!off)/);
+    assert.match(form, /cabinet\.ownAsk/);
+    assert.match(src("app/cabinet/index.js"), /cabinet\.ownAsk/);
+    // Die KI-Übersetzung bekommt nur die feste Checkliste, nie die eigenen Einträge.
+    assert.match(src("app/cabinet/index.js"), /useAiTranslation\(source, lang, translateCabinet/);
+    assert.match(src("lib/deviceData.js"), /cabinetOwnStore\.clear\(\)/);
   });
 });

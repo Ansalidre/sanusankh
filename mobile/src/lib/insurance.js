@@ -3,6 +3,7 @@
  * Reine Hilfsfunktionen ohne React, damit sie auch im Test laufen.
  */
 import { normalizePages } from "./documents.js";
+import { roleOf } from "./roles.js";
 
 export const INSURANCE_TYPES = ["statutory", "private"];
 
@@ -53,7 +54,7 @@ export function copyProvider(target, source) {
   return { ...EMPTY_INSURANCE, ...target, type: s.type, provider: s.provider, phone: s.phone };
 }
 
-/** Das eigene Profil: das als „ich“ markierte, sonst das erste. */
+/** Das eigene Profil: das mit der Rolle „Ich“, sonst das erste. */
 export function ownProfile(list) {
-  return list.find((p) => p.isSelf) || list[0] || null;
+  return list.find((p) => roleOf(p) === "self") || list[0] || null;
 }

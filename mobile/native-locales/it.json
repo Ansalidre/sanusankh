@@ -1,6 +1,6 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "SanusAnkh usa la fotocamera solo quando fotografi il piano terapeutico, le disposizioni anticipate o la tessera assicurativa per la tessera di emergenza. Le immagini restano sul tuo dispositivo.",
-    "NSPhotoLibraryUsageDescription": "SanusAnkh usa solo le foto che scegli tu, ad es. del piano terapeutico, delle disposizioni anticipate o della tessera assicurativa. Le immagini restano sul tuo dispositivo."
+    "NSCameraUsageDescription": "SanusAnkh usa la fotocamera solo quando fotografi il piano terapeutico, le disposizioni anticipate, la tessera assicurativa o una confezione per l'armadietto dei medicinali. Le immagini restano sul tuo dispositivo.",
+    "NSPhotoLibraryUsageDescription": "SanusAnkh usa solo le foto che scegli tu, ad es. del piano terapeutico, delle disposizioni anticipate, della tessera assicurativa o di una confezione per l'armadietto dei medicinali. Le immagini restano sul tuo dispositivo."
   }
 }

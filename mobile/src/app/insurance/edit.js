@@ -52,7 +52,7 @@ export default function InsuranceEdit() {
   return (
     <Screen title={title} keyboard>
       <SectionHeader level={1} icon={ShieldPlus} title={title} />
-      <InsuranceFields value={insurance} onChange={setInsurance} profileId={profile.id} saved={profile.insurance} />
+      <InsuranceFields value={insurance} onChange={setInsurance} profileId={profile.id} role={profile.role} saved={profile.insurance} />
       <LegalNote>{t("ins.storageText")}</LegalNote>
       <View style={styles.actions}>
         <Button size="lg" icon={Save} label={t("common.save")} onPress={save} />

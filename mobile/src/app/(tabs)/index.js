@@ -28,11 +28,12 @@ import { Button } from "@/components/ui/Button";
 import { Card, cardStyle } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { H1, H2, Muted, T } from "@/components/ui/Text";
+import { cabinetNeedsCheck } from "@/lib/cabinet";
 import { findNumber, oncallEntry } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
 import { useCall } from "@/lib/links";
 import { expiryState } from "@/lib/reminders";
-import { cabinetStore } from "@/lib/storage";
+import { cabinetOwnStore, cabinetStore } from "@/lib/storage";
 import { colors } from "@/lib/theme";
 
 /** Gibt es in der Hausapotheke Abgelaufenes oder bald Ablaufendes? (bei jedem Fokus neu berechnet) */
@@ -40,7 +41,7 @@ function useCabinetAlert() {
   const [alert, setAlert] = useState(false);
   useFocusEffect(
     useCallback(() => {
-      setAlert(Object.values(cabinetStore.get()).some((e) => e?.have && expiryState(e.expires)));
+      setAlert(cabinetNeedsCheck(cabinetStore.get(), cabinetOwnStore.list(), expiryState));
     }, []),
   );
   return alert;

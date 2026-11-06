@@ -20,6 +20,7 @@ import { profileFiles } from "@/lib/documents";
 import { useI18n } from "@/lib/i18n";
 import { EMPTY_INSURANCE, GESUNDHEITSID_LINKS, hasInsurance, insuranceOf, ownProfile } from "@/lib/insurance";
 import { openExternal, useCall } from "@/lib/links";
+import { roleLabel } from "@/lib/roles";
 import { deleteUnusedScans } from "@/lib/scans";
 import { profiles } from "@/lib/storage";
 import { colors } from "@/lib/theme";
@@ -38,7 +39,7 @@ function Row({ label, value, ltr }) {
 
 /**
  * „Meine Versicherung“: Versicherungsangaben je Notfallpass-Profil (profile.insurance), nur auf dem Gerät.
- * Öffnet das als „ich“ markierte bzw. erste Profil; Umschalter auf die anderen Profile.
+ * Öffnet das Profil mit der Rolle „Ich“ bzw. das erste; Umschalter auf die anderen Profile.
  */
 export default function Insurance() {
   const { t } = useI18n();
@@ -89,7 +90,10 @@ export default function Insurance() {
               label={t("ins.profile")}
               value={profile.id}
               onChange={setSelectedId}
-              options={list.map((p) => ({ value: p.id, label: p.isSelf ? t("ins.selfMark", { name: p.name }) : p.name }))}
+              options={list.map((p) => {
+                const [key, values] = roleLabel(p, list);
+                return { value: p.id, label: t("pass.nameRole", { name: p.name, role: t(key, values) }) };
+              })}
             />
           )}
 

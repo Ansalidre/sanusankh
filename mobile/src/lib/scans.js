@@ -12,8 +12,8 @@ import * as Sharing from "expo-sharing";
 import { makePage, MAX_FILE_BYTES } from "@/lib/documents";
 import { newId } from "@/lib/storage";
 
-/** Ordner im privaten Dokumentenordner der App. */
-export const SCAN_FOLDERS = { directive: "vorsorge", insurance: "versicherung", medication: "medikation" };
+/** Ordner im privaten Dokumentenordner der App (cabinet: Fotos eigener Einträge der Hausapotheke). */
+export const SCAN_FOLDERS = { directive: "vorsorge", insurance: "versicherung", medication: "medikation", cabinet: "hausapotheke" };
 
 // Zwischenkopien der Auswahl-Dialoge im Cache der App – werden nach dem Übernehmen gelöscht.
 const PICKER_CACHES = ["ImagePicker", "DocumentPicker"];

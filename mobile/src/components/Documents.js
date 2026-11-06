@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Alert, Image, Modal, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ArrowDown, ArrowUp, Camera, ChevronLeft, ChevronRight, FileText, FolderOpen, Image as ImageIcon, Trash2, X } from "lucide-react-native";
+import { ArrowDown, ArrowUp, Camera, ChevronLeft, ChevronRight, FileText, FolderOpen, Image as ImageIcon, Info, Trash2, X } from "lucide-react-native";
+import Notice from "@/components/Notice";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Muted, T } from "@/components/ui/Text";
@@ -18,6 +19,11 @@ import { colors, radius, TAP } from "@/lib/theme";
  */
 
 const ERRORS = { permission: "doc.permission", tooLarge: "doc.errorSize", type: "doc.errorType", noViewer: "doc.noViewer" };
+const SOURCES = [
+  { key: "camera", icon: Camera, label: "doc.camera" },
+  { key: "library", icon: ImageIcon, label: "doc.library" },
+  { key: "file", icon: FolderOpen, label: "doc.file" },
+];
 
 function useOpenPdf(title) {
   const { t } = useI18n();
@@ -163,7 +169,7 @@ function SmallButton({ icon, label, onPress, disabled }) {
  * entfernt werden, löscht es sofort; alles andere räumt der Aufrufer beim Speichern bzw. Abbrechen auf
  * (`deleteUnusedScans`). `saved` sind die gespeicherten Seiten (bleiben bis zum Speichern erhalten).
  */
-export function DocumentPages({ title, hint, value, onChange, folder, saved, max }) {
+export function DocumentPages({ title, hint, value, onChange, folder, saved, max, sources = ["camera", "library", "file"] }) {
   const { t } = useI18n();
   const [busy, setBusy] = useState(false);
   const [index, setIndex] = useState(null);
@@ -195,7 +201,11 @@ export function DocumentPages({ title, hint, value, onChange, folder, saved, max
   return (
     <View style={styles.editor}>
       <T weight="semibold">{title}</T>
-      {hint ? <Muted size="sm">{hint}</Muted> : null}
+      {hint ? (
+        <Notice tone={colors.calm} icon={Info} alert={false}>
+          {hint}
+        </Notice>
+      ) : null}
       {pages.map((page, i) => (
         <View key={page.id} style={styles.row}>
           <View style={styles.rowThumb}>
@@ -221,9 +231,17 @@ export function DocumentPages({ title, hint, value, onChange, folder, saved, max
         <Muted size="sm">{t("doc.max", { max })}</Muted>
       ) : (
         <View style={styles.buttons}>
-          <Button variant="outline" icon={Camera} label={t("doc.camera")} accessibilityLabel={`${title}: ${t("doc.camera")}`} disabled={busy} onPress={() => add("camera")} />
-          <Button variant="outline" icon={ImageIcon} label={t("doc.library")} accessibilityLabel={`${title}: ${t("doc.library")}`} disabled={busy} onPress={() => add("library")} />
-          <Button variant="outline" icon={FolderOpen} label={t("doc.file")} accessibilityLabel={`${title}: ${t("doc.file")}`} disabled={busy} onPress={() => add("file")} />
+          {SOURCES.filter((s) => sources.includes(s.key)).map((s) => (
+            <Button
+              key={s.key}
+              variant="outline"
+              icon={s.icon}
+              label={t(s.label)}
+              accessibilityLabel={`${title}: ${t(s.label)}`}
+              disabled={busy}
+              onPress={() => add(s.key)}
+            />
+          ))}
         </View>
       )}
       <DocumentViewer title={title} pages={pages} index={index} onIndex={setIndex} onClose={() => setIndex(null)} />

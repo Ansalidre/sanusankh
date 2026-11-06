@@ -9,7 +9,8 @@ import { TextField } from "@/components/ui/TextField";
 import { useToast } from "@/components/ui/Toast";
 import { MAX_PAGES } from "@/lib/documents";
 import { useI18n } from "@/lib/i18n";
-import { copyProvider, EMPTY_INSURANCE, insuranceOf } from "@/lib/insurance";
+import { copyProvider, EMPTY_INSURANCE } from "@/lib/insurance";
+import { insuranceSources } from "@/lib/roles";
 import { SCAN_FOLDERS } from "@/lib/scans";
 import { profiles } from "@/lib/storage";
 
@@ -20,17 +21,18 @@ export function providerLabel(type) {
 
 /**
  * Felder der Versicherungsangaben eines Profils (im Profil-Formular und auf „Meine Versicherung“).
+ * `role`: Rolle des Profils – Kinder können die Kasse von „Ich“ oder Partner übernehmen, Partner gegenseitig.
  * Speichert nichts selbst; Fotos bzw. PDF der Karte räumt der Aufrufer beim Speichern bzw. Abbrechen
  * mit `deleteUnusedScans` auf (siehe DocumentPages).
  */
-export default function InsuranceFields({ value, onChange, profileId, saved }) {
+export default function InsuranceFields({ value, onChange, profileId, role, saved }) {
   const { t } = useI18n();
   const toast = useToast();
   const ins = { ...EMPTY_INSURANCE, ...value };
   const set = (key) => (v) => onChange({ ...ins, [key]: v });
 
-  // Andere Profile mit eingetragener Kasse – z. B. Elternteil für familienversicherte Kinder.
-  const sources = profiles.list().filter((p) => p.id !== profileId && insuranceOf(p).provider);
+  // Familienversicherung: Elternteil für Kinder, Partner gegenseitig (nur Profile mit eingetragener Kasse).
+  const sources = insuranceSources(role, profiles.list(), profileId);
 
   return (
     <View style={styles.form}>

@@ -1,6 +1,6 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "SanusAnkh kamerayı yalnızca acil durum kartı için ilaç planını, hasta vasiyetini veya sigorta kartını fotoğrafladığında kullanır. Görüntüler cihazında kalır.",
-    "NSPhotoLibraryUsageDescription": "SanusAnkh yalnızca kendi seçtiğin fotoğrafları kullanır, örneğin ilaç planının, hasta vasiyetinin veya sigorta kartının. Görüntüler cihazında kalır."
+    "NSCameraUsageDescription": "SanusAnkh kamerayı yalnızca ilaç planını, hasta vasiyetini, sigorta kartını veya ev eczanen için bir ambalajı fotoğrafladığında kullanır. Görüntüler cihazında kalır.",
+    "NSPhotoLibraryUsageDescription": "SanusAnkh yalnızca kendi seçtiğin fotoğrafları kullanır, örneğin ilaç planının, hasta vasiyetinin, sigorta kartının veya ev eczanen için bir ambalajın. Görüntüler cihazında kalır."
   }
 }

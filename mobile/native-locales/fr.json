@@ -1,6 +1,6 @@
 {
   "ios": {
-    "NSCameraUsageDescription": "SanusAnkh utilise l'appareil photo uniquement lorsque tu photographies ton plan de médication, tes directives anticipées ou ta carte d'assurance pour la carte d'urgence. Les images restent sur ton appareil.",
-    "NSPhotoLibraryUsageDescription": "SanusAnkh utilise uniquement les photos que tu choisis toi-même, p. ex. de ton plan de médication, de tes directives anticipées ou de ta carte d'assurance. Les images restent sur ton appareil."
+    "NSCameraUsageDescription": "SanusAnkh utilise l'appareil photo uniquement lorsque tu photographies ton plan de médication, tes directives anticipées, ta carte d'assurance ou un emballage pour ta pharmacie familiale. Les images restent sur ton appareil.",
+    "NSPhotoLibraryUsageDescription": "SanusAnkh utilise uniquement les photos que tu choisis toi-même, p. ex. de ton plan de médication, de tes directives anticipées, de ta carte d'assurance ou d'un emballage pour ta pharmacie familiale. Les images restent sur ton appareil."
   }
 }
