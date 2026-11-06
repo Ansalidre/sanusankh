@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
-import { Image, Modal, Pressable, StyleSheet, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { StyleSheet, View } from "react-native";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
-import { ExternalLink, HardDrive, Info, Pencil, Phone, Plus, ShieldPlus, Trash2, X } from "lucide-react-native";
+import { ExternalLink, HardDrive, Info, Pencil, Phone, Plus, ShieldPlus, Trash2 } from "lucide-react-native";
+import { DocumentGallery } from "@/components/Documents";
 import { providerLabel } from "@/components/InsuranceFields";
 import LegalNote from "@/components/LegalNote";
 import Notice from "@/components/Notice";
@@ -16,8 +16,9 @@ import { SelectField } from "@/components/ui/SelectField";
 import { H2, H3, Muted, T } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { confirm } from "@/lib/confirm";
+import { profileFiles } from "@/lib/documents";
 import { useI18n } from "@/lib/i18n";
-import { EMPTY_INSURANCE, GESUNDHEITSID_LINKS, hasInsurance, insuranceOf, ownProfile, profileScans } from "@/lib/insurance";
+import { EMPTY_INSURANCE, GESUNDHEITSID_LINKS, hasInsurance, insuranceOf, ownProfile } from "@/lib/insurance";
 import { openExternal, useCall } from "@/lib/links";
 import { deleteUnusedScans } from "@/lib/scans";
 import { profiles } from "@/lib/storage";
@@ -43,11 +44,9 @@ export default function Insurance() {
   const { t } = useI18n();
   const toast = useToast();
   const call = useCall();
-  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams();
   const [list, setList] = useState(() => profiles.list());
   const [selectedId, setSelectedId] = useState(() => params.id || ownProfile(profiles.list())?.id || null);
-  const [photo, setPhoto] = useState(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -58,15 +57,11 @@ export default function Insurance() {
   const profile = list.find((p) => p.id === selectedId) || ownProfile(list);
   const ins = insuranceOf(profile);
   const filled = hasInsurance(ins);
-  const photos = [
-    { uri: ins.cardFront, label: t("ins.front") },
-    { uri: ins.cardBack, label: t("ins.back") },
-  ].filter((p) => p.uri);
   const gidParts = ins.type === "statutory" ? ["statutory"] : ins.type === "private" ? ["private"] : ["statutory", "private"];
 
   const remove = () => {
     confirm(t("ins.deleteTitle"), t("ins.deleteText", { name: profile.name }), t("common.delete"), t("common.cancel"), () => {
-      deleteUnusedScans(profileScans(profile), profileScans({ ...profile, insurance: EMPTY_INSURANCE }));
+      deleteUnusedScans(profileFiles(profile), profileFiles({ ...profile, insurance: EMPTY_INSURANCE }));
       profiles.save({ ...profile, insurance: EMPTY_INSURANCE });
       setList(profiles.list());
       toast(t("ins.deleted"));
@@ -113,24 +108,7 @@ export default function Insurance() {
                   </View>
                 ) : null}
                 <Row label={t("ins.note")} value={ins.note} />
-                {photos.length > 0 && (
-                  <View style={styles.photos}>
-                    {photos.map((p) => (
-                      <Pressable
-                        key={p.uri}
-                        onPress={() => setPhoto(p)}
-                        accessibilityRole="imagebutton"
-                        accessibilityLabel={t("ins.photoOpen", { side: p.label })}
-                        style={styles.thumbWrap}
-                      >
-                        <Image source={{ uri: p.uri }} style={styles.thumb} resizeMode="contain" />
-                        <Muted size="sm" align="center">
-                          {p.label}
-                        </Muted>
-                      </Pressable>
-                    ))}
-                  </View>
-                )}
+                <DocumentGallery title={t("ins.card")} pages={ins.cardDocs} height={110} />
                 <Muted size="sm">{t(ins.showInPass ? "ins.visibleInPass" : "ins.hiddenInPass")}</Muted>
                 <Button variant="outline" icon={Pencil} label={t("common.edit")} onPress={() => router.push(`/insurance/edit?id=${profile.id}`)} />
                 <Button variant="ghost" icon={Trash2} label={t("ins.delete")} onPress={remove} />
@@ -180,20 +158,6 @@ export default function Insurance() {
       </Card>
 
       <LegalNote>{t("ins.noAdvice")}</LegalNote>
-
-      <Modal visible={Boolean(photo)} animationType="fade" onRequestClose={() => setPhoto(null)} supportedOrientations={["portrait", "landscape"]}>
-        <View style={[styles.modal, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8 }]}>
-          <View style={styles.modalBar}>
-            <T weight="bold" size="lg" color="#fff" style={styles.flex}>
-              {photo?.label}
-            </T>
-            <Pressable onPress={() => setPhoto(null)} accessibilityRole="button" accessibilityLabel={t("common.close")} style={styles.close}>
-              <Icon as={X} size={30} color="#fff" />
-            </Pressable>
-          </View>
-          {photo && <Image source={{ uri: photo.uri }} style={styles.full} resizeMode="contain" accessibilityLabel={photo.label} />}
-        </View>
-      </Modal>
     </Screen>
   );
 }
@@ -205,11 +169,4 @@ const styles = StyleSheet.create({
   start: { alignSelf: "flex-start" },
   flex: { flex: 1 },
   titleRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  photos: { flexDirection: "row", gap: 10 },
-  thumbWrap: { flex: 1, gap: 4 },
-  thumb: { width: "100%", height: 110, borderRadius: 10, backgroundColor: "#F3F5F7" },
-  modal: { flex: 1, backgroundColor: "#000" },
-  modalBar: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingBottom: 8 },
-  close: { width: 52, height: 52, borderRadius: 26, backgroundColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center" },
-  full: { flex: 1, width: "100%" },
 });

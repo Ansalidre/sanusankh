@@ -2,7 +2,9 @@
 export function formatDate(iso, lang) {
   if (!iso) return "";
   const date = new Date(`${iso}T00:00:00`);
-  return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString(lang, { day: "2-digit", month: "2-digit", year: "numeric" });
+  if (Number.isNaN(date.getTime())) return iso;
+  // Ohne Richtungszeichen (z. B. im Arabischen), sonst wird das Datum in links-nach-rechts-Feldern verdreht.
+  return date.toLocaleDateString(lang, { day: "2-digit", month: "2-digit", year: "numeric" }).replace(/[\u200e\u200f\u061c]/g, "");
 }
 
 /** Date → "YYYY-MM-DD" in lokaler Zeit. */

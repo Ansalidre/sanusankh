@@ -4,7 +4,7 @@ Native App (React Native mit Expo SDK 58 und Expo Router): 112-Schnellzugriff, a
 
 **Zweckbestimmung:** SanusAnkh ist kein Medizinprodukt. Die App fragt keine Beschwerden ab, wertet keine Eingaben aus, stellt keine Diagnosen, bewertet keine Dringlichkeit und gibt keine Behandlungs- oder Medikamentenempfehlungen. Sie formuliert keine eigenen Erste-Hilfe-Anleitungen, sondern verlinkt anerkannte Hilfsorganisationen. Diese Grenzen gelten auch für den KI-Assistenten (Systemprompt in `../netlify/functions/assistant.mjs`) und für die Store-Texte ([STORE-TEXTE.md](STORE-TEXTE.md)). Neue Funktionen bitte daran messen.
 
-Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapotheke, Messwerte und Einstellungen liegen auf dem Gerät (AsyncStorage, Namespace `sanusankh.v1`; Fotos der Verfügung und der Versicherungskarte im privaten App-Ordner `vorsorge/` bzw. `versicherung/`). „Alle Daten auf diesem Gerät löschen“ in den Einstellungen (`src/lib/deviceData.js`) entfernt alles außer Sprache, Land und Taxi-Nummer. Die Gerätesicherung von Android und iOS ist bewusst nicht abgeschaltet: Sie nimmt diese Daten ins Google- bzw. Apple-Konto des Nutzers mit, damit sie beim Handywechsel erhalten bleiben. Die Texte sagen deshalb „auf deinem Gerät, nicht bei SanusAnkh“ statt „nur auf dem Gerät“. Gepflegte Inhalte (Länder, Hausapotheke, Vorsorge-Texte) sind JSON-Dateien in `src/content/`.
+Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapotheke, Messwerte und Einstellungen liegen auf dem Gerät (AsyncStorage, Namespace `sanusankh.v1`; Fotos und PDF-Dateien von Medikationsplan, Verfügung und Versicherungskarte im privaten App-Ordner `vorsorge/` bzw. `versicherung/`). „Alle Daten auf diesem Gerät löschen“ in den Einstellungen (`src/lib/deviceData.js`) entfernt alles außer Sprache, Land und Taxi-Nummer. Die Gerätesicherung von Android und iOS ist bewusst nicht abgeschaltet: Sie nimmt diese Daten ins Google- bzw. Apple-Konto des Nutzers mit, damit sie beim Handywechsel erhalten bleiben. Die Texte sagen deshalb „auf deinem Gerät, nicht bei SanusAnkh“ statt „nur auf dem Gerät“. Gepflegte Inhalte (Länder, Hausapotheke, Vorsorge-Texte) sind JSON-Dateien in `src/content/`.
 
 **Messwerte-Tagebuch** (`src/app/measurements/`, Logik in `src/lib/measurements.js`, PDF in `src/lib/measurementReport.js`):
 - Blutdruck und Blutzucker, als Liste, als Kurve über 7, 30 oder 90 Tage und als PDF (`expo-print`, geteilt mit `expo-sharing`), dazu eine optionale tägliche lokale Erinnerung.
@@ -18,7 +18,17 @@ Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapot
 - Kasse von einem anderen Profil übernehmen (Art, Name, Servicetelefon), z. B. für familienversicherte Kinder; die Versichertennummer bleibt eigen.
 - Im Vollbild-Notfallpass sichtbar, wenn „Im Vollbild-Notfallpass anzeigen“ an ist; die Notiz nie.
 - Fester Hinweis: nur eine Kopie für den Notfall. Kein Funktionsname wie „digitale Gesundheitskarte“ oder „eGK“, keine Jahreszahlen zur GesundheitsID, Links nur auf gesund.bund.de und gematik. `npm run check:content` prüft das.
-- Begründungstexte für Kamera und Fotos (iOS) in `app.json` und `native-locales/` (9 Sprachen). Die Fotoauswahl braucht keine Berechtigung.
+- Begründungstexte für Kamera und Fotos (iOS) in `app.json` und `native-locales/` (9 Sprachen). Foto- und Dateiauswahl brauchen keine Berechtigung.
+
+**Dokumente** (Medikationsplan, Patientenverfügung, Versicherungskarte; Komponente `src/components/Documents.js`, Logik in `src/lib/documents.js`, Dateien in `src/lib/scans.js`):
+- Je Notfallpass-Profil `medicationDocs`, `directiveDocs` und `insurance.cardDocs`: Listen von Seiten `{ id, uri, type: "image" | "pdf", name }`, höchstens 20 / 30 / 4 Seiten, je Datei höchstens 30 MB.
+- Hinzufügen per Kamera, Fotoauswahl (mehrere) oder Dateiauswahl (`expo-document-picker`, PDF oder Bild); große Ansicht zum Blättern; PDF öffnet unter Android eine Anzeige-App (`expo-intent-launcher`), unter iOS das Teilen-Menü.
+- Ältere Profile (`directiveScan`, `insurance.cardFront`/`cardBack`) werden beim Lesen umgestellt (`migrateProfile`), die Fotos bleiben erhalten.
+- Die App liest die Dateien nicht aus. Gelöscht werden sie mit der Seite, dem Profil oder „Alle Daten auf diesem Gerät löschen“.
+
+**Datumsfelder** (`src/components/DateField.js`, Grenzen in `src/lib/dateLimits.js`): jede Art (`birth`, `past`, `expiry`, `upcoming`) hat ein Mindest- und Höchstdatum. Ohne Mindestdatum begrenzt der Android-Wähler bei gesetztem Höchstdatum auf 1970. Beim Geburtsdatum öffnet Android direkt die Jahresliste.
+
+Tests: `npm test` (`scripts/test-logic.mjs`, läuft auch in `npm run check`).
 
 **Sprache ≠ Land:** Die Sprache steuert nur die Texte. Das Land (Einstellung „Land“, beim ersten Start mit Vorschlag aus der Geräteregion abgefragt) steuert Notrufnummern, Kacheln und länderspezifische Inhalte. Der 112-Knopf funktioniert in allen Ländern.
 

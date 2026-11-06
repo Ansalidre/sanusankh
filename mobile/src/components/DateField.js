@@ -5,23 +5,21 @@ import { Calendar } from "lucide-react-native";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { T } from "@/components/ui/Text";
+import { clampDate, dateBounds } from "@/lib/dateLimits";
 import { useI18n } from "@/lib/i18n";
 import { colors, radius, TAP } from "@/lib/theme";
 import { formatDate, toIsoDate } from "@/lib/utils";
 
-const DEFAULT_DATE = new Date(1980, 0, 1);
-
 /**
  * Datumsfeld mit nativem Datumswähler. Wert als "YYYY-MM-DD" oder "".
- * `future` erlaubt Daten nach heute (z. B. Haltbarkeit) statt nur vergangener (Geburtsdatum);
- * `notPast` lässt zusätzlich keine Daten vor heute zu (z. B. Wunschtermin).
+ * `kind` legt die Grenzen fest (lib/dateLimits.js): "birth", "past", "expiry" oder "upcoming".
  */
-export function DateField({ label, value, onChange, future = false, notPast = false }) {
+export function DateField({ label, value, onChange, kind = "past" }) {
   const { t, lang } = useI18n();
   const [iosOpen, setIosOpen] = useState(false);
-  const current = value ? new Date(`${value}T00:00:00`) : future ? new Date() : DEFAULT_DATE;
-  const maximumDate = future ? undefined : new Date();
-  const minimumDate = notPast ? new Date() : undefined;
+  const bounds = dateBounds(kind);
+  const { min: minimumDate, max: maximumDate } = bounds;
+  const current = clampDate(value ? new Date(`${value}T00:00:00`) : bounds.start, bounds);
 
   const open = () => {
     if (Platform.OS === "android") {
@@ -30,6 +28,8 @@ export function DateField({ label, value, onChange, future = false, notPast = fa
         mode: "date",
         maximumDate,
         minimumDate,
+        // Geburtsdatum: direkt die Jahresliste öffnen statt Monat für Monat zurückzublättern.
+        startOnYearSelection: bounds.yearFirst,
         onChange: (event, date) => {
           if (event.type === "set" && date) onChange(toIsoDate(date));
         },

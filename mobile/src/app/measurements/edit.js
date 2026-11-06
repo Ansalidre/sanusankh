@@ -116,7 +116,7 @@ export default function EditMeasurement() {
 
       <View style={styles.row}>
         <View style={styles.flex}>
-          <DateField label={t("meas.date")} value={form.date} onChange={set("date")} />
+          <DateField kind="past" label={t("meas.date")} value={form.date} onChange={set("date")} />
           {errors.date && (
             <T size="sm" weight="semibold" color={colors.emergency} accessibilityRole="alert">
               {errors.date}

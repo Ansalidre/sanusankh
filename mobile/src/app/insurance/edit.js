@@ -10,7 +10,8 @@ import SectionHeader from "@/components/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { useI18n } from "@/lib/i18n";
-import { insuranceOf, normalizeInsurance, profileScans } from "@/lib/insurance";
+import { profileFiles } from "@/lib/documents";
+import { insuranceOf, normalizeInsurance } from "@/lib/insurance";
 import { deleteUnusedScans } from "@/lib/scans";
 import { profiles } from "@/lib/storage";
 
@@ -35,15 +36,15 @@ export default function InsuranceEdit() {
 
   const save = () => {
     const next = { ...profile, insurance: normalizeInsurance(insurance) };
-    deleteUnusedScans([...profileScans(profile), ...profileScans(draft)], profileScans(next));
+    deleteUnusedScans([...profileFiles(profile), ...profileFiles(draft)], profileFiles(next));
     profiles.save(next);
     toast(t("ins.saved"));
     leave();
   };
 
-  // Neu gewählte, nicht gespeicherte Fotos wieder entfernen.
+  // Neu gewählte, nicht gespeicherte Dateien wieder entfernen.
   const cancel = () => {
-    deleteUnusedScans(profileScans(draft), profileScans(profile));
+    deleteUnusedScans(profileFiles(draft), profileFiles(profile));
     leave();
   };
 

@@ -74,8 +74,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "SanusAnkh nutzt nur Fotos, die du selbst auswählst, z. B. von deiner Patientenverfügung oder Versicherungskarte. Das Bild bleibt auf deinem Gerät.",
-          "cameraPermission": "SanusAnkh nutzt die Kamera nur, wenn du für den Notfallpass deine Patientenverfügung oder Versicherungskarte fotografierst. Das Bild bleibt auf deinem Gerät.",
+          "photosPermission": "SanusAnkh nutzt nur Fotos, die du selbst auswählst, z. B. von deinem Medikationsplan, deiner Patientenverfügung oder Versicherungskarte. Die Bilder bleiben auf deinem Gerät.",
+          "cameraPermission": "SanusAnkh nutzt die Kamera nur, wenn du für den Notfallpass deinen Medikationsplan, deine Patientenverfügung oder Versicherungskarte fotografierst. Die Bilder bleiben auf deinem Gerät.",
           "microphonePermission": false
         }
       ],

@@ -121,7 +121,7 @@ export default function Request() {
           error={errors.email}
         />
         <TextField label={t("request.phone")} value={form.phone} onChangeText={set("phone")} keyboardType="phone-pad" autoComplete="tel" textContentType="telephoneNumber" ltr error={errors.phone} />
-        <DateField label={t("request.date")} value={form.preferredDate} onChange={set("preferredDate")} future notPast />
+        <DateField label={t("request.date")} value={form.preferredDate} onChange={set("preferredDate")} kind="upcoming" />
         <SelectField
           label={t("request.time")}
           value={form.preferredTime}

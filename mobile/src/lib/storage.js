@@ -4,6 +4,7 @@
  * Kein Server, kein Konto – alles bleibt auf dem Gerät.
  */
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { migrateProfile } from "@/lib/documents";
 
 const NS = "sanusankh.v1";
 const KEYS = ["prefs", "profiles", "cabinet", "partners", "requests", "measurements"];
@@ -58,9 +59,10 @@ export const prefs = {
 };
 
 export const profiles = {
+  // Ältere Profile (einzelnes Foto der Verfügung bzw. der Karte) werden beim Lesen umgestellt; gespeichert wird beim nächsten Sichern.
   list() {
     const list = read("profiles", []);
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? list.map(migrateProfile) : [];
   },
   get(id) {
     return profiles.list().find((p) => p.id === id) || null;

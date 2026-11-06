@@ -76,6 +76,7 @@ Ein Mustervertrag für alle Bestatter genügt. Er sollte mindestens regeln:
 | Was | Stand |
 | --- | --- |
 | Speicherdauer der Vermittlungsdaten (Code, Bestatter, Leistung, Datum, Status, Auftragswert) | Derzeit unbegrenzt. Frist festlegen und in der Datenschutzerklärung nennen. Aufbewahrungspflichten für Abrechnungsunterlagen werden erst mit einer Provision relevant. |
+| Android-Gerätesicherung und große Dokumente | Android sichert App-Daten nur bis 25 MB je App; darüber entfällt die Sicherung der App ganz (auch Notfallpass und Messwerte). Viele Seiten Medikationsplan oder Patientenverfügung als Foto können das überschreiten. Optionen: Fotos beim Übernehmen verkleinern, Dokument-Ordner von der Sicherung ausnehmen (dann Datenschutztexte anpassen) oder so lassen. Vor dem Store-Build entscheiden. |
 | Missbrauch mit fremder E-Mail-Adresse | Schutz derzeit: höchstens 5 Anfragen pro Stunde je Herkunft. Optional Bestätigung per E-Mail-Link (Double-Opt-in) nachrüsten. |
 | E-Mail-Texte an Bestatter und Nutzer | `../netlify/lib/emails.mjs`; Nutzer-E-Mail auf Deutsch mit kurzem englischem Absatz |
 | Ansprache „du“ in der App | Durchgehend „du“, auch im Provisionshinweis |

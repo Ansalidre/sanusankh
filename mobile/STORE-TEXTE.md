@@ -46,10 +46,10 @@ Entwurf für App Store und Google Play. Die Texte beschreiben die App so, wie si
 > Finde Apotheken, Notdienst-Apotheken und Kliniken auf der Karte und starte die Route in deiner Karten-App. Dein Standort wird nur für die Suche genutzt und nicht gespeichert.
 >
 > **Notfallpass**
-> Halte wichtige Angaben für Rettungskräfte bereit, zum Beispiel Kontaktpersonen, Allergien und Hinweise zu deiner Patientenverfügung. Der Notfallpass wird auf deinem Gerät gespeichert, nicht bei SanusAnkh.
+> Halte wichtige Angaben für Rettungskräfte bereit, zum Beispiel Kontaktpersonen, Allergien und Hinweise zu deiner Patientenverfügung. Den Medikationsplan vom Arzt und die Patientenverfügung kannst du als Fotos (auch mehrere Seiten) oder PDF hinzufügen und im Notfall groß zeigen. Der Notfallpass wird auf deinem Gerät gespeichert, nicht bei SanusAnkh.
 >
 > **Meine Versicherung**
-> Trage für dich und deine Familie Krankenkasse bzw. Versicherung, Versichertennummer und Servicetelefon ein, auf Wunsch mit Foto der Karte. Das ist eine Kopie für den Notfall; als Nachweis beim Arzt gilt deine Versicherungskarte oder das, was deine Krankenkasse bzw. Versicherung dafür vorsieht. Dazu eine kurze Erklärung, was die GesundheitsID ist.
+> Trage für dich und deine Familie Krankenkasse bzw. Versicherung, Versichertennummer und Servicetelefon ein, auf Wunsch mit Fotos oder PDF der Karte. Das ist eine Kopie für den Notfall; als Nachweis beim Arzt gilt deine Versicherungskarte oder das, was deine Krankenkasse bzw. Versicherung dafür vorsieht. Dazu eine kurze Erklärung, was die GesundheitsID ist.
 >
 > **Hausapotheke**
 > Eine Checkliste für Verbandsmaterial und Hilfsmittel mit Erinnerung an Ablaufdaten. Welche Arzneimittel in deine Hausapotheke gehören, klärst du mit deiner Apotheke.
@@ -93,7 +93,7 @@ Wenn die Prüfer die Bestatter-Anfrage ausprobieren sollen, vorher in der Admin-
 
 Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md).
 
-**Daten auf dem Gerät gelten in beiden Stores nicht als „erhoben“.** Das betrifft Notfallpass, Versicherungsangaben mit Kartenfotos, Hausapotheke, Vorsorge-Angaben und Messwerte. Ob die Gerätesicherung daran etwas ändert, habe ich am 04.11.2026 in der Hilfe beider Stores nachgesehen:
+**Daten auf dem Gerät gelten in beiden Stores nicht als „erhoben“.** Das betrifft Notfallpass (mit Fotos und PDF-Dateien von Medikationsplan, Patientenverfügung und Versicherungskarte), Versicherungsangaben, Hausapotheke, Vorsorge-Angaben und Messwerte. Ob die Gerätesicherung daran etwas ändert, habe ich am 04.11.2026 in der Hilfe beider Stores nachgesehen:
 
 - **Apple:** „Erheben“ heißt, Daten so vom Gerät zu übertragen, dass der Entwickler oder seine Partner länger darauf zugreifen können, als für die Anfrage nötig ist. Daten, die nur auf dem Gerät verarbeitet werden, gelten nicht als erhoben ([App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/)).
 - **Google:** „Erheben“ heißt, Daten aus der App vom Gerät zu übertragen. Daten, die nur lokal verarbeitet werden, sind nicht anzugeben. Laut FAQ gilt das auch für Daten, die der Nutzer in seinen eigenen Cloud-Speicher hochlädt, wenn dafür die Bedingungen des Speicheranbieters gelten und die App selbst nie auf die Daten zugreift. Ebenfalls ausgenommen sind Daten, die Ende-zu-Ende-verschlüsselt übertragen werden ([Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)).
@@ -108,7 +108,7 @@ Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](R
 | Benutzerinhalte: andere Inhalte (Nachricht und ggf. Bestattungswünsche in der Anfrage; Fragen an den Assistenten) | ja | Anfrage: ja; Assistent: nein | App-Funktionalität |
 | Standort: genauer Standort | ja, nur nach Freigabe für die Suche, nicht gespeichert | nein | App-Funktionalität |
 | Gesundheit (Notfallpass, Messwerte: nur auf dem Gerät), Kennungen, Nutzungsdaten, Käufe, Absturz- und Leistungsdaten | nein | – | – |
-| Finanzinfos / sonstige Daten (Versicherungsangaben), Benutzerinhalte: Fotos (Patientenverfügung, Versicherungskarte) – nur auf dem Gerät | nein | – | – |
+| Finanzinfos / sonstige Daten (Versicherungsangaben), Benutzerinhalte: Fotos und Dateien (Medikationsplan, Patientenverfügung, Versicherungskarte) – nur auf dem Gerät | nein | – | – |
 
 **Google Play („Datensicherheit“):**
 
@@ -123,12 +123,12 @@ Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](R
 | App-Aktivitäten: sonstige nutzergenerierte Inhalte (Fragen an den Assistenten) | ja (optional) | nein | App-Funktionen | flüchtig verarbeitet |
 | Standort: genauer Standort | ja (optional) | nein | App-Funktionen | flüchtig verarbeitet |
 | Gesundheit und Fitness | nein | – | – | Notfallpass und Messwerte bleiben auf dem Gerät (und ggf. in der Gerätesicherung des Nutzers); ein PDF teilt der Nutzer selbst über das System |
-| Fotos und Videos; Finanzdaten (Versicherungsangaben) | nein | – | – | Kartenfotos und Versicherungsangaben bleiben auf dem Gerät (und ggf. in der Gerätesicherung des Nutzers) |
+| Fotos und Videos; Dateien und Dokumente; Finanzdaten (Versicherungsangaben) | nein | – | – | Fotos und PDF-Dateien (Medikationsplan, Patientenverfügung, Versicherungskarte) und Versicherungsangaben bleiben auf dem Gerät (und ggf. in der Gerätesicherung des Nutzers) |
 
 In der Play Console zusätzlich ausfüllen:
 
 - **„Gesundheits-Apps“:** wahrheitsgemäß beschreiben. Die App bietet Notrufnummern, allgemeine Informationen und ein Tagebuch für selbst eingetragene Blutdruck- und Blutzuckerwerte. Sie misst nichts, bewertet die Werte nicht und ist kein Medizinprodukt. Die Werte werden nur auf dem Gerät gespeichert. Keine Verbindung zu Messgeräten, Health Connect oder HealthKit.
-- **Berechtigungen für Fotos und Videos:** nichts zu erklären. Die App hat keine Leseberechtigung für Fotos (READ_MEDIA_IMAGES bzw. READ_EXTERNAL_STORAGE sind gesperrt) und nutzt die Fotoauswahl des Systems. Die Kamera-Berechtigung braucht keine eigene Erklärung in der Play Console.
+- **Berechtigungen für Fotos und Videos:** nichts zu erklären. Die App hat keine Leseberechtigung für Fotos (READ_MEDIA_IMAGES bzw. READ_EXTERNAL_STORAGE sind gesperrt) und nutzt die Fotoauswahl des Systems; PDF-Dateien wählt der Nutzer über die Dateiauswahl des Systems (ohne Speicher-Berechtigung). Ein PDF öffnet die App nur auf Tippen in einer Anzeige-App des Geräts. Die Kamera-Berechtigung braucht keine eigene Erklärung in der Play Console.
 - **Apple:** Die Begründungstexte für Kamera und Fotos stehen in `app.json` (Deutsch) und in `native-locales/` (9 Sprachen).
 - **Einstufung der Inhalte** (Fragebogen).
 - **Zielgruppe:** Erwachsene.

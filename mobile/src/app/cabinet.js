@@ -67,7 +67,7 @@ export default function Cabinet() {
           accessibilityLabel={`${item.title}: ${t("cabinet.have")}`}
         />
 
-        <DateField future label={t("cabinet.expires")} value={entry.expires || ""} onChange={(expires) => update(item, { expires })} />
+        <DateField kind="expiry" label={t("cabinet.expires")} value={entry.expires || ""} onChange={(expires) => update(item, { expires })} />
         {expiry === "expired" && <Badge variant="emergency" label={t("cabinet.expired")} />}
         {expiry === "soon" && <Badge label={t("cabinet.expiresSoon")} style={styles.soon} />}
       </Card>

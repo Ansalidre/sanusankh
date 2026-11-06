@@ -9,8 +9,8 @@ import SectionHeader from "@/components/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { H2, Muted } from "@/components/ui/Text";
+import { profileFiles } from "@/lib/documents";
 import { useI18n } from "@/lib/i18n";
-import { profileScans } from "@/lib/insurance";
 import { deleteScan } from "@/lib/scans";
 import { profiles } from "@/lib/storage";
 import { formatDate } from "@/lib/utils";
@@ -33,7 +33,7 @@ export default function EmergencyPass() {
         text: t("common.delete"),
         style: "destructive",
         onPress: () => {
-          profileScans(profile).forEach(deleteScan);
+          profileFiles(profile).forEach(deleteScan);
           profiles.remove(profile.id);
           setList(profiles.list());
         },

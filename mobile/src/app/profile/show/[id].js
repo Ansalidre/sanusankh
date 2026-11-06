@@ -1,9 +1,10 @@
-import { Image, Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { useKeepAwake } from "expo-keep-awake";
 import { StatusBar } from "expo-status-bar";
 import { Phone, Share2, X } from "lucide-react-native";
+import { DocumentGallery } from "@/components/Documents";
 import NotFound from "@/components/NotFound";
 import { Icon } from "@/components/ui/Icon";
 import { T } from "@/components/ui/Text";
@@ -24,7 +25,7 @@ function lines(text) {
     .filter(Boolean);
 }
 
-function Block({ label, items, none }) {
+function Block({ label, items, none, children }) {
   const { lang } = useI18n();
   return (
     <View style={styles.block}>
@@ -37,11 +38,12 @@ function Block({ label, items, none }) {
             {item}
           </T>
         ))
-      ) : (
+      ) : children ? null : (
         <T size="xl" color={GREY}>
           {none}
         </T>
       )}
+      {children}
     </View>
   );
 }
@@ -136,7 +138,9 @@ export default function EmergencyPassView() {
 
         <Block label={t("pass.allergies")} items={lines(p.allergies)} none={t("pass.none")} />
         <Block label={t("pass.conditions")} items={lines(p.conditions)} none={t("pass.none")} />
-        <Block label={t("pass.medications")} items={lines(p.medications)} none={t("pass.none")} />
+        <Block label={t("pass.medications")} items={lines(p.medications)} none={t("pass.none")}>
+          {p.medicationDocs?.length ? <DocumentGallery title={t("pass.medPlanShort")} pages={p.medicationDocs} height={320} wide /> : null}
+        </Block>
 
         {(p.doctorName || p.doctorPhone) && (
           <View style={styles.block}>
@@ -198,9 +202,7 @@ export default function EmergencyPassView() {
             ) : null}
             {ins.plan ? <T weight="semibold" size="xl" color={BLACK}>{`${t("ins.planShort")}: ${ins.plan}`}</T> : null}
             {ins.phone ? <CallButton number={ins.phone} color={BLACK} /> : null}
-            {[ins.cardFront, ins.cardBack].filter(Boolean).map((uri, i) => (
-              <Image key={uri} source={{ uri }} style={styles.scan} resizeMode="contain" accessibilityLabel={t(i === 0 && ins.cardFront ? "ins.front" : "ins.back")} />
-            ))}
+            <DocumentGallery title={t("ins.card")} pages={ins.cardDocs} height={240} wide />
           </View>
         )}
 
@@ -215,9 +217,7 @@ export default function EmergencyPassView() {
             {p.directive === "yes" && p.directiveLocation ? (
               <T weight="semibold" size="xl" color={BLACK}>{`${t("pass.directiveLocation")}: ${p.directiveLocation}`}</T>
             ) : null}
-            {p.directive === "yes" && p.directiveScan ? (
-              <Image source={{ uri: p.directiveScan }} style={styles.scan} resizeMode="contain" accessibilityLabel={t("pass.scan")} />
-            ) : null}
+            {p.directive === "yes" ? <DocumentGallery title={t("pass.directive")} pages={p.directiveDocs} height={320} wide /> : null}
             {p.proxyName || p.proxyPhone ? (
               <View style={styles.contact}>
                 <T weight="bold" size="lg" color={GREY}>
@@ -293,7 +293,6 @@ const styles = StyleSheet.create({
   },
   block: { borderTopWidth: 2, borderTopColor: "rgba(0,0,0,0.1)", paddingVertical: 14, gap: 6 },
   contact: { gap: 6, marginTop: 6 },
-  scan: { width: "100%", height: 320, marginTop: 8, borderRadius: 12, backgroundColor: "#F3F5F7" },
   share: {
     alignSelf: "flex-start",
     minHeight: 56,

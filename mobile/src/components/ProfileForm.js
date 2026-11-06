@@ -1,18 +1,20 @@
 import { useRef, useState } from "react";
-import { Alert, Image, StyleSheet, View } from "react-native";
-import { Camera, Image as ImageIcon, Plus, Save, Trash2 } from "lucide-react-native";
+import { StyleSheet, View } from "react-native";
+import { Plus, Save, Trash2 } from "lucide-react-native";
 import { DateField } from "@/components/DateField";
+import { DocumentPages } from "@/components/Documents";
 import InsuranceFields from "@/components/InsuranceFields";
 import LegalNote from "@/components/LegalNote";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { CheckRow } from "@/components/ui/CheckRow";
 import { SelectField } from "@/components/ui/SelectField";
-import { H2, Muted, T } from "@/components/ui/Text";
+import { H2, Muted } from "@/components/ui/Text";
 import { TextField } from "@/components/ui/TextField";
 import { useI18n } from "@/lib/i18n";
-import { EMPTY_INSURANCE, normalizeInsurance, profileScans } from "@/lib/insurance";
-import { deleteScan, deleteUnusedScans, pickScan } from "@/lib/scans";
+import { MAX_PAGES, migrateProfile, normalizePages, profileFiles } from "@/lib/documents";
+import { EMPTY_INSURANCE, normalizeInsurance } from "@/lib/insurance";
+import { deleteUnusedScans, SCAN_FOLDERS } from "@/lib/scans";
 
 const BLOOD_TYPES = ["0+", "0−", "A+", "A−", "B+", "B−", "AB+", "AB−"];
 const UNKNOWN = "unknown";
@@ -25,6 +27,7 @@ const EMPTY_PROFILE = {
   bloodType: "",
   conditions: "",
   medications: "",
+  medicationDocs: [], // Medikationsplan als Fotos/PDF (lib/documents.js)
   allergies: "",
   doctorName: "",
   doctorPhone: "",
@@ -34,7 +37,7 @@ const EMPTY_PROFILE = {
   directiveLocation: "",
   proxyName: "",
   proxyPhone: "",
-  directiveScan: "", // URI der App-eigenen Bildkopie (lib/scans.js)
+  directiveDocs: [], // Patientenverfügung als Fotos/PDF (lib/documents.js)
   // Bestattungswünsche – nur sichtbar, wenn funeralShare
   funeralProvider: "",
   funeralPhone: "",
@@ -43,9 +46,10 @@ const EMPTY_PROFILE = {
 };
 
 /** Formular für einen Notfallpass. Speichert nichts selbst – `onSubmit(profile)` übernimmt das. */
-export default function ProfileForm({ initial, onSubmit, onCancel }) {
+export default function ProfileForm({ initial: stored, onSubmit, onCancel }) {
   const { t } = useI18n();
   const nameRef = useRef(null);
+  const initial = stored ? migrateProfile(stored) : null;
   const [profile, setProfile] = useState(() => ({
     ...EMPTY_PROFILE,
     ...initial,
@@ -60,33 +64,20 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
   const addContact = () => setProfile((p) => ({ ...p, contacts: [...p.contacts, { name: "", relation: "", phone: "" }] }));
   const removeContact = (index) => setProfile((p) => ({ ...p, contacts: p.contacts.filter((_, i) => i !== index) }));
 
-  const addScan = async (source) => {
-    try {
-      const uri = await pickScan(source);
-      if (!uri) return;
-      if (profile.directiveScan && profile.directiveScan !== initial?.directiveScan) deleteScan(profile.directiveScan);
-      set("directiveScan")(uri);
-    } catch (e) {
-      Alert.alert(t("pass.scan"), t(e.code === "permission" ? "pass.scanPermission" : "pass.scanError"));
-    }
-  };
-
-  // Die gespeicherte Datei wird erst beim Speichern bzw. Löschen des Profils entfernt (Abbrechen bleibt möglich).
-  const removeScan = () => {
-    if (profile.directiveScan !== initial?.directiveScan) deleteScan(profile.directiveScan);
-    set("directiveScan")("");
-  };
-
   const submit = () => {
     if (!profile.name.trim()) {
       setError(t("pass.nameRequired"));
       nameRef.current?.focus();
       return;
     }
-    // Nicht mehr verwendete Bildkopien entfernen (ersetzt, gelöscht oder Verfügung auf „nein“ gesetzt)
-    const scan = profile.directive === "yes" ? profile.directiveScan : "";
-    const next = { ...profile, directiveScan: scan, insurance: normalizeInsurance(profile.insurance) };
-    deleteUnusedScans([...profileScans(initial), ...profileScans(profile)], profileScans(next));
+    // Nicht mehr verwendete Dateien entfernen (entfernt, abgebrochen oder Verfügung nicht mehr auf „ja“)
+    const next = {
+      ...profile,
+      medicationDocs: normalizePages(profile.medicationDocs),
+      directiveDocs: profile.directive === "yes" ? normalizePages(profile.directiveDocs) : [],
+      insurance: normalizeInsurance(profile.insurance),
+    };
+    deleteUnusedScans([...profileFiles(initial), ...profileFiles(profile)], profileFiles(next));
     onSubmit({
       ...next,
       name: profile.name.trim(),
@@ -94,9 +85,9 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
     });
   };
 
-  // Abbrechen: neu gewählte, nicht gespeicherte Fotos wieder entfernen.
+  // Abbrechen: neu gewählte, nicht gespeicherte Dateien wieder entfernen.
   const cancel = () => {
-    deleteUnusedScans(profileScans(profile), profileScans(initial));
+    deleteUnusedScans(profileFiles(profile), profileFiles(initial));
     onCancel();
   };
 
@@ -117,7 +108,7 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
 
       <CheckRow checked={profile.isSelf} onChange={set("isSelf")} label={t("pass.self")} hint={t("pass.selfHint")} />
 
-      <DateField label={t("pass.birth")} value={profile.birthDate} onChange={set("birthDate")} />
+      <DateField kind="birth" label={t("pass.birth")} value={profile.birthDate} onChange={set("birthDate")} />
 
       <SelectField
         label={t("pass.blood")}
@@ -128,6 +119,15 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
 
       <TextField label={t("pass.conditions")} hint={t("pass.multiHint")} multiline value={profile.conditions} onChangeText={set("conditions")} />
       <TextField label={t("pass.medications")} hint={t("pass.multiHint")} multiline value={profile.medications} onChangeText={set("medications")} />
+      <DocumentPages
+        title={t("pass.medPlan")}
+        hint={t("pass.medPlanHint")}
+        value={profile.medicationDocs}
+        onChange={set("medicationDocs")}
+        folder={SCAN_FOLDERS.medication}
+        saved={initial?.medicationDocs}
+        max={MAX_PAGES.medication}
+      />
       <TextField label={t("pass.allergies")} hint={t("pass.multiHint")} multiline value={profile.allergies} onChangeText={set("allergies")} />
 
       <TextField label={t("pass.doctor")} value={profile.doctorName} onChangeText={set("doctorName")} />
@@ -186,20 +186,15 @@ export default function ProfileForm({ initial, onSubmit, onCancel }) {
               value={profile.directiveLocation}
               onChangeText={set("directiveLocation")}
             />
-            <View style={styles.scan}>
-              <T weight="semibold">{t("pass.scan")}</T>
-              {profile.directiveScan ? (
-                <>
-                  <Image source={{ uri: profile.directiveScan }} style={styles.scanImage} resizeMode="contain" accessibilityLabel={t("pass.scan")} />
-                  <Button variant="ghost" size="sm" icon={Trash2} label={t("pass.scanRemove")} onPress={removeScan} style={styles.start} />
-                </>
-              ) : (
-                <View style={styles.scanButtons}>
-                  <Button variant="outline" icon={Camera} label={t("pass.scanCamera")} onPress={() => addScan("camera")} />
-                  <Button variant="outline" icon={ImageIcon} label={t("pass.scanLibrary")} onPress={() => addScan("library")} />
-                </View>
-              )}
-            </View>
+            <DocumentPages
+              title={t("pass.scan")}
+              hint={t("pass.scanHint")}
+              value={profile.directiveDocs}
+              onChange={set("directiveDocs")}
+              folder={SCAN_FOLDERS.directive}
+              saved={initial?.directiveDocs}
+              max={MAX_PAGES.directive}
+            />
           </>
         )}
         <TextField label={t("pass.proxyName")} value={profile.proxyName} onChangeText={set("proxyName")} />
@@ -244,7 +239,4 @@ const styles = StyleSheet.create({
   contact: { gap: 12 },
   start: { alignSelf: "flex-start" },
   actions: { gap: 12 },
-  scan: { gap: 8 },
-  scanButtons: { gap: 8 },
-  scanImage: { width: "100%", height: 220, borderRadius: 12, backgroundColor: "#F3F5F7" },
 });

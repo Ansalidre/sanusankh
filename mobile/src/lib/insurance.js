@@ -2,6 +2,7 @@
  * Versicherungsangaben je Notfallpass-Profil (profile.insurance) – nur auf dem Gerät.
  * Reine Hilfsfunktionen ohne React, damit sie auch im Test laufen.
  */
+import { normalizePages } from "./documents.js";
 
 export const INSURANCE_TYPES = ["statutory", "private"];
 
@@ -12,8 +13,7 @@ export const EMPTY_INSURANCE = {
   plan: "", // nur bei privat
   phone: "",
   note: "", // nie im Vollbild-Notfallpass
-  cardFront: "", // URI der App-eigenen Bildkopie (lib/scans.js)
-  cardBack: "",
+  cardDocs: [], // Fotos bzw. PDF der Karte (lib/documents.js)
   showInPass: true,
 };
 
@@ -29,7 +29,7 @@ export function insuranceOf(profile) {
 
 export function hasInsurance(insurance) {
   const i = { ...EMPTY_INSURANCE, ...insurance };
-  return Boolean(i.type || i.provider.trim() || i.number.trim() || i.plan.trim() || i.phone.trim() || i.note.trim() || i.cardFront || i.cardBack);
+  return Boolean(i.type || i.provider.trim() || i.number.trim() || i.plan.trim() || i.phone.trim() || i.note.trim() || i.cardDocs?.length);
 }
 
 /** Bereinigte Angaben zum Speichern: Text getrimmt, Tarif nur bei privat. */
@@ -42,8 +42,7 @@ export function normalizeInsurance(insurance) {
     plan: i.type === "private" ? i.plan.trim() : "",
     phone: i.phone.trim(),
     note: i.note.trim(),
-    cardFront: i.cardFront || "",
-    cardBack: i.cardBack || "",
+    cardDocs: normalizePages(i.cardDocs),
     showInPass: i.showInPass !== false,
   };
 }
@@ -52,12 +51,6 @@ export function normalizeInsurance(insurance) {
 export function copyProvider(target, source) {
   const s = insuranceOf({ insurance: source });
   return { ...EMPTY_INSURANCE, ...target, type: s.type, provider: s.provider, phone: s.phone };
-}
-
-/** Alle Bildkopien eines Profils (Verfügung und Versicherungskarte). */
-export function profileScans(profile) {
-  const i = insuranceOf(profile);
-  return [profile?.directiveScan, i.cardFront, i.cardBack].filter(Boolean);
 }
 
 /** Das eigene Profil: das als „ich“ markierte, sonst das erste. */
