@@ -83,6 +83,7 @@ export default function EmergencyPassView() {
       p.birthDate && t("pass.born", { date: formatDate(p.birthDate, lang) }),
       `${t("pass.blood")}: ${p.bloodType || t("pass.bloodUnknown")}`,
       p.allergies && `${t("pass.allergies")}: ${lines(p.allergies).join(", ")}`,
+      p.implants && `${t("pass.implants")}: ${lines(p.implants).join(", ")}`,
       p.conditions && `${t("pass.conditions")}: ${lines(p.conditions).join(", ")}`,
       p.medications && `${t("pass.medications")}: ${lines(p.medications).join(", ")}`,
       p.doctorName && `${t("pass.doctor")}: ${p.doctorName} ${p.doctorPhone || ""}`.trim(),
@@ -137,6 +138,7 @@ export default function EmergencyPassView() {
         </View>
 
         <Block label={t("pass.allergies")} items={lines(p.allergies)} none={t("pass.none")} />
+        {lines(p.implants).length ? <Block label={t("pass.implants")} items={lines(p.implants)} /> : null}
         <Block label={t("pass.conditions")} items={lines(p.conditions)} none={t("pass.none")} />
         <Block label={t("pass.medications")} items={lines(p.medications)} none={t("pass.none")}>
           {p.medicationDocs?.length ? <DocumentGallery title={t("pass.medPlanShort")} pages={p.medicationDocs} height={320} wide /> : null}

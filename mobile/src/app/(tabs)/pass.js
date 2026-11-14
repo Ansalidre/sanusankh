@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
-import { IdCard, Maximize2, Pencil, Plus, Trash2 } from "lucide-react-native";
+import { IdCard, Maximize2, Pencil, Plus, Printer, Trash2 } from "lucide-react-native";
 import IconBubble from "@/components/IconBubble";
 import LegalNote from "@/components/LegalNote";
 import { RoleTag } from "@/components/Roles";
@@ -67,6 +67,7 @@ export default function EmergencyPass() {
                 </Muted>
               </View>
               <Button variant="emergency" icon={Maximize2} label={t("pass.show")} onPress={() => router.push(`/profile/show/${p.id}`)} />
+              <Button variant="outline" icon={Printer} label={t("card.button")} onPress={() => router.push(`/profile/card/${p.id}`)} />
               <View style={styles.row}>
                 <Button variant="outline" icon={Pencil} label={t("common.edit")} onPress={() => router.push(`/profile/${p.id}`)} style={styles.flex} />
                 <Button variant="ghost" icon={Trash2} label={t("common.delete")} onPress={() => confirmRemove(p)} style={styles.flex} />

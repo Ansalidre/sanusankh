@@ -240,3 +240,122 @@ describe("Hausapotheke: eigene Einträge", () => {
     assert.match(src("lib/deviceData.js"), /cabinetOwnStore\.clear\(\)/);
   });
 });
+
+describe("Notfallkarte und Implantate", async () => {
+  const load = async (code) => {
+    const source = readFileSync(new URL(`../src/locales/${code}.js`, import.meta.url), "utf8");
+    return (await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`)).default;
+  };
+  const dicts = { de: await load("de"), ar: await load("ar") };
+  const t = (lang, key, vars) => {
+    let s = dicts[lang]?.[key] ?? dicts.de[key];
+    assert.ok(s, `Text fehlt: ${key}`);
+    for (const [k, v] of Object.entries(vars || {})) s = s.split(`{${k}}`).join(String(v));
+    return s;
+  };
+  const card = await import("../src/lib/emergencyCard.js");
+  const services = await import("../src/lib/freeServices.js");
+  const profile = {
+    name: "Erika Mustermann",
+    birthDate: "1948-03-07",
+    bloodType: "A+",
+    allergies: "Penicillin\nNüsse",
+    conditions: "Diabetes Typ 2",
+    implants: "Herzschrittmacher Medtronic Azure XT",
+    medications: "",
+    contacts: [{ name: "Max", relation: "Sohn", phone: "0170 1234567" }, { name: "", relation: "", phone: "" }],
+    doctorName: "Dr. Hausarzt",
+    doctorPhone: "030 123",
+    insurance: { provider: "AOK", number: "A123456789" },
+    directive: "yes",
+    directiveLocation: "Ordner im Flur",
+  };
+  // Sichtbarer Text eines HTML-Dokuments (ohne Tags, Entities aufgelöst, Leerraum vereinheitlicht).
+  const visible = (html) =>
+    html
+      .replace(/<style[\s\S]*?<\/style>/g, "")
+      .replace(/<svg[\s\S]*?<\/svg>/g, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ");
+
+  it("nur ausgefüllte Angaben zur Auswahl, Versicherung und Vorsorge abgewählt", () => {
+    const fields = card.availableFields(profile, t);
+    assert.ok(!fields.includes("medications") && !fields.includes("proxy"));
+    assert.ok(fields.includes("implants") && fields.includes("insurance") && fields.includes("directive"));
+    const sel = card.defaultSelection(profile, t);
+    assert.ok(sel.includes("implants") && sel.includes("contacts"));
+    assert.ok(!sel.includes("insurance") && !sel.includes("directive"));
+  });
+
+  it("QR-Text: deutsche Bezeichnungen, Werte, Stand – leere Kontakte fallen weg", () => {
+    const entries = card.cardEntries(profile, card.availableFields(profile, t), t);
+    const text = card.qrText(entries, "2026-11-14", t);
+    assert.match(text, /^NOTFALLINFORMATION\n/);
+    assert.match(text, /Implantate: Herzschrittmacher Medtronic Azure XT/);
+    assert.match(text, /Allergien: Penicillin; Nüsse/);
+    assert.match(text, /Notfallkontakte: Max \(Sohn\) · 0170 1234567\n/);
+    assert.match(text, /Geburtsdatum: 07\.03\.1948/);
+    assert.match(text, /Patientenverfügung: Ja · Ordner im Flur/);
+    assert.match(text, /Stand: 14\.11\.2026$/);
+    assert.doesNotMatch(text, /https?:|www\./);
+  });
+
+  it("alles im QR-Code steht lesbar auf dem Papier (Karte und A4, auch zweisprachig)", () => {
+    for (const lang of ["de", "ar"]) {
+      for (const format of card.FORMATS) {
+        const opts = { profile, selection: card.defaultSelection(profile, t), format, withQr: true, asOf: "2026-11-14", lang, t };
+        const prep = card.prepareCard(opts);
+        assert.equal(prep.problem, null, `${lang}/${format}: ${prep.problem}`);
+        const page = visible(card.buildCardHtml(opts));
+        for (const line of prep.text.split("\n")) {
+          const [label, ...rest] = line.split(": ");
+          const value = rest.join(": ");
+          assert.ok(page.includes(label), `${lang}/${format}: Bezeichnung „${label}“ fehlt`);
+          for (const v of (value || "").split("; ")) assert.ok(page.includes(v), `${lang}/${format}: Wert „${v}“ fehlt`);
+        }
+        assert.match(card.buildCardHtml(opts), /<svg[^>]+viewBox/);
+      }
+    }
+  });
+
+  it("UTF-8 im QR-Code, zu langer Text ergibt keinen QR-Code", () => {
+    assert.equal(card.utf8Bytes("aä€😀").length, 1 + 2 + 3 + 4);
+    assert.ok(card.makeQr("Nüsse"));
+    assert.equal(card.makeQr("x".repeat(5000)), null);
+  });
+
+  it("zu viel für die Karte: Hinweis statt abgeschnittenem Text", () => {
+    const long = { ...profile, conditions: Array.from({ length: 30 }, (_, i) => `Erkrankung Nummer ${i + 1} mit längerem Text`).join("\n") };
+    const opts = { profile: long, selection: card.availableFields(long, t), format: "card", withQr: false, asOf: "2026-11-14", lang: "de", t };
+    assert.equal(card.prepareCard(opts).problem, "tooLong");
+    assert.throws(() => card.buildCardHtml(opts));
+    assert.equal(card.prepareCard({ ...opts, format: "a4" }).problem, null);
+    assert.equal(card.prepareCard({ ...opts, selection: [] }).problem, "empty");
+    // Karte mit QR: der Code muss auf 27 mm noch lesbar sein (Module ≥ 0,3 mm)
+    const many = { ...profile, medications: Array.from({ length: 12 }, (_, i) => `Medikament ${i + 1} 100 mg`).join("\n") };
+    const qrOpts = { ...opts, profile: many, selection: card.availableFields(many, t), withQr: true };
+    assert.ok(["qrTooLong", "tooLong"].includes(card.prepareCard(qrOpts).problem));
+  });
+
+  it("Implantate in Formular, Vollbild und Teilen-Text", () => {
+    assert.match(src("components/ProfileForm.js"), /implants: ""/);
+    assert.match(src("components/ProfileForm.js"), /pass\.implantsHint/);
+    const show = src("app/profile/show/[id].js");
+    assert.match(show, /p\.implants && `\$\{t\("pass\.implants"\)\}/);
+    assert.match(show, /label=\{t\("pass\.implants"\)\}/);
+  });
+
+  it("kostenlose Verweise: nur https, Store-Links in der Store-App", () => {
+    for (const s of [services.ONCALL_SERVICE, services.EPRESCRIPTION_APP]) {
+      for (const url of [s.site, s.navi, s.ios, s.android].filter(Boolean)) assert.match(url, /^https:\/\//);
+      assert.ok(services.isStoreUrl(s.ios) && services.isStoreUrl(s.android) && !services.isStoreUrl(s.site));
+      assert.equal(services.storeUrl(s, "web"), null);
+    }
+    assert.equal(services.EPRESCRIPTION_APP.android, "https://play.google.com/store/apps/details?id=de.gematik.ti.erp.app");
+    assert.doesNotMatch(src("app/telemedicine.js") + src("app/pharmacy.js"), /comingSoon/);
+  });
+});

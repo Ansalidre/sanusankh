@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { Alert, Linking } from "react-native";
 import * as WebBrowser from "expo-web-browser";
+import { isStoreUrl } from "@/lib/freeServices";
 import { useI18n } from "@/lib/i18n";
 
 /** Macht aus einer Anzeige-Nummer eine tel:-URL. */
@@ -21,9 +22,9 @@ export function useCall() {
   );
 }
 
-/** Webseiten im In-App-Browser, alles andere (Karten-App, geo:) über das System. */
+/** Webseiten im In-App-Browser, alles andere (Karten-App, geo:, App Store, Google Play) über das System. */
 export function openExternal(url) {
-  if (/^https?:\/\//.test(url) && !url.startsWith("https://maps.apple.com")) {
+  if (/^https?:\/\//.test(url) && !url.startsWith("https://maps.apple.com") && !isStoreUrl(url)) {
     return WebBrowser.openBrowserAsync(url).catch(() => Linking.openURL(url));
   }
   return Linking.openURL(url).catch(() => {});

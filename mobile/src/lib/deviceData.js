@@ -4,7 +4,7 @@
  */
 import { cancelAllReminders } from "@/lib/reminders";
 import { deleteAllScans } from "@/lib/scans";
-import { deleteReports } from "@/lib/shareReport";
+import { CARD_FOLDER, deleteReports } from "@/lib/shareReport";
 import { cabinetOwnStore, cabinetStore, measurementStore, partnerCache, profiles, requestStore } from "@/lib/storage";
 
 export async function deleteAllDeviceData() {
@@ -16,5 +16,6 @@ export async function deleteAllDeviceData() {
   partnerCache.clear();
   deleteAllScans();
   deleteReports();
+  deleteReports(CARD_FOLDER);
   await cancelAllReminders();
 }

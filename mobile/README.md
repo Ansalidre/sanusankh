@@ -32,6 +32,10 @@ Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapot
 
 **Hausapotheke, eigene Einträge** (`src/lib/cabinet.js`, Speicher `cabinetOwn`, Fotos im Ordner `hausapotheke`): nur Freitext (Name, Menge oder Notiz), Ablaufdatum, bis 2 Fotos. Keine Vorschläge, Kategorien oder Anwendungshinweise (MDR), nie an die KI-Übersetzung. Erinnerungen wie bei der Checkliste, aber ohne den Namen im Mitteilungstext.
 
+**Notfallkarte** (`src/lib/emergencyCard.js`, Bildschirm `src/app/profile/card/[id].js`): Karte 85,6 × 54 mm zum Falten oder A4-Blatt, Angaben auswählbar (Versicherung und Vorsorge standardmäßig aus), HTML → `expo-print`. QR-Code mit `qrcode-generator` (reines JS, UTF-8, Fehlerkorrektur M): enthält genau die gewählten Angaben als Text mit deutschen Bezeichnungen und Stand-Datum – alles davon steht auch lesbar auf dem Papier (Test in `scripts/test-logic.mjs`). Passt der Text nicht auf die Karte oder der QR-Code nicht in 27 mm (Module ≥ 0,3 mm), sperrt der Bildschirm das Drucken mit Hinweis; nichts wird abgeschnitten. Feld **Implantate** (`implants`, Freitext) im Notfallpass.
+
+**Kostenlose Verweise** (`src/lib/freeServices.js`, nur Land DE): Patientenservice 116117 mit Patienten-Navi und 116117-App (Telemedizin), App „Das E-Rezept“ der gematik (Apotheken). Store-Links öffnen die Store-App. Links geprüft am 14.11.2026.
+
 Tests: `npm test` (`scripts/test-logic.mjs`, läuft auch in `npm run check`).
 
 **Sprache ≠ Land:** Die Sprache steuert nur die Texte. Das Land (Einstellung „Land“, beim ersten Start mit Vorschlag aus der Geräteregion abgefragt) steuert Notrufnummern, Kacheln und länderspezifische Inhalte. Der 112-Knopf funktioniert in allen Ländern.
@@ -163,7 +167,7 @@ assets/                      Icons, Splash (aus brand/logo.jpg), images/emblem.p
 scripts/                     check-i18n.mjs, check-content.mjs
 src/app/                     Bildschirme (Expo Router)
   (tabs)/                    index, emergency (Warnzeichen), guides (Erste-Hilfe-Themen), pass, more
-  guide/[slug]  profile/…    Erste-Hilfe-Thema mit Links, Notfallpass anlegen/bearbeiten/Vollbild
+  guide/[slug]  profile/…    Erste-Hilfe-Thema mit Links, Notfallpass anlegen/bearbeiten/Vollbild/Notfallkarte (profile/card/[id])
   cabinet/                   Hausapotheke: index (Checkliste und eigene Einträge), edit (eigenen Eintrag anlegen/bearbeiten)
   measurements/              Messwerte-Tagebuch: index (Liste, Kurve, PDF, Erinnerung), edit (Eintrag anlegen/bearbeiten)
   insurance/                 Meine Versicherung: index (Anzeige je Profil, GesundheitsID), edit (Angaben bearbeiten)
@@ -175,5 +179,5 @@ src/content/                 gepflegte Inhalte als JSON: countries, medicineCabi
 src/data/                    Sprachkonfiguration (languages.js), Warnzeichen, Erste-Hilfe-Themen
 src/locales/                 eine Datei pro Sprache (de, en, tr, ar, ru, uk, pl, it, fr)
 src/lib/                     i18n (Sprache + Land), content, storage, api, ai, partners, geo, links, reminders, scans, theme,
-                             measurements, measurementReport, shareReport, confirm, insurance, deviceData, roles, cabinet, documents
+                             measurements, measurementReport, shareReport, confirm, insurance, deviceData, roles, cabinet, documents, emergencyCard, freeServices
 ```

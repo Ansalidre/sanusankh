@@ -33,6 +33,7 @@ const EMPTY_PROFILE = {
   medications: "",
   medicationDocs: [], // Medikationsplan als Fotos/PDF (lib/documents.js)
   allergies: "",
+  implants: "", // z. B. Herzschrittmacher – freier Text, auch auf Notfallkarte und QR-Code (lib/emergencyCard.js)
   doctorName: "",
   doctorPhone: "",
   contacts: [{ name: "", relation: "", phone: "" }],
@@ -156,6 +157,7 @@ export default function ProfileForm({ initial: stored, role, onSubmit, onCancel 
         max={MAX_PAGES.medication}
       />
       <TextField label={t("pass.allergies")} hint={t("pass.multiHint")} multiline value={profile.allergies} onChangeText={set("allergies")} />
+      <TextField label={t("pass.implants")} hint={t("pass.implantsHint")} multiline value={profile.implants} onChangeText={set("implants")} />
 
       <TextField label={t("pass.doctor")} value={profile.doctorName} onChangeText={set("doctorName")} />
       <TextField

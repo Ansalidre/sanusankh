@@ -8,6 +8,7 @@ Die App ist so umgebaut, dass weder eine medizinische Fachprüfung noch eine anw
 - KI ohne Gesundheitsberatung.
 - Keine vergüteten Versicherungslinks.
 - Vorerst keine Provision von Bestattern: Kein Bestatter hat eine Provisionsvereinbarung, die App zeigt keinen Provisionshinweis.
+- Version 1 ist kostenlos: keine Werbung, kein Abo, keine Einnahmen. Telemedizin und Apotheken verweisen nur auf kostenlose öffentliche Angebote (116117, E-Rezept-App der gematik), ohne Platzhalter für Partner.
 
 Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern ist erst nötig, wenn eine Provision vereinbart wird (Abschnitt 3).** Bis dahin tritt Dennis als Privatperson ohne Händlerstatus auf.
 
@@ -40,7 +41,6 @@ Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern
 | Bestatter, die über die App angefragt werden können | Zustimmung des Bestatters per E-Mail genügt (gelistet werden, Anfragen bekommen, Daten nur für die Anfrage nutzen). Pflege in `/admin/` → „Bestatter“: Name, Adresse, Koordinaten, Telefon, Website, Rabatt mit Bedingungen, Leistungen mit Richtpreisen, E-Mail für Anfragen, Freischaltung, Ansprechpartner. „Provisionsvereinbarung liegt vor“ **nicht** ankreuzen. |
 | Logo als Vektordatei (SVG) oder in höherer Auflösung | `assets/brand/` – Icons wurden aus dem 1254-px-JPG erzeugt |
 | Store-Screenshots | iPhone und Android |
-| Telemedizin-Partner und Online-Apotheke | Derzeit Platzhalter („Demnächst verfügbar“) in `src/app/telemedicine.js` und `src/app/pharmacy.js` |
 
 ## 2. Rechtstexte und Store-Angaben (ohne Anwalt)
 

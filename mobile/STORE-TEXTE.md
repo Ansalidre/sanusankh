@@ -46,7 +46,13 @@ Entwurf für App Store und Google Play. Die Texte beschreiben die App so, wie si
 > Finde Apotheken, Notdienst-Apotheken und Kliniken auf der Karte und starte die Route in deiner Karten-App. Dein Standort wird nur für die Suche genutzt und nicht gespeichert.
 >
 > **Notfallpass**
-> Halte wichtige Angaben für Rettungskräfte bereit – für dich, deine Partnerin oder deinen Partner, deine Kinder und weitere Personen, um die du dich kümmerst. Zum Beispiel Kontaktpersonen, Allergien und Hinweise zu deiner Patientenverfügung. Den Medikationsplan vom Arzt und die Patientenverfügung kannst du als Fotos (auch mehrere Seiten) oder PDF hinzufügen und im Notfall groß zeigen. Der Notfallpass wird auf deinem Gerät gespeichert, nicht bei SanusAnkh.
+> Halte wichtige Angaben für Rettungskräfte bereit – für dich, deine Partnerin oder deinen Partner, deine Kinder und weitere Personen, um die du dich kümmerst. Zum Beispiel Kontaktpersonen, Allergien, Implantate wie einen Herzschrittmacher und Hinweise zu deiner Patientenverfügung. Den Medikationsplan vom Arzt und die Patientenverfügung kannst du als Fotos (auch mehrere Seiten) oder PDF hinzufügen und im Notfall groß zeigen. Der Notfallpass wird auf deinem Gerät gespeichert, nicht bei SanusAnkh.
+>
+> **Notfallkarte zum Ausdrucken**
+> Drucke aus deinem Notfallpass eine Karte fürs Portemonnaie oder ein A4-Blatt für die Notfalldose. Du wählst selbst, welche Angaben draufstehen. Auf Wunsch mit QR-Code, der genau diese Angaben als Text enthält – ohne Link und ohne Internet.
+>
+> **Hilfe, wenn die Praxis zu ist**
+> Verweise auf den Patientenservice 116117 mit dem Patienten-Navi und auf die kostenlose E-Rezept-App der gematik.
 >
 > **Meine Versicherung**
 > Trage für dich und deine Familie Krankenkasse bzw. Versicherung, Versichertennummer und Servicetelefon ein, auf Wunsch mit Fotos oder PDF der Karte. Das ist eine Kopie für den Notfall; als Nachweis beim Arzt gilt deine Versicherungskarte oder das, was deine Krankenkasse bzw. Versicherung dafür vorsieht. Dazu eine kurze Erklärung, was die GesundheitsID ist.
