@@ -3,7 +3,7 @@
     "name": "SanusAnkh",
     "slug": "sanusankh",
     "scheme": "sanusankh",
-    "version": "0.9.0-test2",
+    "version": "0.9.0-test3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -37,7 +37,7 @@
     },
     "android": {
       "package": "de.sanusankh.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#05080A",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -46,11 +46,13 @@
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE"
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ]
     },
     "plugins": [
       "expo-router",
+      "./plugins/withBackupRules",
       "expo-localization",
       [
         "expo-location",

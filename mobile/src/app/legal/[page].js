@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Muted, T } from "@/components/ui/Text";
 import { SITE_URL } from "@/lib/api";
+import { AI_ENABLED } from "@/lib/features";
 import { useI18n } from "@/lib/i18n";
 import { openExternal } from "@/lib/links";
 
@@ -43,12 +44,17 @@ const HINTS = (
     </Para>
     <H>Im Notfall</H>
     <Para>Bei Lebensgefahr immer sofort den Notruf 112 wählen.</Para>
-    <H>KI-Assistent</H>
-    <Para>
-      Der Assistent beantwortet Fragen zur App, zu Anlaufstellen und zu Vorsorge-Themen. Gesundheitsfragen beantwortet er
-      nicht, sondern verweist auf 112, den ärztlichen Bereitschaftsdienst oder die Hausarztpraxis. Antworten und
-      Übersetzungen werden automatisch erzeugt und können Fehler enthalten. Im Zweifel gilt der deutsche Originaltext.
-    </Para>
+    {/* Version 1: KI ausgeschaltet (lib/features.js) */}
+    {AI_ENABLED && (
+      <>
+        <H>KI-Assistent</H>
+        <Para>
+          Der Assistent beantwortet Fragen zur App, zu Anlaufstellen und zu Vorsorge-Themen. Gesundheitsfragen beantwortet er
+          nicht, sondern verweist auf 112, den ärztlichen Bereitschaftsdienst oder die Hausarztpraxis. Antworten und
+          Übersetzungen werden automatisch erzeugt und können Fehler enthalten. Im Zweifel gilt der deutsche Originaltext.
+        </Para>
+      </>
+    )}
     <H>Externe Inhalte</H>
     <Para>
       Für die Inhalte verlinkter Websites (z. B. DRK, Johanniter, Malteser, Notdienstsuche, OpenStreetMap) sind

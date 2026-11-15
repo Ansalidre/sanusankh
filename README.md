@@ -25,6 +25,8 @@ Die Texte kommen aus einem Generator (siehe [mobile/RECHTSTEXTE-ANGABEN.md](mobi
 
 ## KI-Funktion
 
+**Version 1:** Die App ruft diese Funktion nicht auf (`mobile/src/lib/features.js`, `AI_ENABLED = false`). `ANTHROPIC_API_KEY` in Netlify nicht setzen; ohne Key ruft die Funktion Anthropic nie auf. Kommt der Assistent per Update, gilt der Rest dieses Abschnitts.
+
 `netlify/functions/assistant.mjs` (Pfad `/api/assistant`) nutzt das Anthropic SDK:
 
 - `POST { mode: "ask", question, language, country }` → `{ answer }`

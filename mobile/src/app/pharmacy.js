@@ -38,7 +38,7 @@ export default function Pharmacy() {
           <H2>{t("pharmacy.dutyTitle")}</H2>
           {dutyLink && <T>{t("pharmacy.dutyText")}</T>}
           {dutyLink}
-          {duty.phone && <NumberCard number={duty.phone} icon="Phone" label={t("pharmacy.dutyPhone")} />}
+          {duty.phone && <NumberCard number={duty.phone} icon="Phone" label={t(duty.freeLandline ? "pharmacy.dutyPhone" : "pharmacy.dutyPhoneAny")} />}
         </Card>
       )}
 

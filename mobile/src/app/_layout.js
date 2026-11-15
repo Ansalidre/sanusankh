@@ -18,6 +18,7 @@ import { IBMPlexSansArabic_700Bold } from "@expo-google-fonts/ibm-plex-sans-arab
 import DisclaimerGate from "@/components/DisclaimerGate";
 import { ToastProvider } from "@/components/ui/Toast";
 import { I18nProvider, useI18n } from "@/lib/i18n";
+import { migrateDocumentFiles } from "@/lib/fileMigration";
 import { initStorage } from "@/lib/storage";
 import { colors, fonts } from "@/lib/theme";
 
@@ -41,7 +42,12 @@ export default function RootLayout() {
   const ready = (fontsLoaded || Boolean(fontError)) && storageReady;
 
   useEffect(() => {
-    initStorage().finally(() => setStorageReady(true));
+    initStorage()
+      .then(() => migrateDocumentFiles())
+      .catch(() => {
+        // Umstellung der Dateiablage fehlgeschlagen – die Dateien bleiben am alten Ort und funktionieren weiter
+      })
+      .finally(() => setStorageReady(true));
   }, []);
 
   useEffect(() => {

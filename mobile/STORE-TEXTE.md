@@ -1,6 +1,8 @@
-# Store-Texte (Entwurf, Deutsch)
+# Store-Texte (Entwurf, Deutsch und Englisch)
 
-Entwurf für App Store und Google Play. Die Texte beschreiben die App so, wie sie nach dem Umbau ist: Sie sammelt Nummern, Anlaufstellen und Informationen. Sie gibt keine individuellen Empfehlungen.
+Entwurf für App Store und Google Play, Stand Version 1. Die Texte beschreiben die App so, wie sie ist: Sie sammelt Nummern, Anlaufstellen und Informationen. Sie gibt keine individuellen Empfehlungen.
+
+**Version 1:** alles kostenlos, keine Werbung, kein Abo, keine Einnahmen. Der KI-Assistent ist in Version 1 ausgeblendet (`src/lib/features.js`) und kommt später per Update. Bis dahin taucht er in keinem Store-Text, Screenshot oder Datenschutzformular auf. Die Bestatter-Anfragen sind in Version 1 enthalten.
 
 **Wortwahl:** In Store-Texten, Screenshots und Werbung bitte nie verwenden: Symptom-Check, Einschätzung, Diagnose, Dringlichkeit. Ebenfalls vermeiden: „erkennt“, „prüft deine Beschwerden“, „sagt dir, was du hast“, „Gesundheitslotse“. Solche Begriffe würden eine medizinische Zweckbestimmung nahelegen.
 
@@ -66,17 +68,71 @@ Entwurf für App Store und Google Play. Die Texte beschreiben die App so, wie si
 > **Vorsorge**
 > Informationen zu Patientenverfügung, Vorsorgevollmacht und Bestattung, Bestatter in deiner Nähe und neutrale Informationen zur Sterbegeldversicherung. Bei ausgewählten Bestattern kannst du direkt eine Anfrage stellen, teils mit Rabatt.
 >
-> **Assistent**
-> Stell Fragen zur App, zu Anlaufstellen wie Notdienst-Apotheken und zur Vorsorge. Gesundheitsfragen beantwortet der Assistent nicht, er verweist dafür auf 112, den ärztlichen Bereitschaftsdienst oder deine Hausarztpraxis.
->
 > **Deine Daten bleiben bei dir**
-> Kein Konto, kein Tracking, keine Werbung. Notfallpass, Versicherungsangaben, Vorsorge-Angaben, Hausapotheke und Messwerte liegen auf deinem Gerät und, falls du das eingeschaltet hast, in der Sicherung deines Google- bzw. Apple-Kontos. An SanusAnkh werden sie nicht übertragen.
+> Kein Konto, kein Tracking, keine Werbung. Notfallpass, Versicherungsangaben, Vorsorge-Angaben, Hausapotheke und Messwerte liegen auf deinem Gerät und, falls du das eingeschaltet hast, in der Sicherung deines Google- bzw. Apple-Kontos. Fotos und PDFs von Medikationsplan, Patientenverfügung und Versicherungskarte nimmt Android nicht in die Google-Sicherung auf, sondern nur bei der direkten Übertragung auf ein neues Handy mit. An SanusAnkh werden deine Daten nicht übertragen.
 >
-> **Sprachen:** Deutsch, Englisch, Türkisch, Arabisch, Russisch, Ukrainisch, Polnisch, Italienisch, Französisch.
+> **Sprachen:** Deutsch, Englisch, Türkisch, Arabisch, Russisch, Ukrainisch, Polnisch, Italienisch, Französisch. Einige Informationstexte (z. B. zur Vorsorge) gibt es vorerst nur auf Deutsch.
 >
 > **Wichtig:** SanusAnkh ist kein Medizinprodukt und ersetzt keine ärztliche Beratung. Bei Lebensgefahr immer sofort 112 anrufen.
 
-Sobald es eine Provisionsvereinbarung gibt, den Satz ergänzen: „Beauftragst du einen Partner-Bestatter, erhält SanusAnkh von ihm eine Provision – du zahlst dadurch nicht mehr.“
+Version 1 hat keine Provisionsvereinbarung. Erst wenn es eine gibt, den Satz ergänzen: „Beauftragst du einen Partner-Bestatter, erhält SanusAnkh von ihm eine Provision – du zahlst dadurch nicht mehr.“
+
+## English (App Store and Google Play)
+
+Same content as the German listing, for the English store pages (en-GB and en-US). Word rules apply in English too: never use symptom checker, assessment, diagnosis, urgency, triage; for the diary never use monitoring, tracking of values, control, analysis, target, limit or normal range, trend, "too high"/"too low", medication, insulin, therapy, diabetes management. For "My insurance" never use "digital insurance card" or "eGK".
+
+| Field | Text | Length / limit |
+| --- | --- | --- |
+| Name (both stores) | SanusAnkh – Emergency & Care | 28 / 30 |
+| Subtitle (Apple) | 112, planning ahead & diary | 27 / 30 |
+| Promotional text (Apple) | Emergency numbers in one tap, pharmacies and hospitals nearby, your emergency card on your device and first aid from German Red Cross, Johanniter and Malteser. | 159 / 170 |
+| Keywords (Apple) | first aid,pharmacy,ICE,hospital,advance directive,funeral,first aid kit,printable card,wallet card | 98 / 100 |
+| Short description (Google) | Call 112, emergency card, first-aid kit and a blood pressure & sugar diary | 74 / 80 |
+| Category | Apple: Reference (secondary: Lifestyle). Google: Books & Reference. Not "Medical". | – |
+
+> SanusAnkh brings together what matters in an emergency and when planning ahead – clearly laid out, in 9 languages and without an account.
+>
+> **Emergency calls in one tap**
+> Call 112 and other important numbers straight from the app: out-of-hours medical service, poison control, police, fire service and crisis lines. The numbers match your country.
+>
+> **When to call 112?**
+> A general overview of warning signs that mean you should call the emergency number right away – the same for everyone and available offline.
+>
+> **First-aid know-how from aid organisations**
+> For 18 topics, from resuscitation to hypothermia, SanusAnkh takes you straight to the information of the German Red Cross, the Johanniter and the Malteser.
+>
+> **Pharmacies and hospitals nearby**
+> Find pharmacies, on-duty pharmacies and hospitals on the map and start the route in your maps app. Your location is only used for the search and is not stored.
+>
+> **Emergency card**
+> Keep important details ready for paramedics – for yourself, your partner, your children and other people you care for. For example emergency contacts, allergies, implants such as a pacemaker and notes on your advance directive. Add your medication plan from your doctor and your advance directive as photos (several pages, too) or PDF and show them full screen in an emergency. The emergency card is stored on your device, not with SanusAnkh.
+>
+> **Printable emergency card**
+> Print a wallet card or an A4 sheet for your emergency box from your emergency card. You choose which details appear on it. Optionally with a QR code that contains exactly these details as text – no link, no internet needed.
+>
+> **Help when the surgery is closed**
+> Links to the German patient service 116117 with its Patienten-Navi and to the free e-prescription app of gematik.
+>
+> **My insurance**
+> Enter your health insurer, insurance number and service phone for yourself and your family, optionally with photos or a PDF of the card. This is a copy for emergencies; at the doctor's, your insurance card or whatever your insurer provides for this counts as proof. Plus a short explanation of what the GesundheitsID is.
+>
+> **First-aid kit**
+> A checklist for dressings and supplies with reminders for expiry dates. Add your own entries too: name, quantity or note, expiry date and optionally a photo of the pack – only what you enter yourself. Please discuss questions about your medicines with your pharmacy or doctor.
+>
+> **Readings diary**
+> Enter blood pressure and blood sugar with date, time and a note. See your entries as a list and as a simple chart over 7, 30 or 90 days and share them as a PDF with your doctor's surgery. If you like, the app reminds you daily to make an entry. The diary only stores your readings; discuss them with your doctor.
+>
+> **Planning ahead**
+> Information on advance directives, lasting power of attorney and funerals, funeral directors near you and neutral information on funeral expenses insurance. You can send a request directly to selected funeral directors, some with a discount.
+>
+> **Your data stays with you**
+> No account, no tracking, no ads. Your emergency card, insurance details, planning details, first-aid kit and readings are stored on your device and, if you have turned this on, in the backup of your Google or Apple account. On Android, photos and PDFs of your medication plan, advance directive and insurance card are not included in the Google backup, only in a direct transfer to a new phone. Your data is not sent to SanusAnkh.
+>
+> **Languages:** German, English, Turkish, Arabic, Russian, Ukrainian, Polish, Italian, French. Some information texts (for example on planning ahead) are only available in German for now.
+>
+> **Important:** SanusAnkh is not a medical device and does not replace medical advice. If someone's life is in danger, always call 112 immediately.
+
+Note for the English listing: 116117, the e-prescription app and "My insurance" apply to Germany only; the app shows them only when Germany is selected. The description says so implicitly ("German patient service"); if Apple or Google object, add "(Germany)" after those headings.
 
 ## Händlerstatus (EU-Gesetz über digitale Dienste)
 
@@ -91,19 +147,20 @@ Begründung vorerst: Dennis veröffentlicht die App als Privatperson, sie ist ko
 
 ## Hinweis für die App-Prüfung (App Review Notes / Play Console)
 
-> SanusAnkh is not a medical device. The app does not ask about symptoms or evaluate user input. It shows a fixed, general list of warning signs for calling the emergency number 112 and links to first-aid pages of recognised aid organisations (German Red Cross, Johanniter, Malteser). The AI assistant answers questions about the app, local services and planning ahead. It does not answer health questions and refers users to 112, the out-of-hours medical service or their doctor. No account is required. Funeral requests: users can send a request to a listed funeral director; the request is forwarded by e-mail; no payments are processed in the app. Readings diary: users can type in their own blood pressure and blood sugar readings; the app only stores and lists them, shows a simple chart over 7, 30 or 90 days and can create a PDF that the user shares via the system share sheet. The app does not evaluate the readings: no target or limit values, no colour coding by value, no trend statements, no advice on medication or insulin. The readings stay on the device and are not sent to our server or to the AI assistant; the assistant refers questions about readings to the user's doctor. My insurance: users can store their own health insurance details (insurer, insurance number, service phone, optional photos of the card) per emergency-card profile. This is only a copy for emergencies, stored on the device; it is not a digital insurance card and not proof of insurance. The camera is used only when the user takes a photo of their advance directive or insurance card; photos are chosen with the system photo picker and copied into the app's private storage. "Delete all data on this device" in the settings removes all locally stored data. The app uses only local notifications (expiry reminders for the first-aid kit and an optional daily reminder to enter readings), no push notifications.
+> SanusAnkh is not a medical device. The app does not ask about symptoms or evaluate user input. It shows a fixed, general list of warning signs for calling the emergency number 112 and links to first-aid pages of recognised aid organisations (German Red Cross, Johanniter, Malteser). There is no AI or chatbot feature in this version. No account is required. Funeral requests: users can send a request to a listed funeral director; the request is forwarded by e-mail; no payments are processed in the app. Readings diary: users can type in their own blood pressure and blood sugar readings; the app only stores and lists them, shows a simple chart over 7, 30 or 90 days and can create a PDF that the user shares via the system share sheet. The app does not evaluate the readings: no target or limit values, no colour coding by value, no trend statements, no advice on medication or insulin. The readings stay on the device and are not sent to our server. My insurance: users can store their own health insurance details (insurer, insurance number, service phone, optional photos of the card) per emergency-card profile. This is only a copy for emergencies, stored on the device; it is not a digital insurance card and not proof of insurance. Printable emergency card: the app builds a wallet card or A4 sheet from the user's own entries and hands it to the system print dialog; the optional QR code contains the same text that is printed, no link. The camera is used only when the user takes a photo of their medication plan, advance directive, insurance card or a first-aid kit item; photos are chosen with the system photo picker and copied into the app's private storage. "Delete all data on this device" in the settings removes all locally stored data. The app uses only local notifications (expiry reminders for the first-aid kit and an optional daily reminder to enter readings), no push notifications.
 
 Wenn die Prüfer die Bestatter-Anfrage ausprobieren sollen, vorher in der Admin-Ansicht einen Test-Bestatter in einer bekannten Stadt anlegen und die Stadt hier nennen.
 
 ## Datenschutzangaben in den Stores
 
-Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md).
+Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md). In Version 1 gibt es keine KI: Anthropic wird nicht genutzt und nicht angegeben.
 
 **Daten auf dem Gerät gelten in beiden Stores nicht als „erhoben“.** Das betrifft Notfallpass (mit Fotos und PDF-Dateien von Medikationsplan, Patientenverfügung und Versicherungskarte), Versicherungsangaben, Hausapotheke (mit eigenen Einträgen und Fotos der Packung), Vorsorge-Angaben und Messwerte. Ob die Gerätesicherung daran etwas ändert, habe ich am 04.11.2026 in der Hilfe beider Stores nachgesehen:
 
 - **Apple:** „Erheben“ heißt, Daten so vom Gerät zu übertragen, dass der Entwickler oder seine Partner länger darauf zugreifen können, als für die Anfrage nötig ist. Daten, die nur auf dem Gerät verarbeitet werden, gelten nicht als erhoben ([App Privacy Details](https://developer.apple.com/app-store/app-privacy-details/)).
 - **Google:** „Erheben“ heißt, Daten aus der App vom Gerät zu übertragen. Daten, die nur lokal verarbeitet werden, sind nicht anzugeben. Laut FAQ gilt das auch für Daten, die der Nutzer in seinen eigenen Cloud-Speicher hochlädt, wenn dafür die Bedingungen des Speicheranbieters gelten und die App selbst nie auf die Daten zugreift. Ebenfalls ausgenommen sind Daten, die Ende-zu-Ende-verschlüsselt übertragen werden ([Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)).
 - **Ergebnis:** Keiner der beiden Stores erwähnt die Sicherung durch das Betriebssystem ausdrücklich. Die iCloud-Sicherung und die Android-Sicherung macht aber das Betriebssystem im Konto des Nutzers, nach den Bedingungen von Apple bzw. Google. SanusAnkh überträgt dabei nichts und hat keinen Zugriff. Die Android-Sicherung ist ab Android 9 mit Displaysperre Ende-zu-Ende-verschlüsselt. Die Sicherung ist daher **keine Erhebung durch SanusAnkh**, und die Angaben unten bleiben bei „Gesundheit: nein“.
+- **Unterschied je System (seit 0.9.0-test3):** Unter iOS sind die Dokumente (Fotos und PDFs) im iCloud-Backup. Unter Android nimmt die App sie aus der Google-Sicherung aus; ab Android 9 kommen sie bei der direkten Übertragung von Gerät zu Gerät mit, unter Android 7 und 8 gar nicht. Die App sagt das unter den Dokumenten.
 - **Offen bleibt die Datenschutzerklärung:** Die Sicherung wird dort und in den App-Texten offen erwähnt. Vor dem Einreichen die beiden Hilfeseiten noch einmal prüfen, ob sich etwas geändert hat.
 
 **Apple („App-Datenschutz“):** Tracking: **nein**.
@@ -111,7 +168,7 @@ Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](R
 | Datentyp | Erhoben | Mit Identität verknüpft | Zweck |
 | --- | --- | --- | --- |
 | Kontaktinformationen: Name, E-Mail-Adresse, Telefonnummer (optional) | ja, nur bei einer Bestatter-Anfrage | ja | App-Funktionalität |
-| Benutzerinhalte: andere Inhalte (Nachricht und ggf. Bestattungswünsche in der Anfrage; Fragen an den Assistenten) | ja | Anfrage: ja; Assistent: nein | App-Funktionalität |
+| Benutzerinhalte: andere Inhalte (Nachricht und ggf. Bestattungswünsche in der Anfrage) | ja, nur bei einer Bestatter-Anfrage | ja | App-Funktionalität |
 | Standort: genauer Standort | ja, nur nach Freigabe für die Suche, nicht gespeichert | nein | App-Funktionalität |
 | Gesundheit (Notfallpass, Messwerte: nur auf dem Gerät), Kennungen, Nutzungsdaten, Käufe, Absturz- und Leistungsdaten | nein | – | – |
 | Finanzinfos / sonstige Daten (Versicherungsangaben), Benutzerinhalte: Fotos und Dateien (Medikationsplan, Patientenverfügung, Versicherungskarte) – nur auf dem Gerät | nein | – | – |
@@ -126,15 +183,14 @@ Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](R
 | --- | --- | --- | --- | --- |
 | Personenbezogene Daten: Name, E-Mail-Adresse, Telefonnummer | ja (optional, nur bei Anfrage) | ja (Bestatter) | App-Funktionen | nicht auf dem Server gespeichert |
 | Nachrichten: sonstige In-App-Nachrichten (Nachricht an den Bestatter) | ja (optional) | ja (Bestatter) | App-Funktionen | |
-| App-Aktivitäten: sonstige nutzergenerierte Inhalte (Fragen an den Assistenten) | ja (optional) | nein | App-Funktionen | flüchtig verarbeitet |
 | Standort: genauer Standort | ja (optional) | nein | App-Funktionen | flüchtig verarbeitet |
 | Gesundheit und Fitness | nein | – | – | Notfallpass und Messwerte bleiben auf dem Gerät (und ggf. in der Gerätesicherung des Nutzers); ein PDF teilt der Nutzer selbst über das System |
-| Fotos und Videos; Dateien und Dokumente; Finanzdaten (Versicherungsangaben) | nein | – | – | Fotos und PDF-Dateien (Medikationsplan, Patientenverfügung, Versicherungskarte) und Versicherungsangaben bleiben auf dem Gerät (und ggf. in der Gerätesicherung des Nutzers) |
+| Fotos und Videos; Dateien und Dokumente; Finanzdaten (Versicherungsangaben) | nein | – | – | Fotos und PDF-Dateien (Medikationsplan, Patientenverfügung, Versicherungskarte) und Versicherungsangaben bleiben auf dem Gerät (iOS: ggf. im iCloud-Backup; Android: nicht in der Google-Sicherung, nur bei Gerät-zu-Gerät-Übertragung) |
 
 In der Play Console zusätzlich ausfüllen:
 
 - **„Gesundheits-Apps“:** wahrheitsgemäß beschreiben. Die App bietet Notrufnummern, allgemeine Informationen und ein Tagebuch für selbst eingetragene Blutdruck- und Blutzuckerwerte. Sie misst nichts, bewertet die Werte nicht und ist kein Medizinprodukt. Die Werte werden nur auf dem Gerät gespeichert. Keine Verbindung zu Messgeräten, Health Connect oder HealthKit.
-- **Berechtigungen für Fotos und Videos:** nichts zu erklären. Die App hat keine Leseberechtigung für Fotos (READ_MEDIA_IMAGES bzw. READ_EXTERNAL_STORAGE sind gesperrt) und nutzt die Fotoauswahl des Systems; PDF-Dateien wählt der Nutzer über die Dateiauswahl des Systems (ohne Speicher-Berechtigung). Ein PDF öffnet die App nur auf Tippen in einer Anzeige-App des Geräts. Die Kamera-Berechtigung braucht keine eigene Erklärung in der Play Console.
+- **Berechtigungen für Fotos und Videos:** nichts zu erklären. Die App hat keine Leseberechtigung für Fotos (READ_MEDIA_IMAGES bzw. READ_EXTERNAL_STORAGE sind gesperrt) und nutzt die Fotoauswahl des Systems; PDF-Dateien wählt der Nutzer über die Dateiauswahl des Systems (ohne Speicher-Berechtigung). Ein PDF öffnet die App nur auf Tippen in einer Anzeige-App des Geräts. Die Kamera-Berechtigung braucht keine eigene Erklärung in der Play Console. SYSTEM_ALERT_WINDOW ist seit 0.9.0-test3 gesperrt.
 - **Apple:** Die Begründungstexte für Kamera und Fotos stehen in `app.json` (Deutsch) und in `native-locales/` (9 Sprachen).
 - **Einstufung der Inhalte** (Fragebogen).
 - **Zielgruppe:** Erwachsene.

@@ -5,7 +5,7 @@
  */
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { normalizeOwnEntry } from "@/lib/cabinet";
-import { migrateProfile } from "@/lib/documents";
+import { migrateProfile, rebaseCabinetEntry, rebaseProfileFiles } from "@/lib/documents";
 import { migrateRoles, roleOf, sortProfiles } from "@/lib/roles";
 
 const NS = "sanusankh.v1";
@@ -41,6 +41,23 @@ function write(key, value) {
   AsyncStorage.setItem(`${NS}.${key}`, JSON.stringify(value)).catch(() => {
     // Schreiben fehlgeschlagen – der Wert bleibt bis zum App-Ende im Arbeitsspeicher
   });
+}
+
+/**
+ * Schreibt alle gespeicherten Dateiadressen (Dokumente der Profile, Fotos der Hausapotheke) mit `fn` um –
+ * nach dem Verschieben der Dateien (lib/fileMigration.js). Gespeichert wird nur, wenn sich etwas ändert.
+ */
+export function rebaseStoredFiles(fn) {
+  const rawProfiles = read("profiles", []);
+  if (Array.isArray(rawProfiles)) {
+    const next = rawProfiles.map((p) => rebaseProfileFiles(p, fn));
+    if (JSON.stringify(next) !== JSON.stringify(rawProfiles)) write("profiles", next);
+  }
+  const rawOwn = read("cabinetOwn", []);
+  if (Array.isArray(rawOwn)) {
+    const next = rawOwn.map((e) => rebaseCabinetEntry(e, fn));
+    if (JSON.stringify(next) !== JSON.stringify(rawOwn)) write("cabinetOwn", next);
+  }
 }
 
 export function newId() {

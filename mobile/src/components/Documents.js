@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Alert, Image, Modal, Pressable, StyleSheet, View } from "react-native";
+import { Alert, Image, Modal, Platform, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ArrowDown, ArrowUp, Camera, ChevronLeft, ChevronRight, FileText, FolderOpen, Image as ImageIcon, Info, Trash2, X } from "lucide-react-native";
 import Notice from "@/components/Notice";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Muted, T } from "@/components/ui/Text";
-import { addPages, movePage, removePage } from "@/lib/documents";
+import { addPages, backupHintKey, movePage, removePage } from "@/lib/documents";
 import { useI18n } from "@/lib/i18n";
 import { deleteScan, openPdf, pickPages } from "@/lib/scans";
 import { colors, radius, TAP } from "@/lib/theme";
@@ -177,6 +177,7 @@ export function DocumentPages({ title, hint, value, onChange, folder, saved, max
   const pages = value || [];
   const keep = new Set((saved || []).map((p) => p.uri));
   const full = pages.length >= max;
+  const backupHint = backupHintKey(folder, Platform.OS, Platform.Version);
 
   const add = async (source) => {
     setBusy(true);
@@ -244,6 +245,7 @@ export function DocumentPages({ title, hint, value, onChange, folder, saved, max
           ))}
         </View>
       )}
+      {backupHint ? <Muted size="sm">{t(backupHint)}</Muted> : null}
       <DocumentViewer title={title} pages={pages} index={index} onIndex={setIndex} onClose={() => setIndex(null)} />
     </View>
   );

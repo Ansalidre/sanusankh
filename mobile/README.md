@@ -4,7 +4,7 @@ Native App (React Native mit Expo SDK 58 und Expo Router): 112-Schnellzugriff, a
 
 **Zweckbestimmung:** SanusAnkh ist kein Medizinprodukt. Die App fragt keine Beschwerden ab, wertet keine Eingaben aus, stellt keine Diagnosen, bewertet keine Dringlichkeit und gibt keine Behandlungs- oder Medikamentenempfehlungen. Sie formuliert keine eigenen Erste-Hilfe-Anleitungen, sondern verlinkt anerkannte Hilfsorganisationen. Diese Grenzen gelten auch für den KI-Assistenten (Systemprompt in `../netlify/functions/assistant.mjs`) und für die Store-Texte ([STORE-TEXTE.md](STORE-TEXTE.md)). Neue Funktionen bitte daran messen.
 
-Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapotheke, Messwerte und Einstellungen liegen auf dem Gerät (AsyncStorage, Namespace `sanusankh.v1`; Fotos und PDF-Dateien von Medikationsplan, Verfügung und Versicherungskarte im privaten App-Ordner `vorsorge/` bzw. `versicherung/`). „Alle Daten auf diesem Gerät löschen“ in den Einstellungen (`src/lib/deviceData.js`) entfernt alles außer Sprache, Land und Taxi-Nummer. Die Gerätesicherung von Android und iOS ist bewusst nicht abgeschaltet: Sie nimmt diese Daten ins Google- bzw. Apple-Konto des Nutzers mit, damit sie beim Handywechsel erhalten bleiben. Die Texte sagen deshalb „auf deinem Gerät, nicht bei SanusAnkh“ statt „nur auf dem Gerät“. Gepflegte Inhalte (Länder, Hausapotheke, Vorsorge-Texte) sind JSON-Dateien in `src/content/`.
+Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapotheke, Messwerte und Einstellungen liegen auf dem Gerät (AsyncStorage, Namespace `sanusankh.v1`; Fotos und PDF-Dateien von Medikationsplan, Verfügung und Versicherungskarte im privaten App-Ordner unter `dokumente/` – `dokumente/vorsorge/`, `dokumente/versicherung/`, `dokumente/medikation/`; Fotos der Hausapotheke in `hausapotheke/`). „Alle Daten auf diesem Gerät löschen“ in den Einstellungen (`src/lib/deviceData.js`) entfernt alles außer Sprache, Land und Taxi-Nummer. Die Gerätesicherung von Android und iOS ist bewusst nicht abgeschaltet: Sie nimmt diese Daten ins Google- bzw. Apple-Konto des Nutzers mit, damit sie beim Handywechsel erhalten bleiben. Ausnahme: Android sichert `dokumente/` nicht in Google Drive (Grenze 25 MB je App), überträgt den Ordner aber von Gerät zu Gerät (ab Android 9) – Regeln im Config-Plugin `plugins/withBackupRules.js`, Hinweis je System unter den Dokumenten (`backupHintKey`). Die Texte sagen deshalb „auf deinem Gerät, nicht bei SanusAnkh“ statt „nur auf dem Gerät“. Gepflegte Inhalte (Länder, Hausapotheke, Vorsorge-Texte) sind JSON-Dateien in `src/content/`.
 
 **Messwerte-Tagebuch** (`src/app/measurements/`, Logik in `src/lib/measurements.js`, PDF in `src/lib/measurementReport.js`):
 - Blutdruck und Blutzucker, als Liste, als Kurve über 7, 30 oder 90 Tage und als PDF (`expo-print`, geteilt mit `expo-sharing`), dazu eine optionale tägliche lokale Erinnerung.
@@ -23,7 +23,9 @@ Keine Konten: Notfallpass (mit Versicherungsangaben), Vorsorge-Angaben, Hausapot
 **Dokumente** (Medikationsplan, Patientenverfügung, Versicherungskarte; Komponente `src/components/Documents.js`, Logik in `src/lib/documents.js`, Dateien in `src/lib/scans.js`):
 - Je Notfallpass-Profil `medicationDocs`, `directiveDocs` und `insurance.cardDocs`: Listen von Seiten `{ id, uri, type: "image" | "pdf", name }`, höchstens 20 / 30 / 4 Seiten, je Datei höchstens 30 MB.
 - Hinzufügen per Kamera, Fotoauswahl (mehrere) oder Dateiauswahl (`expo-document-picker`, PDF oder Bild); große Ansicht zum Blättern; PDF öffnet unter Android eine Anzeige-App (`expo-intent-launcher`), unter iOS das Teilen-Menü.
+- Fotos werden beim Übernehmen mit `expo-image-manipulator` auf höchstens 2000 px lange Kante verkleinert und als JPEG ohne Metadaten gespeichert; PDFs bleiben unverändert. Klappt das Verkleinern nicht, wird das Original übernommen.
 - Ältere Profile (`directiveScan`, `insurance.cardFront`/`cardBack`) werden beim Lesen umgestellt (`migrateProfile`), die Fotos bleiben erhalten.
+- Beim Start verschiebt `src/lib/fileMigration.js` Dateien aus den alten Ordnern (`vorsorge/`, `versicherung/`, `medikation/` direkt im App-Ordner) nach `dokumente/` und bringt alle gespeicherten Adressen auf den aktuellen App-Ordner (`rebaseUri`; iOS ändert diesen Pfad bei Updates).
 - Die App liest die Dateien nicht aus. Gelöscht werden sie mit der Seite, dem Profil oder „Alle Daten auf diesem Gerät löschen“.
 
 **Datumsfelder** (`src/components/DateField.js`, Grenzen in `src/lib/dateLimits.js`): jede Art (`birth`, `past`, `expiry`, `upcoming`) hat ein Mindest- und Höchstdatum. Ohne Mindestdatum begrenzt der Android-Wähler bei gesetztem Höchstdatum auf 1970. Beim Geburtsdatum öffnet Android direkt die Jahresliste.
@@ -85,7 +87,9 @@ Der API-Key darf nicht in die App (er wäre aus dem App-Paket auslesbar). Die Ap
 
 **Impressum und Datenschutzerklärung** stehen nur auf der Webseite der Domain (`/impressum/`, `/datenschutz/`, Dateien im Hauptprojekt). Die App verlinkt dorthin; die Adresse wird aus `EXPO_PUBLIC_API_URL` abgeleitet (`…/api` → `…`) oder mit `EXPO_PUBLIC_SITE_URL` gesetzt. Fest in der App stehen nur die „Nutzungshinweise“ (`src/app/legal/[page].js`).
 
-**KI-Assistent:** Standardmodell Claude Haiku 5.5. Er beantwortet Fragen zur App, zu Anlaufstellen und zur Vorsorge. Gesundheitsfragen beantwortet er nicht, sondern verweist auf 112, den ärztlichen Bereitschaftsdienst oder die Hausarztpraxis; unter jeder Antwort steht fest „Im Notfall: 112 anrufen“. Die App bewertet Fragen nicht. An den Server gehen nur Frage, Sprache und Land – nie Notfallpass, Vorsorge-Angaben oder Hausapotheke. Ohne Serveradresse zeigt der Assistent einen Hinweis; alles andere funktioniert, Menüs, Warnzeichen und Themen auch offline.
+**Version 1 ohne KI:** `AI_ENABLED = false` in `src/lib/features.js` blendet den Assistenten auf der Startseite und den KI-Abschnitt der Nutzungshinweise aus und schickt keine Übersetzungsanfragen; Inhalte wie Vorsorge-Texte erscheinen in anderen Sprachen auf Deutsch mit dem Hinweis „Diesen Text gibt es bisher nur auf Deutsch.“ Die Bestatter-Anfragen brauchen weiterhin die Serveradresse. Für das spätere Update den Schalter einschalten (Vormerkungen in `OFFENE-PUNKTE.md`).
+
+**KI-Assistent (nach Version 1):** Standardmodell Claude Haiku 5.5. Er beantwortet Fragen zur App, zu Anlaufstellen und zur Vorsorge. Gesundheitsfragen beantwortet er nicht, sondern verweist auf 112, den ärztlichen Bereitschaftsdienst oder die Hausarztpraxis; unter jeder Antwort steht fest „Im Notfall: 112 anrufen“. Die App bewertet Fragen nicht. An den Server gehen nur Frage, Sprache und Land – nie Notfallpass, Vorsorge-Angaben oder Hausapotheke. Ohne Serveradresse zeigt der Assistent einen Hinweis; alles andere funktioniert, Menüs, Warnzeichen und Themen auch offline.
 
 ## Kooperations-Bestatter: Anfragen und Provisionen
 
@@ -155,7 +159,8 @@ npm run submit           # reicht die neuesten Builds bei Google Play und App St
 Siehe [OFFENE-PUNKTE.md](OFFENE-PUNKTE.md) (Kundenlieferungen, Konten, Rechtstexte aus dem Generator) und [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md). Technisch zusätzlich:
 
 - [ ] **Bundle-ID / Paketname** `de.sanusankh.app` (in `app.json`) ersetzen, falls die Domain nicht dem Kunden gehört. Nach der ersten Veröffentlichung nicht mehr änderbar.
-- [ ] **KI-Server:** Ausgabenlimit im Anthropic-Konto setzen; die Funktion ist öffentlich erreichbar und hat noch keine Ratenbegrenzung.
+- [ ] **KI-Server (erst mit dem KI-Update):** Ausgabenlimit im Anthropic-Konto setzen; die Funktion ist öffentlich erreichbar und hat noch keine Ratenbegrenzung. In Version 1 `ANTHROPIC_API_KEY` nicht setzen – dann antwortet die Funktion nur als Stub und ruft Anthropic nie auf.
+- [ ] **Version:** `npm run version:release` setzt 1.0.0 (Test-APKs: `node scripts/set-version.mjs 0.9.0-testN <versionCode>`).
 - [ ] **OpenStreetMap:** Kachel-, Overpass- und Nominatim-Server der OSMF sind für geringe Last gedacht. Bei vielen Nutzern einen kommerziellen Anbieter verwenden.
 - [ ] Store-Screenshots (iPhone, Android), Altersfreigabe-Fragebogen in beiden Stores.
 
@@ -179,5 +184,8 @@ src/content/                 gepflegte Inhalte als JSON: countries, medicineCabi
 src/data/                    Sprachkonfiguration (languages.js), Warnzeichen, Erste-Hilfe-Themen
 src/locales/                 eine Datei pro Sprache (de, en, tr, ar, ru, uk, pl, it, fr)
 src/lib/                     i18n (Sprache + Land), content, storage, api, ai, partners, geo, links, reminders, scans, theme,
-                             measurements, measurementReport, shareReport, confirm, insurance, deviceData, roles, cabinet, documents, emergencyCard, freeServices
+                             measurements, measurementReport, shareReport, confirm, insurance, deviceData, roles, cabinet, documents, emergencyCard, freeServices,
+                             features (Schalter, z. B. KI), fileMigration (Umzug nach dokumente/)
+plugins/withBackupRules.js   Android-Sicherungsregeln (Dokumente nicht in Google Drive, aber Gerät-zu-Gerät)
+scripts/set-version.mjs      Versionsnummer an allen Stellen setzen
 ```

@@ -29,6 +29,7 @@ import { Card, cardStyle } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { H1, H2, Muted, T } from "@/components/ui/Text";
 import { cabinetNeedsCheck } from "@/lib/cabinet";
+import { AI_ENABLED } from "@/lib/features";
 import { findNumber, oncallEntry } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
 import { useCall } from "@/lib/links";
@@ -114,7 +115,7 @@ export default function Home() {
         <LegalNote>{t("home.howDisclaimer")}</LegalNote>
       </Card>
 
-      <AssistantPanel />
+      {AI_ENABLED && <AssistantPanel />}
 
       {/* Vorsorge bewusst getrennt vom Notfallbereich und ruhig gestaltet */}
       <Pressable

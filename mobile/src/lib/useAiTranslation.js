@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
+import { AI_ENABLED } from "@/lib/features";
 
 /**
  * Zeigt sofort den deutschen Inhalt und tauscht ihn gegen die KI-Übersetzung, sobald sie da ist.
- * status: "original" | "loading" | "translated" | "error"
+ * status: "original" | "loading" | "translated" | "error" | "germanOnly" (KI ausgeschaltet, lib/features.js)
  * `translator(source, lang)` muss ein Promise auf das übersetzte Objekt liefern (siehe lib/ai.js).
  * Der Status wird aus dem letzten Ergebnis abgeleitet; nur die Antwort des Servers setzt State.
  */
@@ -15,7 +16,7 @@ export function useAiTranslation(source, lang, translator, cacheId) {
   const wantsOriginal = originalKey === key;
 
   useEffect(() => {
-    if (!needsTranslation || wantsOriginal) return undefined;
+    if (!AI_ENABLED || !needsTranslation || wantsOriginal) return undefined;
     let active = true;
     translator(source, lang).then(
       (data) => active && setResult({ key, data, status: "translated" }),
@@ -30,6 +31,7 @@ export function useAiTranslation(source, lang, translator, cacheId) {
 
   let state;
   if (!needsTranslation || wantsOriginal) state = { data: source, status: "original" };
+  else if (!AI_ENABLED) state = { data: source, status: "germanOnly" };
   else if (result?.key === key) state = result;
   else state = { data: source, status: "loading" };
 

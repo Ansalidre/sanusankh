@@ -359,3 +359,102 @@ describe("Notfallkarte und Implantate", async () => {
     assert.doesNotMatch(src("app/telemedicine.js") + src("app/pharmacy.js"), /comingSoon/);
   });
 });
+
+describe("Version 1: ohne KI, Android-Sicherung, Notrufnummern", async () => {
+  const docs = await import("../src/lib/documents.js");
+  const { AI_ENABLED } = await import("../src/lib/features.js");
+  const { createRequire } = await import("node:module");
+  const require = createRequire(import.meta.url);
+  const countries = JSON.parse(readFileSync(new URL("../src/content/countries.json", import.meta.url), "utf8"));
+  const ROOT = "file:///data/user/0/de.sanusankh.app/files/";
+
+  it("KI aus: kein Assistent, keine Anfrage an die KI, kein Hinweis auf die KI", () => {
+    assert.equal(AI_ENABLED, false);
+    assert.match(src("app/(tabs)/index.js"), /\{AI_ENABLED && <AssistantPanel \/>\}/);
+    assert.match(src("lib/ai.js"), /if \(!AI_ENABLED\) return Promise\.reject/);
+    assert.match(src("lib/useAiTranslation.js"), /if \(!AI_ENABLED \|\| !needsTranslation/);
+    assert.match(src("app/legal/[page].js"), /\{AI_ENABLED && \(\s*<>\s*<H>KI-Assistent<\/H>/);
+    // Sichtbare Texte außerhalb des (ausgeblendeten) Assistenten nennen keine KI
+    for (const lang of ["de", "en", "fr", "it", "pl", "tr", "ru", "uk", "ar"]) {
+      const lines = src(`locales/${lang}.js`).split("\n").filter((l) => !/"(assistant\.|common\.translat|common\.machine)/.test(l));
+      assert.doesNotMatch(lines.join("\n"), /die KI|the AI|yapay zek|الذكاء الاصطناعي|\bИИ\b|\bШІ\b|\bAI\b|l'IA\b|\bKI\b/u, lang);
+    }
+  });
+
+  it("Dokumente liegen unter dokumente/, die Hausapotheke außerhalb", () => {
+    const scans = src("lib/scans.js");
+    assert.match(scans, /directive: `\$\{DOCS_ROOT\}\/\$\{DOC_SUBFOLDERS\.directive\}`/);
+    assert.match(scans, /cabinet: CABINET_FOLDER/);
+    assert.ok(docs.isDocumentFolder("dokumente/vorsorge") && !docs.isDocumentFolder("hausapotheke") && !docs.isDocumentFolder("vorsorge"));
+  });
+
+  it("alte Adressen werden auf dokumente/ und den aktuellen App-Ordner umgeschrieben", () => {
+    assert.equal(docs.rebaseUri(`${ROOT}vorsorge/id-1.jpg`, ROOT), `${ROOT}dokumente/vorsorge/id-1.jpg`);
+    assert.equal(docs.rebaseUri(`${ROOT}dokumente/medikation/a.pdf`, ROOT), `${ROOT}dokumente/medikation/a.pdf`);
+    // iOS: anderer Container-Pfad nach Update
+    const ios = "file:///var/mobile/Containers/Data/Application/NEW/Documents/";
+    assert.equal(docs.rebaseUri("file:///var/mobile/Containers/Data/Application/OLD/Documents/versicherung/k.jpg", ios), `${ios}dokumente/versicherung/k.jpg`);
+    assert.equal(docs.rebaseUri("file:///x/OLD/Documents/hausapotheke/p.jpg", ios), `${ios}hausapotheke/p.jpg`);
+    assert.equal(docs.rebaseUri("blob:http://localhost/123", ROOT), "blob:http://localhost/123");
+    assert.equal(docs.rebaseUri("file:///other/place/foto.jpg", ROOT), "file:///other/place/foto.jpg");
+    const p = {
+      id: "a",
+      medicationDocs: [{ id: "1", uri: `${ROOT}medikation/m.jpg`, type: "image" }],
+      directiveScan: `${ROOT}vorsorge/old.jpg`,
+      insurance: { provider: "AOK", cardFront: `${ROOT}versicherung/f.jpg`, cardDocs: [{ id: "2", uri: `${ROOT}versicherung/c.jpg` }] },
+    };
+    const r = docs.rebaseProfileFiles(p, (u) => docs.rebaseUri(u, ROOT));
+    assert.equal(r.medicationDocs[0].uri, `${ROOT}dokumente/medikation/m.jpg`);
+    assert.equal(r.directiveScan, `${ROOT}dokumente/vorsorge/old.jpg`);
+    assert.equal(r.insurance.cardFront, `${ROOT}dokumente/versicherung/f.jpg`);
+    assert.equal(r.insurance.cardDocs[0].uri, `${ROOT}dokumente/versicherung/c.jpg`);
+    assert.equal(r.insurance.provider, "AOK");
+    // zweiter Lauf ändert nichts mehr
+    assert.equal(JSON.stringify(docs.rebaseProfileFiles(r, (u) => docs.rebaseUri(u, ROOT))), JSON.stringify(r));
+    const e = docs.rebaseCabinetEntry({ id: "c", photoDocs: [{ id: "3", uri: `${ROOT}hausapotheke/x.jpg` }] }, (u) => docs.rebaseUri(u, ROOT));
+    assert.equal(e.photoDocs[0].uri, `${ROOT}hausapotheke/x.jpg`);
+  });
+
+  it("Fotos werden auf 2000 px lange Kante verkleinert", () => {
+    assert.deepEqual(docs.shrinkTarget(4032, 3024), { width: 2000 });
+    assert.deepEqual(docs.shrinkTarget(3024, 4032), { height: 2000 });
+    assert.equal(docs.shrinkTarget(1600, 1200), null);
+    assert.equal(docs.shrinkTarget(0, 0), null);
+    assert.match(src("lib/scans.js"), /shrinkPhoto\(asset\.uri\)/);
+  });
+
+  it("Hinweis zur Sicherung je System", () => {
+    assert.equal(docs.backupHintKey("dokumente/vorsorge", "android", 34), "doc.backupAndroid");
+    assert.equal(docs.backupHintKey("dokumente/vorsorge", "android", 28), "doc.backupAndroid");
+    assert.equal(docs.backupHintKey("dokumente/vorsorge", "android", 27), "doc.backupAndroidOld");
+    assert.equal(docs.backupHintKey("dokumente/medikation", "ios", "18.0"), "doc.backupIos");
+    assert.equal(docs.backupHintKey("dokumente/medikation", "web"), null);
+    assert.equal(docs.backupHintKey("hausapotheke", "android", 34), null);
+  });
+
+  it("Sicherungsregeln: Dokumente nicht in Google Drive, aber bei Gerät-zu-Gerät; SYSTEM_ALERT_WINDOW entfernt", () => {
+    const { FILES } = require("../plugins/withBackupRules.js");
+    const ext = FILES["xml/sanusankh_data_extraction_rules.xml"];
+    assert.match(ext, /<cloud-backup>\s*<exclude domain="file" path="dokumente\/" \/>\s*<\/cloud-backup>/);
+    assert.doesNotMatch(ext, /device-transfer/); // fehlt = alles wird übertragen
+    const v28 = FILES["xml-v28/sanusankh_backup_rules.xml"];
+    assert.match(v28, /<include domain="file" path="dokumente\/" requireFlags="deviceToDeviceTransfer" \/>/);
+    for (const d of ['domain="database"', 'domain="sharedpref"', 'path="hausapotheke/"']) assert.ok(v28.includes(d), d);
+    assert.match(FILES["xml/sanusankh_backup_rules.xml"], /<exclude domain="file" path="dokumente\/" \/>/);
+    const app = JSON.parse(readFileSync(new URL("../app.json", import.meta.url), "utf8")).expo;
+    assert.ok(app.plugins.includes("./plugins/withBackupRules"));
+    assert.ok(app.android.blockedPermissions.includes("android.permission.SYSTEM_ALERT_WINDOW"));
+  });
+
+  it("Notrufnummern: alle Länder geprüft, Österreich Apotheken-Auskunft 1450", () => {
+    for (const c of countries.countries) {
+      assert.equal(c.reviewed, true, c.code);
+      assert.match(c.checked, /^\d{4}-\d{2}-\d{2}$/, c.code);
+      assert.equal(c.emergency, "112", c.code);
+    }
+    const at = countries.countries.find((c) => c.code === "AT");
+    assert.equal(at.pharmacyDuty.phone, "1450");
+    assert.ok(!countries.countries.find((c) => c.code === "DE").pharmacyDuty.phone.includes("1455"));
+    assert.match(src("app/pharmacy.js"), /duty\.freeLandline \? "pharmacy\.dutyPhone" : "pharmacy\.dutyPhoneAny"/);
+  });
+});

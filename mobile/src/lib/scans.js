@@ -1,19 +1,26 @@
 /*
  * Dateien der Dokumente (Medikationsplan, Patientenverfügung, Versicherungskarte – lib/documents.js):
- * Fotos und PDF werden in einen privaten Ordner der App kopiert (nicht in die Fotomediathek, nicht in die Cloud,
- * nicht an einen Server). Die App liest die Dateien nicht aus; ein PDF öffnet auf Wunsch eine Anzeige-App des Geräts.
+ * Fotos und PDF werden in einen privaten Ordner der App kopiert (nicht in die Fotomediathek, nicht an einen Server).
+ * Fotos werden dabei auf höchstens 2000 px lange Kante verkleinert und als JPEG neu gespeichert (ohne Metadaten wie
+ * den Aufnahmeort); PDFs bleiben unverändert. Ordner und Sicherung: siehe lib/documents.js (DOCS_ROOT). Die App liest die Dateien nicht aus; ein PDF öffnet auf Wunsch eine Anzeige-App des Geräts.
  */
 import { Platform } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
 import { Directory, File, Paths } from "expo-file-system";
+import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
 import * as IntentLauncher from "expo-intent-launcher";
 import * as Sharing from "expo-sharing";
-import { makePage, MAX_FILE_BYTES } from "@/lib/documents";
+import { CABINET_FOLDER, DOC_SUBFOLDERS, DOCS_ROOT, makePage, MAX_FILE_BYTES, shrinkTarget } from "@/lib/documents";
 import { newId } from "@/lib/storage";
 
-/** Ordner im privaten Dokumentenordner der App (cabinet: Fotos eigener Einträge der Hausapotheke). */
-export const SCAN_FOLDERS = { directive: "vorsorge", insurance: "versicherung", medication: "medikation", cabinet: "hausapotheke" };
+/** Ordner im privaten Dokumentenordner der App (cabinet: Fotos eigener Einträge der Hausapotheke, bleibt in der Sicherung). */
+export const SCAN_FOLDERS = {
+  directive: `${DOCS_ROOT}/${DOC_SUBFOLDERS.directive}`,
+  insurance: `${DOCS_ROOT}/${DOC_SUBFOLDERS.insurance}`,
+  medication: `${DOCS_ROOT}/${DOC_SUBFOLDERS.medication}`,
+  cabinet: CABINET_FOLDER,
+};
 
 // Zwischenkopien der Auswahl-Dialoge im Cache der App – werden nach dem Übernehmen gelöscht.
 const PICKER_CACHES = ["ImagePicker", "DocumentPicker"];
@@ -41,7 +48,28 @@ function typeOf(asset) {
   return null;
 }
 
-/** Kopiert eine gewählte Datei in den Ordner der App und löscht die Zwischenkopie. Liefert eine Seite. */
+/** Verkleinert ein Foto (lange Kante höchstens 2000 px) und speichert es als JPEG im Cache. Liefert die Adresse. */
+async function shrinkPhoto(uri) {
+  const context = ImageManipulator.manipulate(uri);
+  let image = await context.renderAsync();
+  const target = shrinkTarget(image.width, image.height);
+  if (target) {
+    context.resize(target);
+    image = await context.renderAsync();
+  }
+  const result = await image.saveAsync({ compress: 0.8, format: SaveFormat.JPEG });
+  return result.uri;
+}
+
+function deleteQuietly(file) {
+  try {
+    if (file.exists) file.delete();
+  } catch {
+    // gehört nicht der App oder ist bereits weg
+  }
+}
+
+/** Kopiert eine gewählte Datei in den Ordner der App (Fotos verkleinert) und löscht die Zwischenkopien. Liefert eine Seite. */
 async function keep(asset, folder) {
   const type = typeOf(asset);
   if (!type) throw new ScanError("type");
@@ -51,15 +79,20 @@ async function keep(asset, folder) {
   try {
     const dir = new Directory(Paths.document, folder);
     if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
-    const ext = type === "pdf" ? "pdf" : IMAGE_EXT.includes(extensionOf(asset.uri)) ? extensionOf(asset.uri) : "jpg";
     const source = new File(asset.uri);
-    const target = new File(dir, `${newId()}.${ext}`);
-    await source.copy(target);
-    try {
-      source.delete();
-    } catch {
-      // Zwischenkopie gehört nicht der App oder ist bereits weg
+    let shrunk = null;
+    if (type === "image") {
+      try {
+        shrunk = new File(await shrinkPhoto(asset.uri));
+      } catch {
+        shrunk = null; // Format nicht lesbar – das Original wird unverändert übernommen
+      }
     }
+    const ext = type === "pdf" ? "pdf" : shrunk ? "jpg" : IMAGE_EXT.includes(extensionOf(asset.uri)) ? extensionOf(asset.uri) : "jpg";
+    const target = new File(dir, `${newId()}.${ext}`);
+    await (shrunk || source).copy(target);
+    if (shrunk) deleteQuietly(shrunk);
+    deleteQuietly(source);
     return makePage(target.uri, type, name);
   } catch {
     throw new ScanError("failed");
@@ -146,7 +179,14 @@ export function deleteUnusedScans(before, after) {
 /** Löscht alle Dokument-Ordner der App samt Inhalt und die Zwischenkopien der Auswahl-Dialoge (für „Alle Daten löschen“). */
 export function deleteAllScans() {
   if (Platform.OS === "web") return;
-  const dirs = [...Object.values(SCAN_FOLDERS).map((f) => new Directory(Paths.document, f)), ...PICKER_CACHES.map((f) => new Directory(Paths.cache, f))];
+  const dirs = [
+    new Directory(Paths.document, DOCS_ROOT),
+    new Directory(Paths.document, CABINET_FOLDER),
+    // Ordner älterer Versionen, falls das Verschieben (lib/fileMigration.js) nicht vollständig war
+    ...Object.values(DOC_SUBFOLDERS).map((f) => new Directory(Paths.document, f)),
+    ...PICKER_CACHES.map((f) => new Directory(Paths.cache, f)),
+    new Directory(Paths.cache, "ImageManipulator"),
+  ];
   for (const dir of dirs) {
     try {
       if (dir.exists) dir.delete();

@@ -5,7 +5,7 @@ Die App ist so umgebaut, dass weder eine medizinische Fachprüfung noch eine anw
 - Kein Symptom-Check, keine Auswertung von Eingaben, keine Dringlichkeitsstufen.
 - Keine eigenen Erste-Hilfe-Anleitungen, stattdessen Links zu DRK, Johanniter und Malteser.
 - Keine Arzneimittel in der Hausapotheke.
-- KI ohne Gesundheitsberatung.
+- Version 1 ohne KI: Assistent und automatische Übersetzung sind ausgeblendet (`src/lib/features.js`), es geht nichts an einen KI-Anbieter.
 - Keine vergüteten Versicherungslinks.
 - Vorerst keine Provision von Bestattern: Kein Bestatter hat eine Provisionsvereinbarung, die App zeigt keinen Provisionshinweis.
 - Version 1 ist kostenlos: keine Werbung, kein Abo, keine Einnahmen. Telemedizin und Apotheken verweisen nur auf kostenlose öffentliche Angebote (116117, E-Rezept-App der gematik), ohne Platzhalter für Partner.
@@ -30,14 +30,14 @@ Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern
 | E-Mail-Postfach unter der Domain | Kontaktadresse für Impressum, Antworten von Nutzern und Bestattern |
 | Netlify-Konto | Repository verbinden, Umgebungsvariablen setzen (siehe `../README.md`) |
 | Brevo-Konto | Absenderdomain verifizieren (SPF/DKIM), API-Schlüssel nach `BREVO_API_KEY`, Absender nach `MAIL_FROM` |
-| Anthropic-Konto | API-Schlüssel nach `ANTHROPIC_API_KEY`, **monatliches Ausgabenlimit** setzen |
+| Anthropic-Konto | **Nicht für Version 1.** Erst wenn der KI-Assistent per Update kommt: API-Schlüssel nach `ANTHROPIC_API_KEY`, **monatliches Ausgabenlimit** setzen. Bis dahin `ANTHROPIC_API_KEY` in Netlify **nicht** setzen. |
 | Apple Developer Program | Vorerst als Privatperson (Name erscheint im App Store). D-U-N-S-Nummer nur für ein Firmenkonto. |
 | Google Play Console | Vorerst als Privatperson: vor der Produktion geschlossener Test mit mindestens 12 Testern über 14 Tage. Firmenkonto bräuchte eine D-U-N-S-Nummer. |
 | Händlerstatus (EU) in beiden Stores | Vorerst „kein Händler“ (siehe [STORE-TEXTE.md](STORE-TEXTE.md)) |
 | Firebase / Push | **Nicht nötig.** Erinnerungen der Hausapotheke sind lokale Mitteilungen, kein Push-Schlüssel, keine `google-services.json`. |
 | Expo-Konto | Kostenlos, für die Cloud-Builds |
 | Angaben für Impressum und Datenschutzerklärung | Siehe [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md), Abschnitt 1 |
-| Standardverträge zur Auftragsverarbeitung | Netlify, Brevo, Anthropic: gelten mit dem Konto. Aktuelle Fassung herunterladen und ablegen (Links in [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md), Abschnitt 4). |
+| Standardverträge zur Auftragsverarbeitung | Netlify, Brevo (Anthropic erst mit dem KI-Update): gelten mit dem Konto. Aktuelle Fassung herunterladen und ablegen (Links in [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md), Abschnitt 4). |
 | Bestatter, die über die App angefragt werden können | Zustimmung des Bestatters per E-Mail genügt (gelistet werden, Anfragen bekommen, Daten nur für die Anfrage nutzen). Pflege in `/admin/` → „Bestatter“: Name, Adresse, Koordinaten, Telefon, Website, Rabatt mit Bedingungen, Leistungen mit Richtpreisen, E-Mail für Anfragen, Freischaltung, Ansprechpartner. „Provisionsvereinbarung liegt vor“ **nicht** ankreuzen. |
 | Logo als Vektordatei (SVG) oder in höherer Auflösung | `assets/brand/` – Icons wurden aus dem 1254-px-JPG erzeugt |
 | Store-Screenshots | iPhone und Android |
@@ -76,25 +76,34 @@ Ein Mustervertrag für alle Bestatter genügt. Er sollte mindestens regeln:
 | Was | Stand |
 | --- | --- |
 | Speicherdauer der Vermittlungsdaten (Code, Bestatter, Leistung, Datum, Status, Auftragswert) | Derzeit unbegrenzt. Frist festlegen und in der Datenschutzerklärung nennen. Aufbewahrungspflichten für Abrechnungsunterlagen werden erst mit einer Provision relevant. |
-| Android-Gerätesicherung und große Dokumente | Android sichert App-Daten nur bis 25 MB je App; darüber entfällt die Sicherung der App ganz (auch Notfallpass und Messwerte). Viele Seiten Medikationsplan oder Patientenverfügung als Foto können das überschreiten. Optionen: Fotos beim Übernehmen verkleinern, Dokument-Ordner von der Sicherung ausnehmen (dann Datenschutztexte anpassen) oder so lassen. Vor dem Store-Build entscheiden. |
+| Android-Gerätesicherung und große Dokumente | **Entschieden und umgesetzt (0.9.0-test3):** Fotos werden beim Übernehmen auf 2000 px verkleinert; der Ordner `dokumente/` (Medikationsplan, Patientenverfügung, Versicherungskarte) ist nicht in der Google-Sicherung, kommt aber bei der Übertragung von Gerät zu Gerät mit (ab Android 9). Hinweis je System unter den Dokumenten. Regeln: `plugins/withBackupRules.js`. Auf einem echten Gerät noch nicht ausprobiert (Sicherung und Übertragung lassen sich mit `adb shell bmgr` testen). |
 | Missbrauch mit fremder E-Mail-Adresse | Schutz derzeit: höchstens 5 Anfragen pro Stunde je Herkunft. Optional Bestätigung per E-Mail-Link (Double-Opt-in) nachrüsten. |
 | E-Mail-Texte an Bestatter und Nutzer | `../netlify/lib/emails.mjs`; Nutzer-E-Mail auf Deutsch mit kurzem englischem Absatz |
 | Ansprache „du“ in der App | Durchgehend „du“, auch im Provisionshinweis |
 | Mehrere Admin-Konten, eigener Zugang für Bestatter (Codes einlösen, Auftragswerte melden) | Vorbereitet, nicht umgesetzt (TODO in `../netlify/lib/auth.mjs`, `../src/admin/AdminApp.jsx`) |
 
-## 5. Notrufnummern je Land gegenprüfen
+## 5. Notrufnummern je Land
 
-Das sind Sachangaben, keine medizinischen Inhalte. Prüfen gegen die offiziellen Quellen der Länder. Alle Länder stehen in `src/content/countries.json` mit `"reviewed": false`.
+**Geprüft am 15.11.2026** gegen offizielle Quellen, Tabelle mit Quelle je Nummer: [NOTRUFNUMMERN-QUELLEN.md](NOTRUFNUMMERN-QUELLEN.md). Korrigiert: Österreich, Apotheken-Notdienst 1455 → 1450 (laut oesterreich.gv.at). In `src/content/countries.json` steht jetzt `"reviewed": true` mit `"checked": "2026-11-15"`. Vor jedem Release die Quellen erneut aufrufen.
 
-| Land | Hinterlegt | Prüfen bzw. ergänzen |
-| --- | --- | --- |
-| Deutschland | 112, 116117, 110, Giftnotruf je Bundesland, Telefonseelsorge (116 123, 0800 111 0 111), Taxi-Kurzwahl 22456, Apotheken-Notdienst | Gegenprüfung |
-| Österreich | 112, 144, 122, 133, 1450, Vergiftungsinformationszentrale, 142, Apothekenruf 1455 | Gegenprüfung |
-| Schweiz | 112, 144, 118, 117, Tox Info Suisse 145, Die Dargebotene Hand 143 | ärztlicher Notfalldienst ist kantonal (fehlt) |
-| Italien | 112, 118, 115, 113 | Giftnotruf (regional), Krisentelefon, Guardia medica fehlen |
-| Frankreich | 112, 15, 18, 17, 3114 | Giftnotruf (regional), Bereitschaftsdienst fehlen |
-| Türkei | 112, Giftnotruf 114 | Krisentelefon fehlt |
-| Polen | 112, 999, 998, 997, 116 123 | Giftnotruf (regional), Bereitschaftsdienst fehlen |
+Noch nicht hinterlegt (Ergänzung, keine Korrektur):
+
+| Land | fehlt |
+| --- | --- |
+| Schweiz | ärztlicher Notfalldienst (kantonal) |
+| Italien | Giftnotruf (regional), Krisentelefon, Guardia medica |
+| Frankreich | Giftnotruf (regional), 114 für Gehörlose |
+| Türkei | Krisentelefon |
+| Polen | Giftnotruf (regional), Bereitschaftsdienst |
+
+## 5a. Version 1.0.0
+
+Die Test-APKs heißen 0.9.0-testN. Für den Store-Build: `npm run version:release` setzt 1.0.0 in app.json, package.json, package-lock.json und als Ersatzwert in „Mehr“; die Build-Nummer zählt EAS (`eas.json`, `appVersionSource: remote`). SYSTEM_ALERT_WINDOW ist seit 0.9.0-test3 gesperrt.
+
+## 5b. Vorgemerkt für nach Version 1
+
+- KI-Assistent und Übersetzung per Update: `AI_ENABLED` in `src/lib/features.js` einschalten, Anthropic-Konto mit Ausgabenlimit, Store-Texte und Datenschutzangaben ergänzen (Zeilen in [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md) vorbereitet).
+- Verweis auf docdirekt der KV Baden-Württemberg (telemedizinische Beratung) für Nutzer in Baden-Württemberg.
 
 ## 6. Was durch den Umbau weggefallen ist
 
@@ -102,7 +111,7 @@ Das sind Sachangaben, keine medizinischen Inhalte. Prüfen gegen die offiziellen
 | --- | --- |
 | Medizinische Prüfung der Erste-Hilfe-Anleitungen, Symptom-Abläufe und Warnzeichen-Handlungsschritte | Eigene Anleitungen und Abläufe gibt es nicht mehr. Die App verlinkt DRK, Johanniter und Malteser. Die Warnzeichen sind eine allgemeine Liste ohne Handlungsschritte. |
 | Medizinische Prüfung der Arzneimittel in der Hausapotheke | Keine Arzneimittel mehr, nur Verbandsmaterial und Hilfsmittel |
-| Einstufung als Medizinprodukt (EU-MDR) | Keine Abfrage, keine Auswertung, keine Dringlichkeitsstufen, KI ohne Gesundheitsberatung, Store-Texte ohne medizinische Zweckbestimmung |
+| Einstufung als Medizinprodukt (EU-MDR) | Keine Abfrage, keine Auswertung, keine Dringlichkeitsstufen, keine KI in Version 1 (später ohne Gesundheitsberatung), Store-Texte ohne medizinische Zweckbestimmung |
 | Versicherungsvermittlung (§ 34d GewO) und Werbekennzeichnung bei Sterbegeld-Partnern | Keine Anbieter, keine Vergütung, kein Tracking mehr – nur eine neutrale Erklärung mit Link zur Verbraucherzentrale |
 | Anwaltliche Prüfung von Datenschutzerklärung, Impressum und Haftungsausschluss | Generator; feste „Nutzungshinweise“ in der App ohne Platzhalter |
 | Kooperationsvertrag, Gewerbeanmeldung, Händlerstatus | Vorerst keine Provision; erst nötig, wenn eine Provision vereinbart wird (Abschnitt 3) |

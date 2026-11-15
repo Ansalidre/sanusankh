@@ -1,5 +1,5 @@
 {
-  "_info": "Texte für den Bereich „Vorsorge“ je Land (country \"*\" = alle Länder). topic: directive | insurance | funeral. Texte auf Deutsch, andere Sprachen per KI-Übersetzung. Links sind Datensätze, nicht Code.",
+  "_info": "Texte für den Bereich „Vorsorge“ je Land (country \"*\" = alle Länder). topic: directive | insurance | funeral. Texte auf Deutsch; andere Sprachen per KI-Übersetzung, sobald die KI eingeschaltet ist (src/lib/features.js). Links sind Datensätze, nicht Code.",
   "items": [
     {
       "id": "directive-de",

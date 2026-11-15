@@ -3,12 +3,15 @@
  * Ohne EXPO_PUBLIC_API_URL werfen alle Funktionen – die Aufrufer zeigen dann den deutschen Text.
  * Übersetzungen werden pro Sprache und Inhalt für die Dauer der App-Sitzung im Arbeitsspeicher gecacht.
  */
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
+import { AI_ENABLED } from "@/lib/features";
 
 const MAX_TEXTS = 30;
 const TIMEOUT_MS = 45000;
 
 function post(body) {
+  // Version 1: KI ausgeschaltet – es wird nichts an die Serverfunktion geschickt.
+  if (!AI_ENABLED) return Promise.reject(new ApiError("disabled", 0));
   return api("/assistant", { method: "POST", body, timeout: TIMEOUT_MS });
 }
 

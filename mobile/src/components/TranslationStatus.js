@@ -11,6 +11,16 @@ import { colors } from "@/lib/theme";
 export default function TranslationStatus({ status, onTranslate, onShowOriginal, showButtons = true }) {
   const { t } = useI18n();
 
+  if (status === "germanOnly") {
+    return (
+      <View style={styles.row}>
+        <Icon as={Languages} size={16} color={colors.mutedForeground} />
+        <Muted size="sm" style={styles.flex}>
+          {t("common.germanOnly")}
+        </Muted>
+      </View>
+    );
+  }
   if (status === "loading") {
     return (
       <View style={styles.row} accessibilityLiveRegion="polite">

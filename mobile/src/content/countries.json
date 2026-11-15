@@ -1,12 +1,12 @@
 {
-  "_info": "Länderkonfiguration (ISO 3166-1 alpha-2). Bezeichnungen der Nummern kommen aus den Sprachdateien (num.<kind>). Felder und Pflege: siehe mobile/README.md → Inhalte pflegen. reviewed=false: fachliche Prüfung der Nummern steht aus.",
+  "_info": "Länderkonfiguration (ISO 3166-1 alpha-2). Bezeichnungen der Nummern kommen aus den Sprachdateien (num.<kind>). Felder und Pflege: siehe mobile/README.md → Inhalte pflegen. reviewed=true: Nummern am Datum in checked gegen offizielle Quellen geprüft (Quellen: mobile/NOTRUFNUMMERN-QUELLEN.md).",
   "defaultCountry": "DE",
   "fallbackEmergency": "112",
   "countries": [
     {
       "code": "DE",
       "flag": "🇩🇪",
-      "reviewed": false,
+      "reviewed": true, "checked": "2026-11-15",
       "emergency": "112",
       "numbers": [
         { "kind": "emergency", "number": "112" },
@@ -37,12 +37,12 @@
         { "kind": "crisisAlt", "number": "0800 111 0 111", "name": "Telefonseelsorge" }
       ],
       "taxiShortcode": "22456",
-      "pharmacyDuty": { "url": "https://www.aponet.de/apotheke/notdienstsuche", "phone": "0800 00 22 8 33" }
+      "pharmacyDuty": { "url": "https://www.aponet.de/apotheke/notdienstsuche", "phone": "0800 00 22 8 33", "freeLandline": true }
     },
     {
       "code": "AT",
       "flag": "🇦🇹",
-      "reviewed": false,
+      "reviewed": true, "checked": "2026-11-15",
       "emergency": "112",
       "numbers": [
         { "kind": "emergency", "number": "112" },
@@ -53,12 +53,12 @@
         { "kind": "poison", "number": "+43 1 406 43 43" },
         { "kind": "crisis", "number": "142", "name": "Telefonseelsorge" }
       ],
-      "pharmacyDuty": { "phone": "1455" }
+      "pharmacyDuty": { "phone": "1450" }
     },
     {
       "code": "CH",
       "flag": "🇨🇭",
-      "reviewed": false,
+      "reviewed": true, "checked": "2026-11-15",
       "emergency": "112",
       "numbers": [
         { "kind": "emergency", "number": "112" },
@@ -72,7 +72,7 @@
     {
       "code": "IT",
       "flag": "🇮🇹",
-      "reviewed": false,
+      "reviewed": true, "checked": "2026-11-15",
       "emergency": "112",
       "numbers": [
         { "kind": "emergency", "number": "112" },
@@ -84,7 +84,7 @@
     {
       "code": "FR",
       "flag": "🇫🇷",
-      "reviewed": false,
+      "reviewed": true, "checked": "2026-11-15",
       "emergency": "112",
       "numbers": [
         { "kind": "emergency", "number": "112" },
@@ -97,7 +97,7 @@
     {
       "code": "TR",
       "flag": "🇹🇷",
-      "reviewed": false,
+      "reviewed": true, "checked": "2026-11-15",
       "emergency": "112",
       "numbers": [
         { "kind": "emergency", "number": "112" },
@@ -107,7 +107,7 @@
     {
       "code": "PL",
       "flag": "🇵🇱",
-      "reviewed": false,
+      "reviewed": true, "checked": "2026-11-15",
       "emergency": "112",
       "numbers": [
         { "kind": "emergency", "number": "112" },
