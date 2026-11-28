@@ -82,7 +82,7 @@ Optional: In `src/data/warningSigns.js` und `firstAidGuides.js` die Titel um `es
 Der API-Key darf nicht in die App (er wäre aus dem App-Paket auslesbar). Die App ruft die Serverfunktionen aus dem Hauptprojekt auf:
 
 1. Hauptprojekt bei Netlify deployen und dort die Umgebungsvariablen setzen (siehe `../README.md`).
-2. In `mobile/` die Datei `.env.example` nach `.env` kopieren und `EXPO_PUBLIC_API_URL` auf `https://<deine-domain>/api` setzen.
+2. In `mobile/` die Datei `.env.example` nach `.env` kopieren und `EXPO_PUBLIC_API_URL` auf `https://sanusankh.de/api` setzen.
 3. Für EAS-Builds dieselbe Variable unter *expo.dev → Projekt → Environment variables* hinterlegen.
 
 **Impressum und Datenschutzerklärung** stehen nur auf der Webseite der Domain (`/impressum/`, `/datenschutz/`, Dateien im Hauptprojekt). Die App verlinkt dorthin; die Adresse wird aus `EXPO_PUBLIC_API_URL` abgeleitet (`…/api` → `…`) oder mit `EXPO_PUBLIC_SITE_URL` gesetzt. Fest in der App stehen nur die „Nutzungshinweise“ (`src/app/legal/[page].js`).
@@ -124,7 +124,7 @@ Der Server speichert pro Anfrage nur die **Vermittlung**: Code, Bestatter, Leist
 
 **Testbetrieb:** Ohne `BREVO_API_KEY` und `MAIL_FROM` wird nichts versendet; das Protokoll enthält nur Code, Bestatter, Leistung und Zeitstempel. App und Admin-Ansicht zeigen „Testbetrieb“.
 
-**Admin-Ansicht** unter `https://<deine-domain>/admin` (nur Web): Bestatter mit Rabatt, Leistungen, Kontaktweg, Freischaltung und (optional) Provisionsvereinbarung pflegen; Vermittlungen nach Bestatter, Zeitraum und Status filtern; Status, Auftragswert, Abrechnung und interne Notiz pflegen; Monatsübersicht der Provisionen pro Bestatter mit CSV-Export. Zugang über ein gemeinsames Passwort (`ADMIN_PASSWORD`, mind. 12 Zeichen) mit zeitkonstantem Vergleich, Sperre nach Fehlversuchen und Sitzungs-Timeout.
+**Admin-Ansicht** unter `https://sanusankh.de/admin` (nur Web): Bestatter mit Rabatt, Leistungen, Kontaktweg, Freischaltung und (optional) Provisionsvereinbarung pflegen; Vermittlungen nach Bestatter, Zeitraum und Status filtern; Status, Auftragswert, Abrechnung und interne Notiz pflegen; Monatsübersicht der Provisionen pro Bestatter mit CSV-Export. Zugang über ein gemeinsames Passwort (`ADMIN_PASSWORD`, mind. 12 Zeichen) mit zeitkonstantem Vergleich, Sperre nach Fehlversuchen und Sitzungs-Timeout.
 
 **Lokal testen:** Im Hauptprojekt `.env` mit `ADMIN_PASSWORD` anlegen, `npm run dev -- --host` starten (Admin: `http://localhost:5173/admin/`, Demo-Bestatter wird automatisch angelegt) und in `mobile/.env` `EXPO_PUBLIC_API_URL=http://<LAN-IP>:5173/api` setzen. Der Demo-Bestatter erscheint nur in Entwicklungs-Builds (Expo Go).
 

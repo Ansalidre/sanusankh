@@ -10,7 +10,7 @@ Die App ist so umgebaut, dass weder eine medizinische Fachprüfung noch eine anw
 - Vorerst keine Provision von Bestattern: Kein Bestatter hat eine Provisionsvereinbarung, die App zeigt keinen Provisionshinweis.
 - Version 1 ist kostenlos: keine Werbung, kein Abo, keine Einnahmen. Telemedizin und Apotheken verweisen nur auf kostenlose öffentliche Angebote (116117, E-Rezept-App der gematik), ohne Platzhalter für Partner.
 
-Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern ist erst nötig, wenn eine Provision vereinbart wird (Abschnitt 3).** Bis dahin tritt Dennis als Privatperson ohne Händlerstatus auf.
+Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern ist erst nötig, wenn eine Provision vereinbart wird (Abschnitt 3).** Veröffentlicht wird über die Entwicklerkonten der Firma 7GB. Händlerstatus, Anbieter im Impressum und Verantwortlicher: **mit 7GB klären** (siehe [STORE-TEXTE.md](STORE-TEXTE.md), Händlerstatus).
 
 ## 0. Direkt vor dem Livegang: Demo- und Testdaten entfernen
 
@@ -31,9 +31,10 @@ Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern
 | Netlify-Konto | Repository verbinden, Umgebungsvariablen setzen (siehe `../README.md`) |
 | Brevo-Konto | Absenderdomain verifizieren (SPF/DKIM), API-Schlüssel nach `BREVO_API_KEY`, Absender nach `MAIL_FROM` |
 | Anthropic-Konto | **Nicht für Version 1.** Erst wenn der KI-Assistent per Update kommt: API-Schlüssel nach `ANTHROPIC_API_KEY`, **monatliches Ausgabenlimit** setzen. Bis dahin `ANTHROPIC_API_KEY` in Netlify **nicht** setzen. |
-| Apple Developer Program | Vorerst als Privatperson (Name erscheint im App Store). D-U-N-S-Nummer nur für ein Firmenkonto. |
-| Google Play Console | Vorerst als Privatperson: vor der Produktion geschlossener Test mit mindestens 12 Testern über 14 Tage. Firmenkonto bräuchte eine D-U-N-S-Nummer. |
-| Händlerstatus (EU) in beiden Stores | Vorerst „kein Händler“ (siehe [STORE-TEXTE.md](STORE-TEXTE.md)) |
+| Apple Developer Program | Konto der Firma 7GB (Firmenname erscheint im App Store). Zugang für das Einreichen **mit 7GB klären**. |
+| Google Play Console | Konto der Firma 7GB. Der Pflicht-Test mit 12 Testern über 14 Tage gilt für neue private Konten, nicht für Organisationskonten (vor dem Einreichen in der Play Console bestätigen). Zugang **mit 7GB klären**. |
+| Händlerstatus (EU) in beiden Stores | **Mit 7GB klären.** Gehört zum Entwicklerkonto von 7GB; als Firma in der Regel „Händler“ (siehe [STORE-TEXTE.md](STORE-TEXTE.md)) |
+| Speicherdauer der Vermittlungen | **Offen:** Vermittlungen bleiben derzeit unbegrenzt in Netlify Blobs (keine automatische Löschung, kein Löschknopf in `/admin`). Frist festlegen und umsetzen, dann in Datenschutzerklärung und Store-Angaben eintragen. Außerdem in Brevo nachsehen, wie lange Versandprotokolle gespeichert werden. |
 | Firebase / Push | **Nicht nötig.** Erinnerungen der Hausapotheke sind lokale Mitteilungen, kein Push-Schlüssel, keine `google-services.json`. |
 | Expo-Konto | Kostenlos, für die Cloud-Builds |
 | Angaben für Impressum und Datenschutzerklärung | Siehe [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md), Abschnitt 1 |

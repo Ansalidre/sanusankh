@@ -15,12 +15,12 @@ Entwurf für App Store und Google Play, Stand Version 1. Die Texte beschreiben d
 | Feld | Text | Länge / Grenze |
 | --- | --- | --- |
 | Name | SanusAnkh – Notruf & Vorsorge | 29 / 30 |
-| Untertitel | Notruf, Vorsorge & Messwerte | 28 / 30 |
-| Werbetext | Notrufnummern mit einem Tipp, Apotheken und Kliniken in der Nähe, dein Notfallpass auf dem Gerät und Erste-Hilfe-Wissen von DRK, Johanniter und Malteser. | 153 / 170 |
-| Schlüsselwörter | 112,Erste Hilfe,Apotheke,Notdienst,Notfallpass,Klinik,Patientenverfügung,Bestatter,Hausapotheke (ohne Wörter aus Name und Untertitel, Apple wertet sie gemeinsam aus) | 95 / 100 |
-| Kategorie | Primär: Nachschlagewerke, sekundär: Lifestyle (nicht „Medizin“, das legt eine medizinische Zweckbestimmung nahe) | – |
-| Datenschutz-URL | `https://<domain>/datenschutz/` | – |
-| Support-URL | `https://<domain>/` (dort steht die Kontaktadresse im Impressum) | – |
+| Untertitel | Notfallpass & Messwerte | 23 / 30 |
+| Werbetext | Notrufnummern mit einem Tipp, Apotheken und Kliniken in der Nähe, dein Notfallpass auf dem Gerät und Erste-Hilfe-Wissen anerkannter Hilfsorganisationen. | 152 / 170 |
+| Schlüsselwörter | 112,Erste Hilfe,Apotheke,Notdienst,Patientenverfügung,Bestatter,Hausapotheke,Blutdruck,Notfalldose (ohne Wörter aus Name und Untertitel, Apple wertet sie gemeinsam aus) | 98 / 100 |
+| Kategorie | Primär: Gesundheit & Fitness, sekundär: Nachschlagewerke (nicht „Medizin“, das legt eine medizinische Zweckbestimmung nahe) | – |
+| Datenschutz-URL | `https://sanusankh.de/datenschutz/` | – |
+| Support-URL | `https://sanusankh.de/` (dort steht die Kontaktadresse im Impressum) | – |
 
 ## Google Play
 
@@ -29,7 +29,8 @@ Entwurf für App Store und Google Play, Stand Version 1. Die Texte beschreiben d
 | App-Name | SanusAnkh – Notruf & Vorsorge | 29 / 30 |
 | Kurzbeschreibung | Notruf 112, Vorsorge, Hausapotheke und Tagebuch für Blutdruck & Blutzucker | 74 / 80 |
 | Kategorie | Bücher & Nachschlagewerke (nicht „Medizin“) | – |
-| Datenschutzerklärung | `https://<domain>/datenschutz/` | – |
+| Datenschutzerklärung | `https://sanusankh.de/datenschutz/` | – |
+| Website | `https://sanusankh.de/` | – |
 
 ## Beschreibung (für beide Stores)
 
@@ -42,7 +43,7 @@ Entwurf für App Store und Google Play, Stand Version 1. Die Texte beschreiben d
 > Eine allgemeine Übersicht von Warnzeichen, bei denen man sofort den Notruf wählt – für alle gleich und auch ohne Internet verfügbar.
 >
 > **Erste-Hilfe-Wissen von Hilfsorganisationen**
-> Zu 18 Themen, von Wiederbelebung bis Unterkühlung, führt dich SanusAnkh direkt zu den Informationen des Deutschen Roten Kreuzes, der Johanniter und der Malteser.
+> Zu 18 Themen, von Wiederbelebung bis Unterkühlung, führt dich SanusAnkh direkt zu den Informationen des Deutschen Roten Kreuzes, der Johanniter und der Malteser. SanusAnkh ist nicht mit diesen Organisationen verbunden.
 >
 > **Apotheken und Kliniken in der Nähe**
 > Finde Apotheken, Notdienst-Apotheken und Kliniken auf der Karte und starte die Route in deiner Karten-App. Dein Standort wird nur für die Suche genutzt und nicht gespeichert.
@@ -75,7 +76,9 @@ Entwurf für App Store und Google Play, Stand Version 1. Die Texte beschreiben d
 >
 > **Wichtig:** SanusAnkh ist kein Medizinprodukt und ersetzt keine ärztliche Beratung. Bei Lebensgefahr immer sofort 112 anrufen.
 
-Version 1 hat keine Provisionsvereinbarung. Erst wenn es eine gibt, den Satz ergänzen: „Beauftragst du einen Partner-Bestatter, erhält SanusAnkh von ihm eine Provision – du zahlst dadurch nicht mehr.“
+**Länge (27.11.2026):** 3.968 / 4.000 Zeichen (Apple und Google), gezählt als reiner Text ohne Markdown, mit Zeilenumbrüchen. Für weitere Sätze vorher an anderer Stelle kürzen.
+
+Version 1 hat keine Provisionsvereinbarung. Erst wenn es eine gibt, den Satz ergänzen (dafür vorher kürzen, sonst über 4.000): „Beauftragst du einen Partner-Bestatter, erhält SanusAnkh von ihm eine Provision – du zahlst dadurch nicht mehr.“
 
 ## English (App Store and Google Play)
 
@@ -84,11 +87,12 @@ Same content as the German listing, for the English store pages (en-GB and en-US
 | Field | Text | Length / limit |
 | --- | --- | --- |
 | Name (both stores) | SanusAnkh – Emergency & Care | 28 / 30 |
-| Subtitle (Apple) | 112, planning ahead & diary | 27 / 30 |
-| Promotional text (Apple) | Emergency numbers in one tap, pharmacies and hospitals nearby, your emergency card on your device and first aid from German Red Cross, Johanniter and Malteser. | 159 / 170 |
-| Keywords (Apple) | first aid,pharmacy,ICE,hospital,advance directive,funeral,first aid kit,printable card,wallet card | 98 / 100 |
+| Subtitle (Apple) | Emergency card & readings | 25 / 30 |
+| Promotional text (Apple) | Emergency numbers in one tap, pharmacies and hospitals nearby, your emergency card on your device and first-aid know-how from recognised aid organisations. | 155 / 170 |
+| Keywords (Apple) | 112,first aid,pharmacy,on-duty,advance directive,funeral,first aid kit,blood pressure,ICE,wallet | 96 / 100 |
 | Short description (Google) | Call 112, emergency card, first-aid kit and a blood pressure & sugar diary | 74 / 80 |
-| Category | Apple: Reference (secondary: Lifestyle). Google: Books & Reference. Not "Medical". | – |
+| Category | Apple: Health & Fitness (secondary: Reference). Google: Books & Reference. Not "Medical". | – |
+| Privacy policy / website | `https://sanusankh.de/datenschutz/`, `https://sanusankh.de/` | – |
 
 > SanusAnkh brings together what matters in an emergency and when planning ahead – clearly laid out, in 9 languages and without an account.
 >
@@ -99,7 +103,7 @@ Same content as the German listing, for the English store pages (en-GB and en-US
 > A general overview of warning signs that mean you should call the emergency number right away – the same for everyone and available offline.
 >
 > **First-aid know-how from aid organisations**
-> For 18 topics, from resuscitation to hypothermia, SanusAnkh takes you straight to the information of the German Red Cross, the Johanniter and the Malteser.
+> For 18 topics, from resuscitation to hypothermia, SanusAnkh takes you straight to the information of the German Red Cross, the Johanniter and the Malteser. SanusAnkh is not affiliated with these organisations.
 >
 > **Pharmacies and hospitals nearby**
 > Find pharmacies, on-duty pharmacies and hospitals on the map and start the route in your maps app. Your location is only used for the search and is not stored.
@@ -132,18 +136,27 @@ Same content as the German listing, for the English store pages (en-GB and en-US
 >
 > **Important:** SanusAnkh is not a medical device and does not replace medical advice. If someone's life is in danger, always call 112 immediately.
 
+**Length (27.11.2026):** 3,803 / 4,000 characters, plain text without Markdown, line breaks included.
+
 Note for the English listing: 116117, the e-prescription app and "My insurance" apply to Germany only; the app shows them only when Germany is selected. The description says so implicitly ("German patient service"); if Apple or Google object, add "(Germany)" after those headings.
 
 ## Händlerstatus (EU-Gesetz über digitale Dienste)
 
 Beide Stores fragen, ob der Anbieter als **Händler** („Trader“) auftritt. Für Händler werden Anschrift, Telefon und E-Mail im Store öffentlich angezeigt.
 
-| Store | Wo | Angabe vorerst |
-| --- | --- | --- |
-| App Store Connect | Kontoeinstellungen, Abschnitt zum Digital Services Act (wird spätestens beim Einreichen für die EU abgefragt) | **kein Händler** |
-| Google Play Console | Entwicklerkonto-Einstellungen, Abschnitt „Händlerstatus“ (EU) | **kein Händler** |
+**Offen: mit 7GB klären.** Die App wird über die Entwicklerkonten der Firma **7GB** veröffentlicht (Apple Developer Program und Google Play Console), nicht über ein privates Konto. Die Händlerangabe gehört zum Entwicklerkonto und gilt damit für alle Apps von 7GB.
 
-Begründung vorerst: Dennis veröffentlicht die App als Privatperson, sie ist kostenlos, ohne Werbung, ohne In-App-Käufe und ohne Provision. **Mit einer Provisionsvereinbarung ändert sich das:** dann Gewerbe anmelden, in beiden Stores Händlerstatus angeben, Anschrift und Telefon werden öffentlich, und das Impressum entsprechend anpassen.
+| Store | Wo | Angabe |
+| --- | --- | --- |
+| App Store Connect | Kontoeinstellungen von 7GB, Abschnitt zum Digital Services Act (wird spätestens beim Einreichen für die EU abgefragt) | **mit 7GB klären** |
+| Google Play Console | Entwicklerkonto-Einstellungen von 7GB, Abschnitt „Händlerstatus“ (EU) | **mit 7GB klären** |
+
+Mit 7GB zu klären:
+
+- **Händlerstatus:** Ein Unternehmen, das Apps im Rahmen seiner geschäftlichen Tätigkeit anbietet, gilt in der Regel als Händler, auch wenn die App kostenlos ist. Vermutlich hat 7GB den Status für das Konto schon angegeben. Dann zeigen beide Stores Anschrift, Telefon und E-Mail von 7GB öffentlich an.
+- **Anbieter und Verantwortlicher:** Wer im Impressum steht und wer in der Datenschutzerklärung Verantwortlicher ist, ob 7GB oder ein anderer Anbieter. Die Angaben in [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md), Abschnitt 1, müssen zum Entwicklerkonto passen.
+- **Zugang:** Wer bei 7GB die App anlegt, einreicht und die Store-Angaben (Datenschutz, Gesundheits-Apps, Einstufung) ausfüllt, und ob dafür ein Zugang mit eingeschränkten Rechten eingerichtet wird.
+- **Provision:** Kommt später eine Provisionsvereinbarung mit Bestattern hinzu, schließt 7GB bzw. der Anbieter sie ab. In der Beschreibung dann den Provisionssatz ergänzen (siehe oben).
 
 ## Hinweis für die App-Prüfung (App Review Notes / Play Console)
 
@@ -153,7 +166,7 @@ Wenn die Prüfer die Bestatter-Anfrage ausprobieren sollen, vorher in der Admin-
 
 ## Datenschutzangaben in den Stores
 
-Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md). In Version 1 gibt es keine KI: Anthropic wird nicht genutzt und nicht angegeben.
+Datenschutz-URL in beiden Stores: `https://sanusankh.de/datenschutz/`. Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md). In Version 1 gibt es keine KI: Anthropic wird nicht genutzt und nicht angegeben.
 
 **Daten auf dem Gerät gelten in beiden Stores nicht als „erhoben“.** Das betrifft Notfallpass (mit Fotos und PDF-Dateien von Medikationsplan, Patientenverfügung und Versicherungskarte), Versicherungsangaben, Hausapotheke (mit eigenen Einträgen und Fotos der Packung), Vorsorge-Angaben und Messwerte. Ob die Gerätesicherung daran etwas ändert, habe ich am 04.11.2026 in der Hilfe beider Stores nachgesehen:
 
@@ -169,6 +182,18 @@ Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](R
 | --- | --- | --- | --- |
 | Kontaktinformationen: Name, E-Mail-Adresse, Telefonnummer (optional) | ja, nur bei einer Bestatter-Anfrage | ja | App-Funktionalität |
 | Benutzerinhalte: andere Inhalte (Nachricht und ggf. Bestattungswünsche in der Anfrage) | ja, nur bei einer Bestatter-Anfrage | ja | App-Funktionalität |
+| Sonstige Daten: Vermittlung (Anfrage-Code, Bestatter, Leistung, Datum, Status) | ja, nur bei einer Bestatter-Anfrage | ja (der Bestatter kennt Code und Name) | App-Funktionalität |
+
+Warum „erhoben“, obwohl der Server die Kontaktdaten nicht speichert: Sie gehen an den Bestatter und liegen danach bei ihm und im Versandprotokoll von Brevo. Apple zählt das als Erhebung, weil Dritte länger darauf zugreifen können, als für die Anfrage selbst nötig ist.
+
+**Was der Server speichert (Stand des Codes 27.11.2026, `netlify/functions/requests.mjs`, `netlify/lib/model.mjs`):**
+
+| Daten | Wo | Wie lange |
+| --- | --- | --- |
+| Name, E-Mail, Telefon, Wunschtermin, Nachricht, Bestattungswünsche | **nicht** in Netlify Blobs. Nur im Arbeitsspeicher der Server-Funktion, bis die E-Mails an Brevo übergeben sind (bzw. der Webhook an den Bestatter) | Sekunden. Danach beim Bestatter (eigener Verantwortlicher) und in den Versandprotokollen von Brevo, Speicherdauer dort laut Brevo-Konto (**offen: in Brevo nachsehen**) |
+| Vermittlung: Anfrage-Code, Bestatter, Leistung, Land, Währung, Datum, Statusverlauf, Rabatt, Auftragswert, Abrechnungsstatus, interne Notiz, Hash des Rückzugsschlüssels | Netlify Blobs, Store `referrals` | **unbegrenzt.** Es gibt keine automatische Löschung, und die Admin-Ansicht kann Vermittlungen nicht löschen (**offen: Speicherdauer festlegen und umsetzen**, siehe [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md)) |
+| Zähler gegen Missbrauch: täglich wechselnder Hash aus der IP, Anzahl, Ablaufzeit | Netlify Blobs, Store `counters` | läuft nach 1 Stunde ab; gelöscht wird er beim nächsten Aufruf der Admin-Ansicht oder beim nächsten Zählen |
+| Protokolle der Server-Funktionen | Netlify | nur Code, Bestatter, Leistung, Zeit, ggf. Fehlercode. Nie Name, E-Mail, Telefon oder Nachricht |
 | Standort: genauer Standort | ja, nur nach Freigabe für die Suche, nicht gespeichert | nein | App-Funktionalität |
 | Gesundheit (Notfallpass, Messwerte: nur auf dem Gerät), Kennungen, Nutzungsdaten, Käufe, Absturz- und Leistungsdaten | nein | – | – |
 | Finanzinfos / sonstige Daten (Versicherungsangaben), Benutzerinhalte: Fotos und Dateien (Medikationsplan, Patientenverfügung, Versicherungskarte) – nur auf dem Gerät | nein | – | – |
@@ -177,12 +202,13 @@ Vorschlag, eher vorsichtig ausgefüllt. Grundlage ist [RECHTSTEXTE-ANGABEN.md](R
 
 - Daten werden bei der Übertragung verschlüsselt: **ja**.
 - Daten werden an Dritte weitergegeben: **ja**, Anfrage-Daten an den gewählten Bestatter.
-- Löschung: Nutzer können alle Daten auf dem Gerät in der App löschen („Alle Daten auf diesem Gerät löschen“) und für verschickte Anfragen per E-Mail an die Adresse im Impressum Löschung anfragen.
+- Löschung: Nutzer können alle Daten auf dem Gerät in der App löschen („Alle Daten auf diesem Gerät löschen“) und für verschickte Anfragen per E-Mail an die Adresse im Impressum Löschung anfragen. Die Vermittlung wird dann von Hand aus Netlify Blobs gelöscht; Kontaktdaten liegen beim Bestatter und bei Brevo, nicht auf dem Server.
 
 | Datentyp | Erhoben | Weitergegeben | Zweck | Hinweis |
 | --- | --- | --- | --- | --- |
-| Personenbezogene Daten: Name, E-Mail-Adresse, Telefonnummer | ja (optional, nur bei Anfrage) | ja (Bestatter) | App-Funktionen | nicht auf dem Server gespeichert |
-| Nachrichten: sonstige In-App-Nachrichten (Nachricht an den Bestatter) | ja (optional) | ja (Bestatter) | App-Funktionen | |
+| Personenbezogene Daten: Name, E-Mail-Adresse, Telefonnummer | ja (optional, nur bei Anfrage) | ja (Bestatter) | App-Funktionen | nicht in Netlify Blobs gespeichert, nur weitergeleitet. **Nicht** als „flüchtig verarbeitet“ angeben: Der Bestatter behält sie, und Brevo protokolliert den Versand |
+| Nachrichten: sonstige In-App-Nachrichten (Nachricht und ggf. Bestattungswünsche an den Bestatter) | ja (optional) | ja (Bestatter) | App-Funktionen | wie oben |
+| App-Aktivitäten: sonstige Aktionen (Vermittlung: Anfrage-Code, Bestatter, Leistung, Datum, Status) | ja (nur bei Anfrage) | ja (Bestatter: Code, Leistung, Datum) | App-Funktionen | in Netlify Blobs gespeichert, derzeit unbegrenzt (Speicherdauer offen, siehe oben) |
 | Standort: genauer Standort | ja (optional) | nein | App-Funktionen | flüchtig verarbeitet |
 | Gesundheit und Fitness | nein | – | – | Notfallpass und Messwerte bleiben auf dem Gerät (und ggf. in der Gerätesicherung des Nutzers); ein PDF teilt der Nutzer selbst über das System |
 | Fotos und Videos; Dateien und Dokumente; Finanzdaten (Versicherungsangaben) | nein | – | – | Fotos und PDF-Dateien (Medikationsplan, Patientenverfügung, Versicherungskarte) und Versicherungsangaben bleiben auf dem Gerät (iOS: ggf. im iCloud-Backup; Android: nicht in der Google-Sicherung, nur bei Gerät-zu-Gerät-Übertragung) |
