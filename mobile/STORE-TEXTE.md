@@ -186,12 +186,13 @@ Datenschutz-URL in beiden Stores: `https://sanusankh.de/datenschutz/`. Vorschlag
 
 Warum „erhoben“, obwohl der Server die Kontaktdaten nicht speichert: Sie gehen an den Bestatter und liegen danach bei ihm und im Versandprotokoll von Brevo. Apple zählt das als Erhebung, weil Dritte länger darauf zugreifen können, als für die Anfrage selbst nötig ist.
 
-**Was der Server speichert (Stand des Codes 27.11.2026, `netlify/functions/requests.mjs`, `netlify/lib/model.mjs`):**
+**Was der Server speichert (Stand des Codes 28.11.2026, `netlify/functions/requests.mjs`, `netlify/lib/model.mjs`, `netlify/lib/retention.mjs`):**
 
 | Daten | Wo | Wie lange |
 | --- | --- | --- |
-| Name, E-Mail, Telefon, Wunschtermin, Nachricht, Bestattungswünsche | **nicht** in Netlify Blobs. Nur im Arbeitsspeicher der Server-Funktion, bis die E-Mails an Brevo übergeben sind (bzw. der Webhook an den Bestatter) | Sekunden. Danach beim Bestatter (eigener Verantwortlicher) und in den Versandprotokollen von Brevo, Speicherdauer dort laut Brevo-Konto (**offen: in Brevo nachsehen**) |
-| Vermittlung: Anfrage-Code, Bestatter, Leistung, Land, Währung, Datum, Statusverlauf, Rabatt, Auftragswert, Abrechnungsstatus, interne Notiz, Hash des Rückzugsschlüssels | Netlify Blobs, Store `referrals` | **unbegrenzt.** Es gibt keine automatische Löschung, und die Admin-Ansicht kann Vermittlungen nicht löschen (**offen: Speicherdauer festlegen und umsetzen**, siehe [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md)) |
+| Name, E-Mail, Telefon, Wunschtermin, Nachricht, Bestattungswünsche | **nicht** in Netlify Blobs. Nur im Arbeitsspeicher der Server-Funktion, bis die E-Mails an Brevo übergeben sind (bzw. der Webhook an den Bestatter) | Sekunden. Danach beim Bestatter (eigener Verantwortlicher) und in den Versandprotokollen von Brevo, laut Brevo-Hilfe ohne eigene Regel unbegrenzt, einstellbar auf 1 bis 24 Monate (**offen: Frist in Brevo einstellen**, siehe [OFFENE-PUNKTE.md](OFFENE-PUNKTE.md)) |
+| Vermittlung: Anfrage-Code, Bestatter, Leistung, Land, Währung, Datum, Statusverlauf, Rabatt, Auftragswert, Abrechnungsstatus, interne Notiz, Hash des Rückzugsschlüssels | Netlify Blobs, Store `referrals` | **12 Monate nach der letzten Statusänderung**, dann automatische Löschung; einzeln auch in der Admin-Ansicht. **Vom Kunden zu bestätigen** |
+| Anonyme Statistik: Anzahl je Monat, Bestatter, Leistung und Status, ohne Code, Notiz und Auftragswert | Netlify Blobs, Store `referral-stats` | ohne Frist, kein Bezug zu einer Person |
 | Zähler gegen Missbrauch: täglich wechselnder Hash aus der IP, Anzahl, Ablaufzeit | Netlify Blobs, Store `counters` | läuft nach 1 Stunde ab; gelöscht wird er beim nächsten Aufruf der Admin-Ansicht oder beim nächsten Zählen |
 | Protokolle der Server-Funktionen | Netlify | nur Code, Bestatter, Leistung, Zeit, ggf. Fehlercode. Nie Name, E-Mail, Telefon oder Nachricht |
 | Standort: genauer Standort | ja, nur nach Freigabe für die Suche, nicht gespeichert | nein | App-Funktionalität |
@@ -202,13 +203,13 @@ Warum „erhoben“, obwohl der Server die Kontaktdaten nicht speichert: Sie geh
 
 - Daten werden bei der Übertragung verschlüsselt: **ja**.
 - Daten werden an Dritte weitergegeben: **ja**, Anfrage-Daten an den gewählten Bestatter.
-- Löschung: Nutzer können alle Daten auf dem Gerät in der App löschen („Alle Daten auf diesem Gerät löschen“) und für verschickte Anfragen per E-Mail an die Adresse im Impressum Löschung anfragen. Die Vermittlung wird dann von Hand aus Netlify Blobs gelöscht; Kontaktdaten liegen beim Bestatter und bei Brevo, nicht auf dem Server.
+- Löschung: Nutzer können alle Daten auf dem Gerät in der App löschen („Alle Daten auf diesem Gerät löschen“) und für verschickte Anfragen per E-Mail an die Adresse im Impressum Löschung anfragen. Die Vermittlung wird dann in der Admin-Ansicht gelöscht, sonst automatisch 12 Monate nach der letzten Statusänderung (**Vom Kunden zu bestätigen**); Kontaktdaten liegen beim Bestatter und bei Brevo, nicht auf dem Server.
 
 | Datentyp | Erhoben | Weitergegeben | Zweck | Hinweis |
 | --- | --- | --- | --- | --- |
 | Personenbezogene Daten: Name, E-Mail-Adresse, Telefonnummer | ja (optional, nur bei Anfrage) | ja (Bestatter) | App-Funktionen | nicht in Netlify Blobs gespeichert, nur weitergeleitet. **Nicht** als „flüchtig verarbeitet“ angeben: Der Bestatter behält sie, und Brevo protokolliert den Versand |
 | Nachrichten: sonstige In-App-Nachrichten (Nachricht und ggf. Bestattungswünsche an den Bestatter) | ja (optional) | ja (Bestatter) | App-Funktionen | wie oben |
-| App-Aktivitäten: sonstige Aktionen (Vermittlung: Anfrage-Code, Bestatter, Leistung, Datum, Status) | ja (nur bei Anfrage) | ja (Bestatter: Code, Leistung, Datum) | App-Funktionen | in Netlify Blobs gespeichert, derzeit unbegrenzt (Speicherdauer offen, siehe oben) |
+| App-Aktivitäten: sonstige Aktionen (Vermittlung: Anfrage-Code, Bestatter, Leistung, Datum, Status) | ja (nur bei Anfrage) | ja (Bestatter: Code, Leistung, Datum) | App-Funktionen | in Netlify Blobs gespeichert, 12 Monate nach der letzten Statusänderung automatisch gelöscht (**Vom Kunden zu bestätigen**) |
 | Standort: genauer Standort | ja (optional) | nein | App-Funktionen | flüchtig verarbeitet |
 | Gesundheit und Fitness | nein | – | – | Notfallpass und Messwerte bleiben auf dem Gerät (und ggf. in der Gerätesicherung des Nutzers); ein PDF teilt der Nutzer selbst über das System |
 | Fotos und Videos; Dateien und Dokumente; Finanzdaten (Versicherungsangaben) | nein | – | – | Fotos und PDF-Dateien (Medikationsplan, Patientenverfügung, Versicherungskarte) und Versicherungsangaben bleiben auf dem Gerät (iOS: ggf. im iCloud-Backup; Android: nicht in der Google-Sicherung, nur bei Gerät-zu-Gerät-Übertragung) |

@@ -10,12 +10,15 @@
  *   DELETE /api/admin/partners/:id
  *   GET    /api/admin/referrals?partner=&status=&from=&to=
  *   PATCH  /api/admin/referrals/:code  { status?, orderValue?, billingStatus?, note? }
+ *   DELETE /api/admin/referrals/:code?count=1|0   count=1: vorher in die anonyme Statistik übernehmen
+ *   GET    /api/admin/statistics       anonyme Anzahlen je Monat, Bestatter, Leistung und Status
  *   GET    /api/admin/report?month=YYYY-MM&partner=&format=json|csv
  */
 import { adminConfigured, currentSession, login, logout } from "../lib/auth.mjs";
 import { deliveryMode } from "../lib/delivery.mjs";
 import { json, randomToken, readJson } from "../lib/http.mjs";
 import { BILLING, commissionedAt, commissionedMonth, computeCommission, normalizePartner, STATUSES } from "../lib/model.mjs";
+import { deleteAfter, deleteReferral, RETENTION_MONTHS, runRetention, statistics } from "../lib/retention.mjs";
 import { ensureDemoPartners } from "../lib/seed.mjs";
 import { counters, partners, referrals } from "../lib/storage/index.mjs";
 
@@ -24,7 +27,7 @@ const MONTH = /^\d{4}-\d{2}$/;
 
 function withoutSecrets(referral) {
   const { withdrawHash: _hash, ...rest } = referral;
-  return rest;
+  return { ...rest, deleteAfter: deleteAfter(referral)?.toISOString() || null };
 }
 
 async function listReferrals(params) {
@@ -33,6 +36,8 @@ async function listReferrals(params) {
   const from = DATE.test(params.get("from") || "") ? params.get("from") : "";
   const to = DATE.test(params.get("to") || "") ? params.get("to") : "";
   counters.prune().catch(() => {});
+  // Absicherung, falls der tägliche Lauf (functions/retention.mjs) ausgefallen ist.
+  await runRetention().catch(() => {});
   return (await referrals.list())
     .filter((r) => !partner || r.partnerId === partner)
     .filter((r) => !status || r.status === status)
@@ -178,6 +183,16 @@ async function route(req, context, parts) {
   if (resource === "referrals") {
     if (!id && method === "GET") return json(200, { referrals: await listReferrals(new URL(req.url).searchParams) });
     if (id && method === "PATCH") return updateReferral(id.toUpperCase(), (await readJson(req, 5000)) || {});
+    if (id && method === "DELETE") {
+      const count = new URL(req.url).searchParams.get("count") !== "0";
+      const outcome = await deleteReferral(id.toUpperCase(), { count });
+      if (outcome === "busy") return json(503, { error: "busy" });
+      return json(200, { ok: true });
+    }
+  }
+
+  if (resource === "statistics" && method === "GET") {
+    return json(200, { rows: await statistics(), retentionMonths: RETENTION_MONTHS });
   }
 
   if (resource === "report" && method === "GET") {

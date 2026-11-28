@@ -115,6 +115,7 @@ Ohne Verbindung zeigt die App die zuletzt geladenen Partnerdaten, Anfragen sind 
 | `functions/partners.mjs` | `GET /api/partners?country=DE` – öffentliche Partnerdaten (ohne Provisionshöhe, Kontaktweg, Vertrag; nur `commission: true/false`) |
 | `functions/requests.mjs` | `POST /api/requests`, `POST /api/requests/withdraw` |
 | `functions/admin.mjs` | Admin-Schnittstelle `/api/admin/*` |
+| `functions/retention.mjs`, `lib/retention.mjs` | täglich: Vermittlungen 12 Monate nach der letzten Statusänderung löschen, vorher nur die Anzahl je Monat, Bestatter, Leistung und Status behalten (Admin → „Statistik“). Läuft nur im veröffentlichten Deploy; von Hand über Netlify → Functions → „Run now“. Tests: `npm test` im Hauptprojekt |
 | `lib/storage/` | **einziger** Speicherzugriff (Netlify Blobs; lokal JSON-Dateien in `.data/`). Für eine echte Datenbank nur dieses Modul austauschen. |
 | `lib/model.mjs` | Datenmodell Partner und Vermittlung, Validierung, Provisionsberechnung |
 | `lib/delivery.mjs`, `lib/emails.mjs` | Versand über Brevo und Webhooks, E-Mail-Texte |

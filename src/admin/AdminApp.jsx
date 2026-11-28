@@ -9,6 +9,7 @@ import { adminApi, configureAdminApi } from "./api";
 import Partners from "./Partners";
 import Referrals from "./Referrals";
 import Report from "./Report";
+import Statistics from "./Statistics";
 
 const IDLE_MS = 30 * 60 * 1000; // wie auf dem Server (lib/auth.mjs)
 
@@ -151,6 +152,7 @@ export default function AdminApp() {
         <TabsList className="flex-wrap">
           <TabsTrigger value="referrals">Vermittlungen</TabsTrigger>
           <TabsTrigger value="report">Abrechnung</TabsTrigger>
+          <TabsTrigger value="statistics">Statistik</TabsTrigger>
           <TabsTrigger value="partners">Bestatter</TabsTrigger>
         </TabsList>
         <TabsContent value="referrals">
@@ -158,6 +160,9 @@ export default function AdminApp() {
         </TabsContent>
         <TabsContent value="report">
           <Report partners={partners} />
+        </TabsContent>
+        <TabsContent value="statistics">
+          <Statistics />
         </TabsContent>
         <TabsContent value="partners">
           <Partners partners={partners} reload={loadPartners} />

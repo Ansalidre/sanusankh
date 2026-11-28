@@ -102,7 +102,8 @@ export default function Report({ partners }) {
       </div>
       <p className="text-sm text-muted-foreground">
         Angefragt und storniert zählen nach Anfragedatum, beauftragt und Provision nach dem Monat der Beauftragung. Die CSV-Datei enthält jede beauftragte
-        Vermittlung einzeln und eine Summenzeile je Bestatter (Trennzeichen Semikolon, für Excel).
+        Vermittlung einzeln und eine Summenzeile je Bestatter (Trennzeichen Semikolon, für Excel). Vermittlungen werden 12 Monate nach der
+        letzten Statusänderung gelöscht und fehlen dann hier; ihre Anzahl steht weiter unter „Statistik“.
       </p>
     </section>
   );

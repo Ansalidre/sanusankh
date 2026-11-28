@@ -1,7 +1,8 @@
 /*
  * Schlüssel-Wert-Speicher für die Serverfunktionen. Einzige Stelle, die Netlify Blobs kennt.
  *
- *   kv(name) → { get(key), set(key, value, { onlyIfNew }), delete(key), keys(prefix) }
+ *   kv(name) → { get(key), set(key, value, { onlyIfNew }), delete(key), keys(prefix),
+ *                getVersioned(key) → { value, etag }, setVersioned(key, value, etag) → false, wenn inzwischen geändert }
  *
  * Backends:
  *   blobs – Netlify Blobs (Standard, auch in Produktion)
@@ -9,6 +10,7 @@
  *
  * Für einen späteren Wechsel auf eine Datenbank genügt es, dieses Modul und ./index.mjs anzupassen.
  */
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getStore } from "@netlify/blobs";
@@ -24,6 +26,14 @@ function blobStore(name) {
       const result = await store.setJSON(key, value, onlyIfNew ? { onlyIfNew: true } : undefined);
       return result?.modified !== false;
     },
+    async getVersioned(key) {
+      const result = await store.getWithMetadata(key, { type: "json" });
+      return { value: result?.data ?? null, etag: result?.etag ?? null };
+    },
+    async setVersioned(key, value, etag) {
+      const result = await store.setJSON(key, value, etag ? { onlyIfMatch: etag } : { onlyIfNew: true });
+      return result?.modified !== false;
+    },
     delete: (key) => store.delete(key),
     async keys(prefix = "") {
       const { blobs } = await store.list({ prefix, paginate: false });
@@ -35,7 +45,27 @@ function blobStore(name) {
 function fileStore(name) {
   const dir = path.join(DATA_DIR, name);
   const file = (key) => path.join(dir, `${encodeURIComponent(key)}.json`);
+  const read = async (key) => {
+    try {
+      return await fs.readFile(file(key), "utf8");
+    } catch (error) {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    }
+  };
+  const version = (text) => (text == null ? null : crypto.createHash("sha256").update(text).digest("hex"));
   return {
+    async getVersioned(key) {
+      const text = await read(key);
+      return { value: text == null ? null : JSON.parse(text), etag: version(text) };
+    },
+    // Nur lokal: Vergleich und Schreiben sind hier nicht atomar.
+    async setVersioned(key, value, etag) {
+      if (version(await read(key)) !== etag) return false;
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(file(key), JSON.stringify(value, null, 2));
+      return true;
+    },
     async get(key) {
       try {
         return JSON.parse(await fs.readFile(file(key), "utf8"));

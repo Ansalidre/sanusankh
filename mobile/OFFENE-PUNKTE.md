@@ -17,7 +17,8 @@ Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern
 - [ ] In den Netlify-Umgebungsvariablen darf `SEED_DEMO_PARTNERS` **nicht** gesetzt sein. Sonst legt der Server den Demo-Bestatter bei leerem Speicher wieder an.
 - [ ] Aus Netlify Blobs alle Demo- und Testdaten löschen. Löschen über das Netlify-Dashboard (*Blobs*) oder mit der Netlify-Kommandozeile (`netlify blobs:list <Store>`, `netlify blobs:delete <Store> <Schlüssel>`):
   - Store `partners`: den Demo-Bestatter `demo-bestatter-berlin` und alle Test-Bestatter. Bestatter lassen sich auch in `/admin/` → „Bestatter“ → „Löschen“ entfernen.
-  - Store `referrals`: alle Test-Vermittlungen. Dafür gibt es in der Admin-Ansicht keinen Löschknopf.
+  - Store `referrals`: alle Test-Vermittlungen. Geht auch in `/admin/` → „Vermittlungen“ → „Löschen“; dabei „In der anonymen Statistik mitzählen“ abwählen.
+  - Store `referral-stats`: anonyme Statistik, falls dort Test-Vermittlungen mitgezählt wurden.
   - Store `counters`: Zähler aus Testanfragen (optional, sie laufen nach einer Stunde ab).
   - Store `admin-sessions`: alte Test-Sitzungen (optional).
 - [ ] Danach in `/admin/` prüfen: Unter „Bestatter“ und „Vermittlungen“ stehen nur noch echte Einträge, die Abrechnung des laufenden Monats ist leer.
@@ -34,7 +35,8 @@ Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern
 | Apple Developer Program | Konto der Firma 7GB (Firmenname erscheint im App Store). Zugang für das Einreichen **mit 7GB klären**. |
 | Google Play Console | Konto der Firma 7GB. Der Pflicht-Test mit 12 Testern über 14 Tage gilt für neue private Konten, nicht für Organisationskonten (vor dem Einreichen in der Play Console bestätigen). Zugang **mit 7GB klären**. |
 | Händlerstatus (EU) in beiden Stores | **Mit 7GB klären.** Gehört zum Entwicklerkonto von 7GB; als Firma in der Regel „Händler“ (siehe [STORE-TEXTE.md](STORE-TEXTE.md)) |
-| Speicherdauer der Vermittlungen | **Offen:** Vermittlungen bleiben derzeit unbegrenzt in Netlify Blobs (keine automatische Löschung, kein Löschknopf in `/admin`). Frist festlegen und umsetzen, dann in Datenschutzerklärung und Store-Angaben eintragen. Außerdem in Brevo nachsehen, wie lange Versandprotokolle gespeichert werden. |
+| Speicherdauer der Vermittlungen | **Umgesetzt: 12 Monate nach der letzten Statusänderung**, **Vom Kunden zu bestätigen** (Abschnitt 4). Danach in die Datenschutzerklärung eintragen. |
+| Brevo: Aufbewahrung der Versandprotokolle | **Offen, in Brevo einzustellen.** Laut Brevo-Hilfe bleiben Protokolle ohne eigene Regel unbegrenzt gespeichert. Unter Settings → Transactional emails → Retention rules eine kurze Frist wählen (1 bis 24 Monate) und prüfen, dass „Never store previews“ gewählt ist, denn die Vorschau enthält den Mail-Text mit Name, Telefon und Nachricht. Quellen: [Aufbewahrung einstellen](https://help.brevo.com/hc/en-us/articles/4415743225746-Configure-a-custom-retention-period-for-your-transactional-logs-and-email-previews), [Protokolle und Vorschauen verwalten](https://help.brevo.com/hc/en-us/articles/360021533839-Manage-your-transactional-logs-and-email-previews). Die Hilfeseiten blockieren automatische Abrufe; die Angaben stammen aus Suchergebnissen vom 28.11.2026 und sind im Konto zu prüfen. |
 | Firebase / Push | **Nicht nötig.** Erinnerungen der Hausapotheke sind lokale Mitteilungen, kein Push-Schlüssel, keine `google-services.json`. |
 | Expo-Konto | Kostenlos, für die Cloud-Builds |
 | Angaben für Impressum und Datenschutzerklärung | Siehe [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md), Abschnitt 1 |
@@ -61,6 +63,8 @@ Vorerst entfällt dieser Abschnitt. Sobald mit einem Bestatter eine Provision ve
 3. **Kooperationsvertrag** einmal von jemandem mit Rechtskenntnis ansehen lassen (einziger Punkt mit Rechtsbezug, den der Generator nicht abdeckt).
 4. Erst dann in `/admin/` beim Bestatter „Provisionsvereinbarung liegt vor“ ankreuzen (Art, Höhe, Beginn). Ab dann zeigt die App den Provisionshinweis, und die Vermittlungen bekommen eine Provision. In [STORE-TEXTE.md](STORE-TEXTE.md) den Provisionssatz in die Beschreibung aufnehmen.
 
+5. **Löschfrist prüfen:** Die automatische Löschung nach 12 Monaten unterscheidet nicht nach Abrechnung. Sie würde auch Vermittlungen mit offener Provision und Abrechnungsunterlagen mit gesetzlicher Aufbewahrungspflicht löschen. Vor der ersten Provisionsvereinbarung die Regel anpassen oder die monatliche CSV-Abrechnung getrennt aufbewahren.
+
 Ein Mustervertrag für alle Bestatter genügt. Er sollte mindestens regeln:
 
 - **Keine Mehrkosten für Nutzer:** Der Rabatt wird nicht durch Preisaufschläge finanziert. Die App sagt den Nutzern: „Du zahlst dadurch nicht mehr.“
@@ -76,7 +80,7 @@ Ein Mustervertrag für alle Bestatter genügt. Er sollte mindestens regeln:
 
 | Was | Stand |
 | --- | --- |
-| Speicherdauer der Vermittlungsdaten (Code, Bestatter, Leistung, Datum, Status, Auftragswert) | Derzeit unbegrenzt. Frist festlegen und in der Datenschutzerklärung nennen. Aufbewahrungspflichten für Abrechnungsunterlagen werden erst mit einer Provision relevant. |
+| Speicherdauer der Vermittlungsdaten (Code, Bestatter, Leistung, Datum, Status, Auftragswert) | **12 Monate nach der letzten Statusänderung**, dann automatische Löschung (`../netlify/functions/retention.mjs`, täglich). Es bleibt nur die Anzahl je Monat, Bestatter, Leistung und Status (Admin → „Statistik“). **Vom Kunden zu bestätigen**, danach in der Datenschutzerklärung nennen. |
 | Android-Gerätesicherung und große Dokumente | **Entschieden und umgesetzt (0.9.0-test3):** Fotos werden beim Übernehmen auf 2000 px verkleinert; der Ordner `dokumente/` (Medikationsplan, Patientenverfügung, Versicherungskarte) ist nicht in der Google-Sicherung, kommt aber bei der Übertragung von Gerät zu Gerät mit (ab Android 9). Hinweis je System unter den Dokumenten. Regeln: `plugins/withBackupRules.js`. Auf einem echten Gerät noch nicht ausprobiert (Sicherung und Übertragung lassen sich mit `adb shell bmgr` testen). |
 | Missbrauch mit fremder E-Mail-Adresse | Schutz derzeit: höchstens 5 Anfragen pro Stunde je Herkunft. Optional Bestätigung per E-Mail-Link (Double-Opt-in) nachrüsten. |
 | E-Mail-Texte an Bestatter und Nutzer | `../netlify/lib/emails.mjs`; Nutzer-E-Mail auf Deutsch mit kurzem englischem Absatz |

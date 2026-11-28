@@ -10,6 +10,7 @@ const partnerStore = () => kv("partners");
 const referralStore = () => kv("referrals");
 const sessionStore = () => kv("admin-sessions");
 const counterStore = () => kv("counters");
+const statStore = () => kv("referral-stats");
 
 async function all(store) {
   const keys = await store.keys();
@@ -31,6 +32,14 @@ export const referrals = {
   create: (referral) => referralStore().set(referral.code, referral, { onlyIfNew: true }),
   save: (referral) => referralStore().set(referral.code, referral),
   remove: (code) => referralStore().delete(code),
+};
+
+/** Anonyme Anzahlen gelöschter Vermittlungen je Monat und Bestatter, siehe ../retention.mjs. */
+export const stats = {
+  list: () => all(statStore()),
+  keys: () => statStore().keys(),
+  getVersioned: (key) => statStore().getVersioned(key),
+  saveVersioned: (key, value, etag) => statStore().setVersioned(key, value, etag),
 };
 
 export const sessions = {
