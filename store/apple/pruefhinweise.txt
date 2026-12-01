@@ -1,0 +1,15 @@
+SanusAnkh is not a medical device. The app does not ask about symptoms or evaluate user input. It shows a fixed, general list of warning signs for calling the emergency number 112 and links to first-aid pages of recognised aid organisations (German Red Cross, Johanniter, Malteser). SanusAnkh is not affiliated with these organisations. There is no AI or chatbot feature in this version. No account and no login are required; all features are available without sign-in.
+
+On first launch the app asks for language and country. Please choose Germany to see all features (some, such as the 116117 patient service, the e-prescription app link and "My insurance", only appear for Germany).
+
+Funeral requests (test funeral director): On the home screen open "Vorsorge" > "Bestatter", type "Berlin" in the place search and open "Prüfung – Test-Bestatter". You can send a request to it; the request is forwarded by e-mail to the developer, not to a real funeral director. The request needs a name and an e-mail address; any test address works. No payments are processed in the app.
+
+Readings diary: users can type in their own blood pressure and blood sugar readings. The app only stores and lists them, shows a simple chart over 7, 30 or 90 days and can create a PDF that the user shares via the system share sheet. The app does not evaluate the readings: no target or limit values, no colour coding by value, no trend statements, no advice on medication or insulin. The readings stay on the device and are not sent to our server.
+
+My insurance: users can store their own health insurance details (insurer, insurance number, service phone, optional photos of the card) per emergency-card profile. This is only a copy for emergencies, stored on the device; it is not a digital insurance card and not proof of insurance.
+
+Printable emergency card: the app builds a wallet card or A4 sheet from the user's own entries and hands it to the system print dialog; the optional QR code contains the same text that is printed, no link.
+
+Location: used only after the user taps "Standort freigeben & suchen", to find pharmacies, hospitals and funeral directors nearby via OpenStreetMap. The location is not stored.
+
+Camera and photos: used only when the user takes a photo of their medication plan, advance directive, insurance card or a first-aid kit item; photos are chosen with the system photo picker and copied into the app's private storage. "Delete all data on this device" in the settings removes all locally stored data. The app uses only local notifications (expiry reminders for the first-aid kit and an optional daily reminder to enter readings), no push notifications.

@@ -1,0 +1,7 @@
+No login is required. All features are available without an account.
+
+On first launch the app asks for language and country. Please choose Germany to see all features.
+
+Funeral requests (test funeral director): Home screen > "Vorsorge" > "Bestatter", type "Berlin" in the place search and open "Prüfung – Test-Bestatter". A request to it is forwarded by e-mail to the developer, not to a real funeral director. Any test name and e-mail address can be used. No payments are processed in the app.
+
+SanusAnkh is not a medical device. It does not evaluate symptoms or readings. It shows a fixed list of warning signs for calling 112, links to first-aid pages of recognised aid organisations (not affiliated with SanusAnkh) and lets users keep their own blood pressure and blood sugar readings as a diary on the device. There is no AI or chatbot feature in this version.

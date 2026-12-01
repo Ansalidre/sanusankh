@@ -1,0 +1,86 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "copyright": "2026 7GB",
+    "categories": [
+      "HEALTH_AND_FITNESS",
+      "REFERENCE"
+    ],
+    "info": {
+      "de-DE": {
+        "title": "SanusAnkh – Notruf & Vorsorge",
+        "subtitle": "Notfallpass & Messwerte",
+        "promoText": "Notrufnummern mit einem Tipp, Apotheken und Kliniken in der Nähe, dein Notfallpass auf dem Gerät und Erste-Hilfe-Wissen anerkannter Hilfsorganisationen.",
+        "description": "SanusAnkh bündelt, was im Ernstfall und bei der Vorsorge wichtig ist – übersichtlich, in 9 Sprachen und ohne Konto.\n\nNotruf mit einem Tipp\nDen Notruf 112 und weitere wichtige Nummern rufst du direkt aus der App an: ärztlicher Bereitschaftsdienst, Giftnotruf, Polizei, Feuerwehr und Krisentelefone. Die Nummern passen zu deinem Land.\n\nWann 112 anrufen?\nEine allgemeine Übersicht von Warnzeichen, bei denen man sofort den Notruf wählt – für alle gleich und auch ohne Internet verfügbar.\n\nErste-Hilfe-Wissen von Hilfsorganisationen\nZu 18 Themen, von Wiederbelebung bis Unterkühlung, führt dich SanusAnkh direkt zu den Informationen des Deutschen Roten Kreuzes, der Johanniter und der Malteser. SanusAnkh ist nicht mit diesen Organisationen verbunden.\n\nApotheken und Kliniken in der Nähe\nFinde Apotheken, Notdienst-Apotheken und Kliniken auf der Karte und starte die Route in deiner Karten-App. Dein Standort wird nur für die Suche genutzt und nicht gespeichert.\n\nNotfallpass\nHalte wichtige Angaben für Rettungskräfte bereit – für dich, deine Partnerin oder deinen Partner, deine Kinder und weitere Personen, um die du dich kümmerst. Zum Beispiel Kontaktpersonen, Allergien, Implantate wie einen Herzschrittmacher und Hinweise zu deiner Patientenverfügung. Den Medikationsplan vom Arzt und die Patientenverfügung kannst du als Fotos (auch mehrere Seiten) oder PDF hinzufügen und im Notfall groß zeigen. Der Notfallpass wird auf deinem Gerät gespeichert, nicht bei SanusAnkh.\n\nNotfallkarte zum Ausdrucken\nDrucke aus deinem Notfallpass eine Karte fürs Portemonnaie oder ein A4-Blatt für die Notfalldose. Du wählst selbst, welche Angaben draufstehen. Auf Wunsch mit QR-Code, der genau diese Angaben als Text enthält – ohne Link und ohne Internet.\n\nHilfe, wenn die Praxis zu ist\nVerweise auf den Patientenservice 116117 mit dem Patienten-Navi und auf die kostenlose E-Rezept-App der gematik.\n\nMeine Versicherung\nTrage für dich und deine Familie Krankenkasse bzw. Versicherung, Versichertennummer und Servicetelefon ein, auf Wunsch mit Fotos oder PDF der Karte. Das ist eine Kopie für den Notfall; als Nachweis beim Arzt gilt deine Versicherungskarte oder das, was deine Krankenkasse bzw. Versicherung dafür vorsieht. Dazu eine kurze Erklärung, was die GesundheitsID ist.\n\nHausapotheke\nEine Checkliste für Verbandsmaterial und Hilfsmittel mit Erinnerung an Ablaufdaten. Dazu eigene Einträge: Name, Menge oder Notiz, Ablaufdatum und auf Wunsch ein Foto der Packung – nur das, was du selbst einträgst. Fragen zu deinen Medikamenten besprichst du mit deiner Apotheke oder deinem Arzt.\n\nMesswerte-Tagebuch\nTrage Blutdruck und Blutzucker mit Datum, Uhrzeit und Notiz ein. Sieh die Einträge als Liste und als einfache Kurve über 7, 30 oder 90 Tage und teile sie als PDF mit deiner Arztpraxis. Auf Wunsch erinnert dich die App täglich ans Eintragen. Das Tagebuch speichert nur deine Werte; besprich sie mit deinem Arzt.\n\nVorsorge\nInformationen zu Patientenverfügung, Vorsorgevollmacht und Bestattung, Bestatter in deiner Nähe und neutrale Informationen zur Sterbegeldversicherung. Bei ausgewählten Bestattern kannst du direkt eine Anfrage stellen, teils mit Rabatt.\n\nDeine Daten bleiben bei dir\nKein Konto, kein Tracking, keine Werbung. Notfallpass, Versicherungsangaben, Vorsorge-Angaben, Hausapotheke und Messwerte liegen auf deinem Gerät und, falls du das eingeschaltet hast, in der Sicherung deines Google- bzw. Apple-Kontos. Fotos und PDFs von Medikationsplan, Patientenverfügung und Versicherungskarte nimmt Android nicht in die Google-Sicherung auf, sondern nur bei der direkten Übertragung auf ein neues Handy mit. An SanusAnkh werden deine Daten nicht übertragen.\n\nSprachen: Deutsch, Englisch, Türkisch, Arabisch, Russisch, Ukrainisch, Polnisch, Italienisch, Französisch. Einige Informationstexte (z. B. zur Vorsorge) gibt es vorerst nur auf Deutsch.\n\nWichtig: SanusAnkh ist kein Medizinprodukt und ersetzt keine ärztliche Beratung. Bei Lebensgefahr immer sofort 112 anrufen.",
+        "keywords": [
+          "112",
+          "Erste Hilfe",
+          "Apotheke",
+          "Notdienst",
+          "Patientenverfügung",
+          "Bestatter",
+          "Hausapotheke",
+          "Blutdruck",
+          "Notfalldose"
+        ],
+        "releaseNotes": "Erste Version von SanusAnkh: Notruf und wichtige Nummern, Notfallpass mit Notfallkarte zum Ausdrucken, Apotheken und Kliniken in der Nähe, Hausapotheke, Messwerte-Tagebuch, Meine Versicherung und Vorsorge.",
+        "supportUrl": "https://sanusankh.de/",
+        "marketingUrl": "https://sanusankh.de/",
+        "privacyPolicyUrl": "https://sanusankh.de/datenschutz/"
+      },
+      "en-US": {
+        "title": "SanusAnkh – Emergency & Care",
+        "subtitle": "Emergency card & readings",
+        "promoText": "Emergency numbers in one tap, pharmacies and hospitals nearby, your emergency card on your device and first-aid know-how from recognised aid organisations.",
+        "description": "SanusAnkh brings together what matters in an emergency and when planning ahead – clearly laid out, in 9 languages and without an account.\n\nEmergency calls in one tap\nCall 112 and other important numbers straight from the app: out-of-hours medical service, poison control, police, fire service and crisis lines. The numbers match your country.\n\nWhen to call 112?\nA general overview of warning signs that mean you should call the emergency number right away – the same for everyone and available offline.\n\nFirst-aid know-how from aid organisations\nFor 18 topics, from resuscitation to hypothermia, SanusAnkh takes you straight to the information of the German Red Cross, the Johanniter and the Malteser. SanusAnkh is not affiliated with these organisations.\n\nPharmacies and hospitals nearby\nFind pharmacies, on-duty pharmacies and hospitals on the map and start the route in your maps app. Your location is only used for the search and is not stored.\n\nEmergency card\nKeep important details ready for paramedics – for yourself, your partner, your children and other people you care for. For example emergency contacts, allergies, implants such as a pacemaker and notes on your advance directive. Add your medication plan from your doctor and your advance directive as photos (several pages, too) or PDF and show them full screen in an emergency. The emergency card is stored on your device, not with SanusAnkh.\n\nPrintable emergency card\nPrint a wallet card or an A4 sheet for your emergency box from your emergency card. You choose which details appear on it. Optionally with a QR code that contains exactly these details as text – no link, no internet needed.\n\nHelp when the surgery is closed\nLinks to the German patient service 116117 with its Patienten-Navi and to the free e-prescription app of gematik.\n\nMy insurance\nEnter your health insurer, insurance number and service phone for yourself and your family, optionally with photos or a PDF of the card. This is a copy for emergencies; at the doctor's, your insurance card or whatever your insurer provides for this counts as proof. Plus a short explanation of what the GesundheitsID is.\n\nFirst-aid kit\nA checklist for dressings and supplies with reminders for expiry dates. Add your own entries too: name, quantity or note, expiry date and optionally a photo of the pack – only what you enter yourself. Please discuss questions about your medicines with your pharmacy or doctor.\n\nReadings diary\nEnter blood pressure and blood sugar with date, time and a note. See your entries as a list and as a simple chart over 7, 30 or 90 days and share them as a PDF with your doctor's surgery. If you like, the app reminds you daily to make an entry. The diary only stores your readings; discuss them with your doctor.\n\nPlanning ahead\nInformation on advance directives, lasting power of attorney and funerals, funeral directors near you and neutral information on funeral expenses insurance. You can send a request directly to selected funeral directors, some with a discount.\n\nYour data stays with you\nNo account, no tracking, no ads. Your emergency card, insurance details, planning details, first-aid kit and readings are stored on your device and, if you have turned this on, in the backup of your Google or Apple account. On Android, photos and PDFs of your medication plan, advance directive and insurance card are not included in the Google backup, only in a direct transfer to a new phone. Your data is not sent to SanusAnkh.\n\nLanguages: German, English, Turkish, Arabic, Russian, Ukrainian, Polish, Italian, French. Some information texts (for example on planning ahead) are only available in German for now.\n\nImportant: SanusAnkh is not a medical device and does not replace medical advice. If someone's life is in danger, always call 112 immediately.",
+        "keywords": [
+          "112",
+          "first aid",
+          "pharmacy",
+          "on-duty",
+          "advance directive",
+          "funeral",
+          "first aid kit",
+          "blood pressure",
+          "ICE",
+          "wallet"
+        ],
+        "releaseNotes": "First release of SanusAnkh: emergency numbers, emergency card with a printable wallet card, pharmacies and hospitals nearby, first-aid kit, readings diary, My insurance and planning ahead.",
+        "supportUrl": "https://sanusankh.de/",
+        "marketingUrl": "https://sanusankh.de/",
+        "privacyPolicyUrl": "https://sanusankh.de/datenschutz/"
+      }
+    },
+    "advisory": {
+      "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+      "contests": "NONE",
+      "gambling": false,
+      "gamblingSimulated": "NONE",
+      "horrorOrFearThemes": "NONE",
+      "matureOrSuggestiveThemes": "NONE",
+      "medicalOrTreatmentInformation": "INFREQUENT_OR_MILD",
+      "profanityOrCrudeHumor": "NONE",
+      "sexualContentGraphicAndNudity": "NONE",
+      "sexualContentOrNudity": "NONE",
+      "unrestrictedWebAccess": false,
+      "violenceCartoonOrFantasy": "NONE",
+      "violenceRealistic": "NONE",
+      "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+      "kidsAgeBand": null,
+      "ageRatingOverride": "NONE",
+      "koreaAgeRatingOverride": "NONE"
+    },
+    "review": {
+      "firstName": "VORNAME",
+      "lastName": "NACHNAME",
+      "email": "pruefung@sanusankh.de",
+      "phone": "+49 000 0000000",
+      "demoRequired": false,
+      "notes": "SanusAnkh is not a medical device. The app does not ask about symptoms or evaluate user input. It shows a fixed, general list of warning signs for calling the emergency number 112 and links to first-aid pages of recognised aid organisations (German Red Cross, Johanniter, Malteser). SanusAnkh is not affiliated with these organisations. There is no AI or chatbot feature in this version. No account and no login are required; all features are available without sign-in.\n\nOn first launch the app asks for language and country. Please choose Germany to see all features (some, such as the 116117 patient service, the e-prescription app link and \"My insurance\", only appear for Germany).\n\nFuneral requests (test funeral director): On the home screen open \"Vorsorge\" > \"Bestatter\", type \"Berlin\" in the place search and open \"Prüfung – Test-Bestatter\". You can send a request to it; the request is forwarded by e-mail to the developer, not to a real funeral director. The request needs a name and an e-mail address; any test address works. No payments are processed in the app.\n\nReadings diary: users can type in their own blood pressure and blood sugar readings. The app only stores and lists them, shows a simple chart over 7, 30 or 90 days and can create a PDF that the user shares via the system share sheet. The app does not evaluate the readings: no target or limit values, no colour coding by value, no trend statements, no advice on medication or insulin. The readings stay on the device and are not sent to our server.\n\nMy insurance: users can store their own health insurance details (insurer, insurance number, service phone, optional photos of the card) per emergency-card profile. This is only a copy for emergencies, stored on the device; it is not a digital insurance card and not proof of insurance.\n\nPrintable emergency card: the app builds a wallet card or A4 sheet from the user's own entries and hands it to the system print dialog; the optional QR code contains the same text that is printed, no link.\n\nLocation: used only after the user taps \"Standort freigeben & suchen\", to find pharmacies, hospitals and funeral directors nearby via OpenStreetMap. The location is not stored.\n\nCamera and photos: used only when the user takes a photo of their medication plan, advance directive, insurance card or a first-aid kit item; photos are chosen with the system photo picker and copied into the app's private storage. \"Delete all data on this device\" in the settings removes all locally stored data. The app uses only local notifications (expiry reminders for the first-aid kit and an optional daily reminder to enter readings), no push notifications."
+    },
+    "release": {
+      "automaticRelease": false,
+      "phasedRelease": false
+    }
+  }
+}

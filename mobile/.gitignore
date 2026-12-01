@@ -45,3 +45,6 @@ yarn-error.*
 
 # Zugangsdaten für die Store-Einreichung (Google-Play-Dienstkonto, App-Store-Connect-Schlüssel)
 secrets/
+
+# EAS-Credentials (Upload-Schlüssel) nie ins Repository
+credentials.json
