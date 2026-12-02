@@ -13,17 +13,22 @@ const TABS = [
   { name: "more", key: "nav.more", icon: Ellipsis },
 ];
 
-/** Beschriftung bis zu zwei Zeilen, damit längere Übersetzungen bei 375 px nicht abgeschnitten werden. */
+/**
+ * Beschriftung: mehrere Wörter dürfen auf zwei Zeilen stehen („Erste / Hilfe“), damit längere
+ * Übersetzungen bei 375 px nicht abgeschnitten werden. Ein einzelnes Wort bleibt einzeilig und
+ * wird verkleinert – sonst bricht Android es mitten im Wort um („Notfallpas / s“).
+ */
 function TabLabel({ color, children }) {
+  const singleWord = !/\s/.test(String(children).trim());
   return (
     <T
       size={11}
       weight="semibold"
       color={color}
       align="center"
-      numberOfLines={2}
+      numberOfLines={singleWord ? 1 : 2}
       adjustsFontSizeToFit
-      minimumFontScale={0.85}
+      minimumFontScale={singleWord ? 0.6 : 0.85}
       maxFontSizeMultiplier={1.3}
       android_hyphenationFrequency="none"
       style={{ lineHeight: 13 }}
