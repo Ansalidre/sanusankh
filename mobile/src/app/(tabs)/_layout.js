@@ -1,7 +1,7 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Tabs } from "expo-router";
 import { BookOpen, Ellipsis, House, IdCard, Siren } from "lucide-react-native";
-import { T } from "@/components/ui/Text";
+import { fitLabel, T } from "@/components/ui/Text";
 import { useI18n } from "@/lib/i18n";
 import { colors } from "@/lib/theme";
 
@@ -19,16 +19,13 @@ const TABS = [
  * wird verkleinert – sonst bricht Android es mitten im Wort um („Notfallpas / s“).
  */
 function TabLabel({ color, children }) {
-  const singleWord = !/\s/.test(String(children).trim());
   return (
     <T
       size={11}
       weight="semibold"
       color={color}
       align="center"
-      numberOfLines={singleWord ? 1 : 2}
-      adjustsFontSizeToFit
-      minimumFontScale={singleWord ? 0.6 : 0.85}
+      {...fitLabel(String(children), { lines: 2 })}
       maxFontSizeMultiplier={1.3}
       android_hyphenationFrequency="none"
       style={{ lineHeight: 13 }}

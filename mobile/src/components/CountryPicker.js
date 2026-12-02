@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native";
 import { Check } from "lucide-react-native";
 import { Icon } from "@/components/ui/Icon";
-import { Muted, T } from "@/components/ui/Text";
+import { fitLabel, Muted, T } from "@/components/ui/Text";
 import { COUNTRIES } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
 import { colors, TAP } from "@/lib/theme";
@@ -27,7 +27,7 @@ export default function CountryPicker({ value, onChange, suggested }) {
               {c.flag}
             </T>
             <View style={styles.flex}>
-              <T weight="semibold" numberOfLines={2} color={active ? colors.primary : colors.foreground}>
+              <T weight="semibold" {...fitLabel(name, { lines: 2 })} color={active ? colors.primary : colors.foreground}>
                 {name}
               </T>
               {suggested === c.code && <Muted size="xs">{t("country.suggested")}</Muted>}

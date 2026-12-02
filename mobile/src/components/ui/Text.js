@@ -11,6 +11,17 @@ function isLatinOnly(children) {
 }
 
 /**
+ * Props für kurze Beschriftungen (Schaltflächen, Auswahlfelder, Leiste unten): Ein einzelnes Wort
+ * bleibt einzeilig und wird bei Bedarf verkleinert. Sonst bricht Android es bei großer Systemschrift
+ * mitten im Wort um („Deut / schland“, „Notfallpas / s“). Mehrere Wörter dürfen umbrechen.
+ */
+export function fitLabel(text, { lines, minScale = 0.6 } = {}) {
+  const singleWord = typeof text === "string" && !/\s/.test(text.trim());
+  if (singleWord) return { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: minScale };
+  return lines ? { numberOfLines: lines, adjustsFontSizeToFit: true, minimumFontScale: 0.85 } : {};
+}
+
+/**
  * Text mit Schriftfamilie je Gewicht und Sprache. Die Ausrichtung folgt der Leserichtung,
  * weil RTL über `direction` statt über I18nManager läuft (iOS richtet „auto“ sonst links aus).
  * `ltr` erzwingt links-nach-rechts – für Telefonnummern und Uhrzeiten in arabischer Oberfläche.

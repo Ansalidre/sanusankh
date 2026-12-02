@@ -1,6 +1,6 @@
 import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import { Icon } from "@/components/ui/Icon";
-import { T } from "@/components/ui/Text";
+import { fitLabel, T } from "@/components/ui/Text";
 import { colors, radius, TAP } from "@/lib/theme";
 
 const VARIANTS = {
@@ -76,6 +76,7 @@ export function Button({
               size={s.text}
               color={v.fg}
               align={align === "start" ? undefined : "center"}
+              {...fitLabel(label)}
               style={variant === "link" && styles.link}
             >
               {label}

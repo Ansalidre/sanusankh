@@ -21,10 +21,12 @@ const PRIMARY = "#0C495A";
 
 // Zuordnung Dateiname (Teil) → Überschrift. Reihenfolge = Reihenfolge im Store.
 const TITLES = [
-  { match: "230508", key: "01-start", title: "Notruf mit einem Tipp" },
-  { match: "230516", key: "02-notruf", title: "Wann 112 anrufen?" },
-  { match: "230529", key: "03-erste-hilfe", title: "Erste-Hilfe-Wissen" },
-  { match: "230535", key: "04-mehr", title: "Apotheken und Kliniken in der Nähe" },
+  { match: "134332", key: "01-start", title: "Notruf mit einem Tipp" },
+  { match: "134338", key: "02-notruf", title: "Wann 112 anrufen?" },
+  { match: "134259", key: "03-notfallpass", title: "Dein Notfallpass" },
+  { match: "134408", key: "04-apotheken", title: "Apotheken in der Nähe" },
+  { match: "134345", key: "05-mehr", title: "Vorsorge, Hausapotheke und Messwerte" },
+  { match: "134423", key: "06-land", title: "In 9 Sprachen, passend zu deinem Land" },
 ];
 // Wortregeln aus STORE-TEXTE.md (gleiche Liste wie check.mjs)
 const FORBIDDEN = /Symptom-?Check|Einschätzung|Diagnose|Dringlichkeit|Überwachung|Monitoring|Grenzwert|Zielwert|Normalwert|Trend|Assistent|\bKI\b|Auswertung|Kontrolle|Analyse|im Blick|digitale (Versicherungs|Gesundheits)karte|\beGK\b|erkennt|Gesundheitslotse/i;

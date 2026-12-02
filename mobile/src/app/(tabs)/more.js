@@ -30,7 +30,7 @@ import SectionHeader from "@/components/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { H2, Muted, T } from "@/components/ui/Text";
+import { fitLabel, H2, Muted, T } from "@/components/ui/Text";
 import { TextField } from "@/components/ui/TextField";
 import { useToast } from "@/components/ui/Toast";
 import { LANGUAGES } from "@/data/languages";
@@ -42,7 +42,7 @@ import { deleteReports } from "@/lib/shareReport";
 import { measurementStore, prefs, requestStore } from "@/lib/storage";
 import { colors, TAP } from "@/lib/theme";
 
-const APP_VERSION = Constants.expoConfig?.version ?? "1.0.0";
+const APP_VERSION = Constants.expoConfig?.version ?? "0.9.0-test6";
 
 function LinkRow({ to, icon, label }) {
   return (
@@ -151,7 +151,7 @@ export default function More() {
                 <T size="xl" accessible={false}>
                   {l.flag}
                 </T>
-                <T weight="semibold" numberOfLines={1} color={active ? colors.primary : colors.foreground} style={styles.flex}>
+                <T weight="semibold" {...fitLabel(l.label, { lines: 2 })} color={active ? colors.primary : colors.foreground} style={styles.flex}>
                   {l.label}
                 </T>
                 {active && <Icon as={Check} size={20} color={colors.primary} />}
