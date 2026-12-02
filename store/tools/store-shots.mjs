@@ -1,4 +1,6 @@
 // Store-Grafiken für Version 1.0.0: Icons, Vorstellungsgrafik, Screenshots (Deutsch) aus dem Web-Export der App.
+// ACHTUNG: Die Store-Screenshots kommen inzwischen vom Gerät (frame-raw.mjs). Dieses Skript überschreibt sie;
+//   danach zurückholen: git checkout -- store/apple/screenshots store/google/listing/de-DE/images/phoneScreenshots
 // Aufruf (im Hauptprojekt): node store/tools/store-shots.mjs <web-export-ordner>
 //   Web-Export:  cd mobile && npx expo export --platform web --output-dir <ordner>
 //   Braucht puppeteer-core (npm install --no-save puppeteer-core) und Microsoft Edge.

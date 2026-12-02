@@ -43,7 +43,7 @@ Rechtstexte kommen aus einem Generator. **Ein Kooperationsvertrag mit Bestattern
 | Standardverträge zur Auftragsverarbeitung | Netlify, Brevo (Anthropic erst mit dem KI-Update): gelten mit dem Konto. Aktuelle Fassung herunterladen und ablegen (Links in [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md), Abschnitt 4). |
 | Bestatter, die über die App angefragt werden können | Zustimmung des Bestatters per E-Mail genügt (gelistet werden, Anfragen bekommen, Daten nur für die Anfrage nutzen). Pflege in `/admin/` → „Bestatter“: Name, Adresse, Koordinaten, Telefon, Website, Rabatt mit Bedingungen, Leistungen mit Richtpreisen, E-Mail für Anfragen, Freischaltung, Ansprechpartner. „Provisionsvereinbarung liegt vor“ **nicht** ankreuzen. |
 | Logo als Vektordatei (SVG) oder in höherer Auflösung | `assets/brand/` – Icons wurden aus dem 1254-px-JPG erzeugt |
-| Store-Screenshots | **Deutsch erstellt** (`../store/`, 8 je Store). Englisch später |
+| Store-Screenshots | **Deutsch erstellt** (`../store/`, 6 je Store, echte Aufnahmen vom Android-Gerät, für Apple dieselben). Später: Notfallkarte mit QR-Code, Messwerte, Meine Versicherung; Englisch |
 
 ## 2. Rechtstexte und Store-Angaben (ohne Anwalt)
 

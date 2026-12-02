@@ -23,10 +23,10 @@ const PRIMARY = "#0C495A";
 const TITLES = [
   { match: "134332", key: "01-start", title: "Notruf mit einem Tipp" },
   { match: "134338", key: "02-notruf", title: "Wann 112 anrufen?" },
-  { match: "134259", key: "03-notfallpass", title: "Dein Notfallpass" },
-  { match: "134408", key: "04-apotheken", title: "Apotheken in der Nähe" },
+  { match: "144723", key: "03-notfallpass", title: "Dein Notfallpass" },
+  { match: "144743", key: "04-apotheken", title: "Apotheken in der Nähe" },
   { match: "134345", key: "05-mehr", title: "Vorsorge, Hausapotheke und Messwerte" },
-  { match: "134423", key: "06-land", title: "In 9 Sprachen, passend zu deinem Land" },
+  { match: "144803", key: "06-land", title: "In 9 Sprachen, passend zu deinem Land" },
 ];
 // Wortregeln aus STORE-TEXTE.md (gleiche Liste wie check.mjs)
 const FORBIDDEN = /Symptom-?Check|Einschätzung|Diagnose|Dringlichkeit|Überwachung|Monitoring|Grenzwert|Zielwert|Normalwert|Trend|Assistent|\bKI\b|Auswertung|Kontrolle|Analyse|im Blick|digitale (Versicherungs|Gesundheits)karte|\beGK\b|erkennt|Gesundheitslotse/i;

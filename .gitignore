@@ -7,3 +7,6 @@ dist
 .DS_Store
 # Lokale Daten der Dev-Funktionen (Partner, Vermittlungen)
 .data
+
+# Entwürfe der Store-Bilder (store/tools/frame-raw.mjs)
+store/entwurf/

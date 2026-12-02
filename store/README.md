@@ -12,20 +12,21 @@ store/
     texte/de-DE/, texte/en-US/   name, subtitle, promotional_text, description, keywords, release_notes (.txt)
     texte/                      support_url, marketing_url, privacy_policy_url, copyright (.txt)
     grafiken/app-icon-1024.png  App-Icon, PNG ohne Alphakanal
-    screenshots/de-DE/          8 Screenshots 1320 × 2868 (iPhone 6,9")
+    screenshots/de-DE/          6 Screenshots 1320 × 2868 (iPhone 6,9")
     store.config.json           EAS Metadata (wird von tools/check.mjs erzeugt)
     app-datenschutz.md          Formular „App-Datenschutz“ Frage für Frage
     altersfreigabe.md           Formular „Altersfreigabe“ Frage für Frage
     pruefhinweise.txt           Notes für die App-Prüfung (englisch)
   google/
     listing/de-DE/, listing/en-US/   title, short_description, full_description (.txt), changelogs/default.txt
-    listing/de-DE/images/       icon.png (512), featureGraphic.png (1024 × 500), phoneScreenshots/ (8 × 1080 × 1920)
+    listing/de-DE/images/       icon.png (512), featureGraphic.png (1024 × 500), phoneScreenshots/ (6 × 1080 × 1920)
     listing/                    website_url, privacy_policy_url (.txt)
     datensicherheit.md          Formular „Datensicherheit“ Frage für Frage
     app-inhalte.md              Einstufung, Gesundheits-Apps, Zielgruppe, Werbung, App-Zugriff
     pruefhinweise.txt           Hinweise für die Prüfung (englisch)
   test-bestatter.md             Test-Bestatter in /admin anlegen und wieder entfernen
-  tools/                        check.mjs, store-shots.mjs (Screenshots erzeugen), png-rgb.mjs
+  raw/android/                  Original-Screenshots vom Android-Gerät (Quelle der Store-Screenshots)
+  tools/                        check.mjs, frame-raw.mjs (Store-Screenshots aus raw/), store-shots.mjs (Icons, Vorstellungsgrafik), png-rgb.mjs
 ```
 
 Die Texte sind ohne Markdown, genau so, wie sie ins Feld kommen. Quelle bleibt [mobile/STORE-TEXTE.md](../mobile/STORE-TEXTE.md): Ändert sich dort etwas, die `.txt`-Dateien mitziehen und `check.mjs` laufen lassen.
@@ -46,7 +47,7 @@ Die Texte sind ohne Markdown, genau so, wie sie ins Feld kommen. Quelle bleibt [
 | [ ] | Version 1.0.0 → Support-URL, Marketing-URL | `apple/texte/support_url.txt`, `marketing_url.txt` |
 | [ ] | Version 1.0.0 → Copyright | `apple/texte/copyright.txt` (**Firmenname von 7GB mit Rechtsform prüfen**) |
 | [ ] | Version 1.0.0 → „Neue Funktionen“ | `apple/texte/<sprache>/release_notes.txt` (bei der ersten Version zeigt Apple das Feld noch nicht, ab 1.0.1 Pflicht) |
-| [ ] | Version 1.0.0 → iPhone-Screenshots 6,9" | `apple/screenshots/de-DE/01…08.png` (in dieser Reihenfolge). Kleinere iPhones rechnet App Store Connect herunter. Englisch: vorerst die deutschen verwenden oder leer lassen, dann zeigt Apple die der Hauptsprache |
+| [ ] | Version 1.0.0 → iPhone-Screenshots 6,9" | `apple/screenshots/de-DE/01…06.png` (in dieser Reihenfolge). Kleinere iPhones rechnet App Store Connect herunter. Englisch: vorerst die deutschen verwenden oder leer lassen, dann zeigt Apple die der Hauptsprache |
 | [ ] | Version 1.0.0 → App-Icon | kommt mit dem Build (`mobile/assets/icon.png`); `apple/grafiken/app-icon-1024.png` nur, falls App Store Connect es einzeln verlangt |
 | [ ] | Version 1.0.0 → App-Prüfung: Kontakt (Vorname, Nachname, Telefon, E-Mail), „Anmeldung erforderlich“ **aus**, Notizen | Kontakt: **offen**; Notizen: `apple/pruefhinweise.txt` |
 | [ ] | Version 1.0.0 → Build auswählen | nach `eas build` + `eas submit` (siehe unten) |
@@ -62,7 +63,7 @@ Die Texte sind ohne Markdown, genau so, wie sie ins Feld kommen. Quelle bleibt [
 | [ ] | Store-Eintrag → App-Name, Kurzbeschreibung, Vollständige Beschreibung | `google/listing/<sprache>/title.txt`, `short_description.txt`, `full_description.txt` |
 | [ ] | Store-Eintrag → App-Symbol | `google/listing/de-DE/images/icon.png` |
 | [ ] | Store-Eintrag → Vorstellungsgrafik | `google/listing/de-DE/images/featureGraphic.png` |
-| [ ] | Store-Eintrag → Smartphone-Screenshots | `google/listing/de-DE/images/phoneScreenshots/01…08.png` |
+| [ ] | Store-Eintrag → Smartphone-Screenshots | `google/listing/de-DE/images/phoneScreenshots/01…06.png` |
 | [ ] | Store-Eintrag → Übersetzung Englisch (en-US) hinzufügen | `google/listing/en-US/*.txt` (Grafiken: die deutschen werden verwendet, bis englische da sind) |
 | [ ] | Store-Einstellungen → Kategorie **Bücher & Nachschlagewerke**, Website, E-Mail (Pflicht, öffentlich) | `google/listing/website_url.txt`; E-Mail: **offen** |
 | [ ] | App-Inhalte → Datenschutzerklärung | `google/listing/privacy_policy_url.txt` |
@@ -105,14 +106,20 @@ Die Texte sind ohne Markdown, genau so, wie sie ins Feld kommen. Quelle bleibt [
 - **Apple, EAS Metadata** ([Expo-Doku](https://docs.expo.dev/eas/metadata/)): Beta, nur Apple. `apple/store.config.json` enthält Texte (de-DE, en-US), Kategorien, URLs, Copyright, Altersfreigabe (altes Schema), Prüfkontakt und -notizen. **Nicht** enthalten: Screenshots, App-Datenschutz (beides kann EAS Metadata nicht). Ablauf: Platzhalter im Prüfkontakt (`VORNAME`, `NACHNAME`, E-Mail, Telefon) in `tools/check.mjs` ersetzen, `node store/tools/check.mjs`, Datei nach `mobile/store.config.json` kopieren, in `mobile/` `npx eas-cli@latest metadata:push`. Danach in App Store Connect die Altersfreigabe prüfen (siehe `apple/altersfreigabe.md`).
 - **Google, fastlane supply** ([fastlane-Doku](https://docs.fastlane.tools/actions/supply/)): kann Texte, Icon, Vorstellungsgrafik und Screenshots hochladen; `google/listing/` hat schon den Aufbau, den supply erwartet (`<sprache>/title.txt`, `images/phoneScreenshots/`, `changelogs/`). Voraussetzung: Die erste AAB ist von Hand hochgeladen, ein Dienstkonto-Schlüssel für die Play Developer API liegt in `mobile/secrets/` (nicht im Repo), fastlane (Ruby) ist installiert. Befehl: `fastlane supply --package_name de.sanusankh.app --metadata_path store/google/listing --json_key mobile/secrets/google-play-service-account.json --skip_upload_aab --skip_upload_apk --validate_only true` (erst prüfen, dann ohne `--validate_only`). Für eine einzige App reicht auch das Kopieren von Hand.
 
-## Screenshots neu erzeugen (z. B. Englisch)
+## Screenshots neu erzeugen
 
-1. In `mobile/`: `npx expo export --platform web --output-dir <ordner>`
-2. Im Hauptprojekt: `npm install --no-save puppeteer-core`, dann `node store/tools/store-shots.mjs <ordner>` (braucht Microsoft Edge).
-3. Die Bilder entstehen aus der Web-Version der App mit erfundenen Beispieldaten: Erika Mustermann, Muster-Krankenkasse, Versichertennummer Z123456789, Blutdruck um 120/80. Keine echte Karte, keine Logos, kein Assistent. Die Apotheken-Ansicht zeigt echte Apotheken aus OpenStreetMap (Berlin-Kreuzberg) mit Quellenangabe.
-4. Für Englisch in `store-shots.mjs` die Überschriften (`SCENES`) übersetzen, `prefs.lang` auf `"en"` und die Ausgabeordner auf `en-US` setzen.
+Die Store-Screenshots sind echte Aufnahmen vom Android-Gerät (App 0.9.0-test5 und -test6, große Systemschrift, Beispieldaten Erika Mustermann). Kein iPhone und kein Mac vorhanden, deshalb nimmt Apple dieselben Aufnahmen: Sie zeigen nur App-Inhalt, keine Android-Statusleiste oder -Bedienelemente.
 
-Die Screenshots kommen aus der Web-Version (react-native-web), nicht von einem echten iPhone oder Android-Gerät. Inhalt und Aufbau sind dieselben; Statusleiste und Systemschrift fehlen. Apple verlangt, dass Screenshots die App im Einsatz zeigen (Richtlinie 2.3.3). Das ist erfüllt. Wer ganz sicher gehen will, ersetzt sie später durch Aufnahmen vom Gerät.
+1. Screenshots vom Gerät in `raw/android/` legen (für Apple optional eigene in `raw/ios/`; ist der Ordner leer oder fehlt er, nimmt Apple die Android-Aufnahmen).
+2. In `tools/frame-raw.mjs` bei `TITLES` je Datei (Teil des Dateinamens) Kennung und Überschrift eintragen. Überschriften aus `mobile/STORE-TEXTE.md`, Wortregeln beachten; das Skript prüft die Verbotsliste.
+3. Im Hauptprojekt: `npm install --no-save puppeteer-core`, dann `node store/tools/frame-raw.mjs` (braucht Microsoft Edge). Ergebnis in `entwurf/` (nicht im Repo) mit `entwurf/uebersicht.png` zum Ansehen.
+4. Nach Freigabe die Bilder aus `entwurf/apple/de-DE/` nach `apple/screenshots/de-DE/` und aus `entwurf/google/de-DE/` nach `google/listing/de-DE/images/phoneScreenshots/` kopieren (alte vorher löschen), dann `node store/tools/check.mjs`.
+
+Gestaltung: Hintergrund in der App-Farbe #0C495A, Überschrift in Figtree, Screenshot mit abgerundeten Ecken, kein Geräterahmen; die unteren 10 px (Systemleiste) werden abgeschnitten.
+
+Fehlende Motive aus der Beschreibung (für später): Notfallkarte mit QR-Code, Messwerte mit Kurve, Meine Versicherung, Vorsorge. Englische Screenshots: App auf Englisch stellen, neu aufnehmen, Überschriften übersetzen, Ausgabe nach `en-US`.
+
+`tools/store-shots.mjs` (aus der Web-Version) erzeugt weiterhin App-Icon und Vorstellungsgrafik. **Es überschreibt dabei auch die Screenshots** mit Bildern aus der Web-Version; danach die Gerätebilder mit `git checkout -- store/apple/screenshots store/google/listing/de-DE/images/phoneScreenshots` zurückholen.
 
 ## Was noch fehlt und von wem
 
