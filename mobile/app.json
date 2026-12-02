@@ -99,6 +99,12 @@
       "tr": "./native-locales/tr.json",
       "uk": "./native-locales/uk.json",
       "ar": "./native-locales/ar.json"
+    },
+    "owner": "cacheman25",
+    "extra": {
+      "eas": {
+        "projectId": "fd40bfcc-ed38-4c47-93ad-65649a14370b"
+      }
     }
   }
 }
