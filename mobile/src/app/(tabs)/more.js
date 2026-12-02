@@ -42,7 +42,7 @@ import { deleteReports } from "@/lib/shareReport";
 import { measurementStore, prefs, requestStore } from "@/lib/storage";
 import { colors, TAP } from "@/lib/theme";
 
-const APP_VERSION = Constants.expoConfig?.version ?? "0.9.0-test6";
+const APP_VERSION = Constants.expoConfig?.version ?? "1.0.0";
 
 function LinkRow({ to, icon, label }) {
   return (

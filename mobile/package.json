@@ -1,6 +1,6 @@
 {
   "name": "sanusankh-app",
-  "version": "0.9.0-test6",
+  "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/figtree": "^0.4.1",

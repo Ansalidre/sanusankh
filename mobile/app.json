@@ -3,7 +3,7 @@
     "name": "SanusAnkh",
     "slug": "sanusankh",
     "scheme": "sanusankh",
-    "version": "0.9.0-test6",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -37,7 +37,7 @@
     },
     "android": {
       "package": "de.sanusankh.app",
-      "versionCode": 7,
+      "versionCode": 6,
       "adaptiveIcon": {
         "backgroundColor": "#05080A",
         "foregroundImage": "./assets/android-icon-foreground.png",
