@@ -28,7 +28,12 @@
         "track": "internal",
         "releaseStatus": "draft"
       },
-      "ios": {}
+      "ios": {
+        "appName": "SanusAnkh – Notruf & Vorsorge",
+        "language": "de-DE",
+        "sku": "sanusankh-ios",
+        "bundleIdentifier": "de.sanusankh.app"
+      }
     }
   }
 }
