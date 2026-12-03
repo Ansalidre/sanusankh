@@ -36,7 +36,7 @@
       }
     },
     "android": {
-      "package": "de.sanusankh.app",
+      "package": "app.sanusAnkh.com",
       "versionCode": 6,
       "adaptiveIcon": {
         "backgroundColor": "#05080A",

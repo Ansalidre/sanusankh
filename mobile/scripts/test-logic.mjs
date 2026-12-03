@@ -366,7 +366,7 @@ describe("Version 1: ohne KI, Android-Sicherung, Notrufnummern", async () => {
   const { createRequire } = await import("node:module");
   const require = createRequire(import.meta.url);
   const countries = JSON.parse(readFileSync(new URL("../src/content/countries.json", import.meta.url), "utf8"));
-  const ROOT = "file:///data/user/0/de.sanusankh.app/files/";
+  const ROOT = "file:///data/user/0/app.sanusAnkh.com/files/";
 
   it("KI aus: kein Assistent, keine Anfrage an die KI, kein Hinweis auf die KI", () => {
     assert.equal(AI_ENABLED, false);

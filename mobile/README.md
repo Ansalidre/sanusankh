@@ -139,7 +139,7 @@ Gebaut wird in der Cloud mit EAS Build – auch die iOS-App, ein Mac ist nicht n
 2. `npx eas-cli@latest login` und `npx eas-cli@latest init` (verknüpft das Projekt mit dem Expo-Konto).
 3. `EXPO_PUBLIC_API_URL` (und ggf. `EXPO_PUBLIC_SITE_URL`) unter *expo.dev → Projekt → Environment variables* für die Umgebung „production“ setzen.
 4. **App Store Connect:** App mit Bundle-ID `de.sanusankh.app` anlegen. Beim ersten `npm run submit:ios` fragt EAS nach Apple-ID bzw. App-Store-Connect-API-Schlüssel und merkt sich die App (`ascAppId`). Zertifikate und Profile erstellt EAS beim ersten iOS-Build selbst.
-5. **Google Play Console:** App mit Paketname `de.sanusankh.app` anlegen. Die **allererste** Version einmal von Hand hochladen (Google verlangt das vor jeder API-Einreichung): `npm run build:android`, die `.aab` von expo.dev herunterladen und in der Play Console unter „Interner Test“ hochladen. Danach ein Dienstkonto mit Play-Console-Zugriff anlegen und dessen JSON-Schlüssel als `mobile/secrets/google-play-service-account.json` speichern (der Ordner ist in `.gitignore`).
+5. **Google Play Console:** App mit Paketname `app.sanusAnkh.com` anlegen (genau so, mit großem A). Die **allererste** Version einmal von Hand hochladen (Google verlangt das vor jeder API-Einreichung): `npm run build:android`, die `.aab` von expo.dev herunterladen und in der Play Console unter „Interner Test“ hochladen. Danach ein Dienstkonto mit Play-Console-Zugriff anlegen und dessen JSON-Schlüssel als `mobile/secrets/google-play-service-account.json` speichern (der Ordner ist in `.gitignore`).
 
 **Jede neue Version**
 
@@ -159,7 +159,7 @@ npm run submit           # reicht die neuesten Builds bei Google Play und App St
 
 Siehe [OFFENE-PUNKTE.md](OFFENE-PUNKTE.md) (Kundenlieferungen, Konten, Rechtstexte aus dem Generator) und [RECHTSTEXTE-ANGABEN.md](RECHTSTEXTE-ANGABEN.md). Technisch zusätzlich:
 
-- [ ] **Bundle-ID / Paketname** `de.sanusankh.app` (in `app.json`) ersetzen, falls die Domain nicht dem Kunden gehört. Nach der ersten Veröffentlichung nicht mehr änderbar.
+- [ ] **Bundle-ID / Paketname:** iOS `de.sanusankh.app`, Android `app.sanusAnkh.com` (beide in `app.json`). Nach der ersten Veröffentlichung nicht mehr änderbar.
 - [ ] **KI-Server (erst mit dem KI-Update):** Ausgabenlimit im Anthropic-Konto setzen; die Funktion ist öffentlich erreichbar und hat noch keine Ratenbegrenzung. In Version 1 `ANTHROPIC_API_KEY` nicht setzen – dann antwortet die Funktion nur als Stub und ruft Anthropic nie auf.
 - [ ] **Version:** `npm run version:release` setzt 1.0.0 (Test-APKs: `node scripts/set-version.mjs 0.9.0-testN <versionCode>`).
 - [ ] **OpenStreetMap:** Kachel-, Overpass- und Nominatim-Server der OSMF sind für geringe Last gedacht. Bei vielen Nutzern einen kommerziellen Anbieter verwenden.
