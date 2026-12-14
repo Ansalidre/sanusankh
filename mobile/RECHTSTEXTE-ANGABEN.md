@@ -1,6 +1,6 @@
 # Angaben für Impressum und Datenschutzerklärung
 
-Impressum und Datenschutzerklärung werden mit einem Generator erstellt, eine anwaltliche Prüfung ist nicht eingeplant. Diese Liste enthält alles, was ein Generator abfragt, und beschreibt, welche Daten in SanusAnkh wohin fließen. Den erzeugten Text dann in `impressum/index.html` bzw. `datenschutz/index.html` im Hauptprojekt einfügen (Stelle ist markiert). Die Datenschutzerklärung gilt für die App (Android und iOS) **und** die Webseite. Die Adresse `https://<domain>/datenschutz/` wird in App Store Connect und in der Google Play Console als Datenschutz-URL eingetragen.
+Impressum und Datenschutzerklärung stehen in `impressum/index.html` und `datenschutz/index.html`, geschrieben nach dieser Liste, mit allen Angaben des Anbieters (Stand 14.12.2026). Ändert sich ein Datenfluss, beide Seiten anpassen und das Stand-Datum erneuern. Eine anwaltliche Prüfung ist nicht eingeplant; ein Generator kann zum Abgleich dienen. Diese Liste enthält alles, was ein Generator abfragt, und beschreibt, welche Daten in SanusAnkh wohin fließen. Den erzeugten Text dann in `impressum/index.html` bzw. `datenschutz/index.html` im Hauptprojekt einfügen (Stelle ist markiert). Die Datenschutzerklärung gilt für die App (Android und iOS) **und** die Webseite. Die Adresse `https://<domain>/datenschutz/` wird in App Store Connect und in der Google Play Console als Datenschutz-URL eingetragen.
 
 Generatoren, zum Beispiel:
 
@@ -44,7 +44,7 @@ Vor der Wahl prüfen, ob die Lizenz die gewerbliche Nutzung **und Apps** abdeckt
 - Tracking, Werbe- und Analyse-Dienste.
 - Konten.
 - Push-Dienst und Firebase: Erinnerungen sind lokale Mitteilungen auf dem Gerät; kein Push-Token, kein Firebase-Projekt (die von Expo mitgelieferte Firebase-Bibliothek wird ohne `google-services.json` nicht gestartet).
-- Externe Schriften: in der App mitgeliefert, die Webseite nutzt Systemschriften.
+- Externe Schriften: in der App mitgeliefert; die Webseite lädt Figtree und Marcellus vom eigenen Server (`public/fonts/`), nicht von Google Fonts.
 - Expo: nur zum Bauen der App, die App sendet zur Laufzeit nichts an Expo.
 
 **Externe Links** öffnen sich im Browser. Ab dann gelten die Datenschutzhinweise der jeweiligen Betreiber:

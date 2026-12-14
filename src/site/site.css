@@ -1,13 +1,37 @@
-/* Schlichte Seite auf der Domain: App-Beschreibung, Impressum, Datenschutz. Keine externen Schriften oder Skripte. */
+/*
+ * Unterseiten der Domain (Impressum, Datenschutz, 404). Farben und Schrift wie die Startseite (landing.css),
+ * Schrift selbst eingebunden, keine externen Schriften oder Skripte.
+ */
+@font-face {
+  font-family: "Figtree";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/figtree-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/figtree-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Marcellus";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/marcellus-400.woff2") format("woff2");
+}
+
 :root {
-  --bg: #f9fafb;
-  --fg: #172029;
-  --muted: #55616c;
-  --primary: #0c495a;
-  --border: #dbe2e7;
+  --black: #070807;
+  --gold: #e1a129;
+  --gold-dark: #b47816;
+  --paper: #faf8f2;
   --card: #ffffff;
-  --todo-bg: #fff7d6;
-  --todo-border: #e0b400;
+  --ink: #1a1a17;
+  --ink-muted: #47443c;
+  --line: #e4ddcb;
+  --todo-bg: #fff3b0;
+  --todo-border: #b47816;
   color-scheme: light;
 }
 
@@ -17,97 +41,200 @@
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.65 "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 a {
-  color: var(--primary);
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--gold-dark);
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .wrap {
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: 0 20px 48px;
 }
 
 header.site {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
+  margin: 0 -20px;
+  padding: 14px 20px;
+  background: var(--black);
 }
 
 header.site img {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
 }
 
 header.site a {
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--fg);
+  font-family: "Marcellus", Georgia, serif;
+  font-size: 26px;
+  color: var(--gold);
   text-decoration: none;
+}
+
+header.site :focus-visible {
+  outline-color: var(--gold);
 }
 
 h1 {
-  font-size: 30px;
-  line-height: 1.25;
-  margin: 28px 0 12px;
+  font-size: clamp(30px, 7vw, 38px);
+  line-height: 1.2;
+  margin: 32px 0 12px;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--gold-dark);
 }
 
 h2 {
-  font-size: 21px;
-  margin: 28px 0 8px;
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 36px 0 8px;
+  scroll-margin-top: 16px;
 }
 
-.lead {
+h3 {
   font-size: 19px;
-  color: var(--muted);
+  margin: 22px 0 6px;
 }
 
-.stores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+p,
+ul,
+ol {
+  margin: 0 0 14px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+.asof {
+  color: var(--ink-muted);
+}
+
+.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 20px 6px;
   margin: 20px 0;
 }
 
-.stores a {
-  display: inline-block;
-  padding: 12px 20px;
-  border-radius: 12px;
-  background: var(--primary);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
+.toc ol {
+  padding-left: 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 16px;
+  font-size: 16px;
+  background: var(--card);
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+}
+
+th {
+  background: #f2eee3;
+}
+
+@media (max-width: 560px) {
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+  }
+
+  thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  tr {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  td {
+    border: 0;
+    padding: 6px 12px;
+  }
+
+  td:first-child {
+    font-weight: 700;
+    padding-top: 10px;
+  }
 }
 
 .card {
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 16px;
   padding: 16px 20px;
   margin: 16px 0;
 }
 
+/* Noch fehlende Angaben: deutlich sichtbar, bis sie ersetzt sind */
 .todo {
   background: var(--todo-bg);
   border: 2px dashed var(--todo-border);
-  border-radius: 12px;
+  border-radius: 8px;
+  padding: 1px 6px;
+}
+
+p.todo {
   padding: 12px 16px;
+  font-weight: 700;
 }
 
 footer.site {
-  margin-top: 40px;
+  margin-top: 48px;
   padding-top: 16px;
-  border-top: 1px solid var(--border);
-  font-size: 15px;
-  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 17px;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 8px 24px;
+}
+
+footer.site a {
+  padding: 8px 0;
 }
