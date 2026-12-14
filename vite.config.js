@@ -69,6 +69,32 @@ function netlifyFunctionDev() {
   };
 }
 
+/**
+ * Store-Knöpfe auf der Startseite aus src/site/stores.json: leerer Link = „Bald im App Store und bei Google Play“,
+ * sonst ein echter Link je Store. Ersetzt den Platzhalter <!-- STORE-BUTTONS --> in index.html.
+ */
+function storeButtons() {
+  const escape = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const render = () => {
+    const raw = fs.readFileSync(path.resolve(here, "src/site/stores.json"), "utf8").replace(/^﻿/, "");
+    const { appStore = "", googlePlay = "" } = JSON.parse(raw);
+    const links = [
+      [appStore, "Laden im App Store"],
+      [googlePlay, "Jetzt bei Google Play"],
+    ].filter(([url]) => /^https:\/\//.test(url));
+    if (!links.length) return `<p class="stores-soon">Bald im App Store und bei Google Play</p>`;
+    const buttons = links.map(([url, label]) => `<a class="button button-gold" href="${escape(url)}">${label}</a>`).join("\n          ");
+    const missing = links.length === 1 ? `\n          <p class="stores-note">${appStore ? "Bald auch bei Google Play" : "Bald auch im App Store"}</p>` : "";
+    return `<div class="stores-buttons">\n          ${buttons}\n        </div>${missing}`;
+  };
+  return {
+    name: "store-buttons",
+    transformIndexHtml(html) {
+      return html.includes("<!-- STORE-BUTTONS -->") ? html.replace("<!-- STORE-BUTTONS -->", render()) : html;
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // Serverseitige Variablen aus .env für die Dev-Funktionen bereitstellen (nie im Browser-Bundle).
   const env = loadEnv(mode, here, "");
@@ -79,7 +105,7 @@ export default defineConfig(({ mode }) => {
   if (mode === "development" && !process.env.STORAGE_BACKEND) process.env.STORAGE_BACKEND = "file";
 
   return {
-    plugins: [react(), netlifyFunctionDev()],
+    plugins: [react(), netlifyFunctionDev(), storeButtons()],
     resolve: {
       alias: { "@": path.resolve(here, "src") },
     },

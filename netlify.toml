@@ -21,6 +21,13 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "no-referrer"
 
+# Startseite: nur eigene Dateien, keine Skripte, nichts von fremden Servern.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
 [[headers]]
   for = "/*"
   [headers.values]

@@ -1,0 +1,5 @@
+{
+  "_info": "Store-Knöpfe auf der Startseite. Leer lassen = „Bald im App Store und bei Google Play“. Sobald die App veröffentlicht ist, den echten Link eintragen (App Store: https://apps.apple.com/de/app/id<Apple-ID der App>, Google Play: https://play.google.com/store/apps/details?id=app.sanusAnkh.com). Danach neu bauen bzw. deployen.",
+  "appStore": "",
+  "googlePlay": ""
+}

@@ -3,61 +3,320 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="SanusAnkh – App mit Notrufnummern, Hinweisen zur Ersten Hilfe, Apotheken- und Kliniksuche, Notfallpass, Messwerte-Tagebuch und Vorsorge." />
+    <title>SanusAnkh – Notfallpass &amp; Messwerte</title>
+    <meta
+      name="description"
+      content="SanusAnkh: Notruf mit einem Tipp, Notfallpass, Notfallkarte mit QR-Code, Apotheken in der Nähe, Messwerte-Tagebuch und Vorsorge. Kostenlos, ohne Konto und ohne Werbung."
+    />
+    <link rel="canonical" href="https://sanusankh.de/" />
+    <meta name="theme-color" content="#070807" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/src/site/site.css" />
-    <title>SanusAnkh</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="SanusAnkh" />
+    <meta property="og:title" content="SanusAnkh – Notfallpass &amp; Messwerte" />
+    <meta property="og:description" content="Notruf mit einem Tipp, Notfallpass und Vorsorge in einer App. Kostenlos, ohne Konto und ohne Werbung." />
+    <meta property="og:url" content="https://sanusankh.de/" />
+    <meta property="og:image" content="https://sanusankh.de/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo von SanusAnkh: goldenes Ankh-Symbol mit zwei grünen Blättern auf Schwarz" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/site/landing.css" />
   </head>
   <body>
-    <div class="wrap">
-      <header class="site">
-        <img src="/favicon.svg" alt="" />
-        <a href="/">SanusAnkh</a>
-      </header>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-      <main>
-        <h1>Notrufnummern, Erste-Hilfe-Wissen und Vorsorge in einer App</h1>
-        <p class="lead">
-          SanusAnkh bündelt wichtige Telefonnummern, verweist auf die Erste-Hilfe-Informationen anerkannter Hilfsorganisationen und hilft dir,
-          Apotheken und Kliniken in der Nähe zu finden.
-        </p>
+    <header class="hero">
+      <nav class="topnav" aria-label="Seitenbereiche">
+        <a href="#funktionen">Funktionen</a>
+        <a href="#daten">Daten</a>
+        <a href="#bestatter">Bestatter</a>
+        <a href="#fragen">Fragen</a>
+      </nav>
 
-        <!-- TODO: Store-Links eintragen, sobald die App veröffentlicht ist (App-Store-ID aus App Store Connect). -->
-        <div class="stores">
-          <a href="https://play.google.com/store/apps/details?id=app.sanusAnkh.com">Bei Google Play laden</a>
-          <a href="https://apps.apple.com/app/idXXXXXXXXXX">Im App Store laden</a>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <picture>
+            <source type="image/avif" srcset="/img/logo-280.avif 280w, /img/logo-560.avif 560w" sizes="(min-width: 960px) 260px, 200px" />
+            <img class="hero-logo" src="/img/logo-560.webp" srcset="/img/logo-280.webp 280w, /img/logo-560.webp 560w" sizes="(min-width: 960px) 260px, 200px" width="560" height="560" alt="" fetchpriority="high" />
+          </picture>
+          <h1 class="wordmark">SanusAnkh</h1>
+          <p class="subtitle">Notfallpass &amp; Messwerte</p>
+          <p class="lead">
+            Die kostenlose App für den Ernstfall und die Vorsorge: Notrufnummern mit einem Tipp, dein Notfallpass, Apotheken in der Nähe und ein
+            Tagebuch für Blutdruck und Blutzucker. In 9 Sprachen und ohne Konto.
+          </p>
+          <div class="stores">
+            <!-- STORE-BUTTONS -->
+          </div>
         </div>
 
-        <div class="card">
-          <h2>Was die App bietet</h2>
-          <ul>
-            <li>Notruf 112 und weitere wichtige Nummern mit einem Tipp anrufen</li>
-            <li>Allgemeine Warnzeichen, bei denen man sofort 112 rufen sollte</li>
-            <li>Links zu Erste-Hilfe-Informationen von DRK, Johanniter und Malteser</li>
-            <li>Apotheken und Kliniken in der Nähe auf der Karte</li>
-            <li>Notfallpass für dich, Partner, Kinder und weitere Personen, auf Wunsch mit Medikationsplan und Patientenverfügung als Foto oder PDF – auf deinem Gerät gespeichert, nicht bei SanusAnkh</li>
-            <li>Notfallkarte fürs Portemonnaie oder A4-Blatt für die Notfalldose zum Ausdrucken, auf Wunsch mit QR-Code</li>
-            <li>Verweise auf den Patientenservice 116117 und die E-Rezept-App der gematik</li>
-            <li>Meine Versicherung: Krankenkasse, Versichertennummer und Kartenfoto oder -PDF als Kopie für den Notfall, ebenfalls nur auf deinem Gerät</li>
-            <li>Checkliste für die Hausapotheke und eigene Einträge, mit Erinnerung an Ablaufdaten</li>
-            <li>Tagebuch für Blutdruck und Blutzucker, als Liste, Kurve und PDF für deinen Arzt</li>
-            <li>Vorsorge: Informationen zu Patientenverfügung und Bestattung, Anfragen bei ausgewählten Bestattern</li>
+        <figure class="phone phone-hero">
+          <picture>
+            <source type="image/avif" srcset="/img/app-start-320.avif 320w, /img/app-start-640.avif 640w" sizes="(min-width: 960px) 320px, 260px" />
+            <img
+              src="/img/app-start-640.webp"
+              srcset="/img/app-start-320.webp 320w, /img/app-start-640.webp 640w"
+              sizes="(min-width: 960px) 320px, 260px"
+              width="640"
+              height="1231"
+              alt="Startseite der App: oben der rote Knopf „112 – Notruf anrufen“, darunter der Hinweis „Im Notfall: 112“ und der Schnellzugriff."
+            />
+          </picture>
+        </figure>
+      </div>
+    </header>
+
+    <main id="inhalt">
+      <section id="funktionen" class="section" aria-labelledby="funktionen-titel">
+        <div class="container">
+          <h2 id="funktionen-titel">Was die App bietet</h2>
+          <p class="section-lead">Alles Wichtige an einem Ort, übersichtlich und mit großer Schrift.</p>
+
+          <div class="features">
+            <article class="feature">
+              <div class="feature-text">
+                <h3>Notruf mit einem Tipp</h3>
+                <p>
+                  Den Notruf 112 und weitere wichtige Nummern rufst du direkt aus der App an: ärztlicher Bereitschaftsdienst, Giftnotruf, Polizei,
+                  Feuerwehr und Krisentelefone. Die Nummern passen zu deinem Land. Dazu eine allgemeine Übersicht der Warnzeichen, bei denen man sofort
+                  112 anruft, auch ohne Internet.
+                </p>
+              </div>
+              <figure class="phone">
+                <picture>
+                  <source type="image/avif" srcset="/img/app-notruf-320.avif 320w, /img/app-notruf-640.avif 640w" sizes="(min-width: 960px) 300px, 260px" />
+                  <img src="/img/app-notruf-640.webp" srcset="/img/app-notruf-320.webp 320w, /img/app-notruf-640.webp 640w" sizes="(min-width: 960px) 300px, 260px" width="640" height="1239" loading="lazy" decoding="async" alt="Bildschirm „Wann 112 anrufen?“ mit großem Notruf-Knopf und einer Liste allgemeiner Warnzeichen." />
+                </picture>
+              </figure>
+            </article>
+
+            <article class="feature">
+              <div class="feature-text">
+                <h3>Notfallpass</h3>
+                <p>
+                  Halte wichtige Angaben für Rettungskräfte bereit, für dich, deine Partnerin oder deinen Partner, deine Kinder und weitere Personen,
+                  um die du dich kümmerst. Zum Beispiel Kontaktpersonen, Allergien, Implantate wie einen Herzschrittmacher und Hinweise zu deiner
+                  Patientenverfügung. Den Medikationsplan und die Patientenverfügung kannst du als Foto oder PDF hinzufügen und im Notfall groß zeigen.
+                </p>
+              </div>
+              <figure class="phone">
+                <picture>
+                  <source type="image/avif" srcset="/img/app-notfallpass-320.avif 320w, /img/app-notfallpass-640.avif 640w" sizes="(min-width: 960px) 300px, 260px" />
+                  <img src="/img/app-notfallpass-640.webp" srcset="/img/app-notfallpass-320.webp 320w, /img/app-notfallpass-640.webp 640w" sizes="(min-width: 960px) 300px, 260px" width="640" height="1231" loading="lazy" decoding="async" alt="Notfallpass mit dem Beispielprofil Erika Mustermann und den Knöpfen „Vollbild zeigen“ und „Notfallkarte drucken“." />
+                </picture>
+              </figure>
+            </article>
+
+            <article class="feature feature-wide">
+              <div class="feature-text">
+                <h3>Notfallkarte mit QR-Code</h3>
+                <p>
+                  Drucke aus deinem Notfallpass eine Karte fürs Portemonnaie oder ein A4-Blatt für die Notfalldose. Du wählst selbst, welche Angaben
+                  draufstehen. Auf Wunsch mit QR-Code, der genau diese Angaben als Text enthält, ohne Link und ohne Internet.
+                </p>
+              </div>
+              <figure class="paper">
+                <picture>
+                  <source type="image/avif" srcset="/img/notfallkarte-560.avif 560w, /img/notfallkarte-1120.avif 1120w" sizes="(min-width: 960px) 560px, calc(100vw - 72px)" />
+                  <img src="/img/notfallkarte-1120.webp" srcset="/img/notfallkarte-560.webp 560w, /img/notfallkarte-1120.webp 1120w" sizes="(min-width: 960px) 560px, calc(100vw - 72px)" width="1120" height="357" loading="lazy" decoding="async" alt="Gedruckte Notfallkarte mit Beispielangaben: vorne Name, Geburtsdatum, Blutgruppe, Allergien und Notfallkontakt, hinten ein QR-Code." />
+                </picture>
+                <figcaption>Vorder- und Rückseite, zum Ausschneiden und Falten. Beispielangaben.</figcaption>
+              </figure>
+            </article>
+
+            <article class="feature">
+              <div class="feature-text">
+                <h3>Apotheken und Kliniken</h3>
+                <p>
+                  Finde Apotheken, Notdienst-Apotheken und Kliniken in der Nähe und starte die Route in deiner Karten-App. Dein Standort wird nur für die
+                  Suche genutzt und nicht gespeichert.
+                </p>
+              </div>
+              <figure class="phone">
+                <picture>
+                  <source type="image/avif" srcset="/img/app-apotheken-320.avif 320w, /img/app-apotheken-640.avif 640w" sizes="(min-width: 960px) 300px, 260px" />
+                  <img src="/img/app-apotheken-640.webp" srcset="/img/app-apotheken-320.webp 320w, /img/app-apotheken-640.webp 640w" sizes="(min-width: 960px) 300px, 260px" width="640" height="1196" loading="lazy" decoding="async" alt="Bildschirm „Apotheken“ mit dem Apotheken-Notdienst, der Notdienst-Hotline und dem Knopf „Standort freigeben &amp; suchen“." />
+                </picture>
+              </figure>
+            </article>
+
+            <article class="feature">
+              <div class="feature-text">
+                <h3>Messwerte-Tagebuch</h3>
+                <p>
+                  Trage Blutdruck und Blutzucker mit Datum, Uhrzeit und Notiz ein. Sieh die Einträge als Liste und als einfache Kurve über 7, 30 oder 90
+                  Tage und teile sie als PDF mit deiner Arztpraxis. Auf Wunsch erinnert dich die App täglich ans Eintragen. Besprich deine Werte mit
+                  deinem Arzt.
+                </p>
+              </div>
+              <figure class="phone">
+                <picture>
+                  <source type="image/avif" srcset="/img/app-messwerte-320.avif 320w, /img/app-messwerte-640.avif 640w" sizes="(min-width: 960px) 300px, 260px" />
+                  <img src="/img/app-messwerte-640.webp" srcset="/img/app-messwerte-320.webp 320w, /img/app-messwerte-640.webp 640w" sizes="(min-width: 960px) 300px, 260px" width="640" height="1351" loading="lazy" decoding="async" alt="Messwerte-Tagebuch mit einer Kurve über 30 Tage und der Liste der Einträge mit Datum, Uhrzeit und Blutdruck." />
+                </picture>
+              </figure>
+            </article>
+
+            <article class="feature">
+              <div class="feature-text">
+                <h3>Meine Versicherung</h3>
+                <p>
+                  Trage für dich und deine Familie Krankenkasse bzw. Versicherung, Versichertennummer und Servicetelefon ein, auf Wunsch mit Fotos oder
+                  PDF der Karte. Das ist eine Kopie für den Notfall. Als Nachweis beim Arzt gilt deine Versicherungskarte oder das, was deine
+                  Krankenkasse bzw. Versicherung dafür vorsieht.
+                </p>
+              </div>
+              <figure class="phone">
+                <picture>
+                  <source type="image/avif" srcset="/img/app-versicherung-320.avif 320w, /img/app-versicherung-640.avif 640w" sizes="(min-width: 960px) 300px, 260px" />
+                  <img src="/img/app-versicherung-640.webp" srcset="/img/app-versicherung-320.webp 320w, /img/app-versicherung-640.webp 640w" sizes="(min-width: 960px) 300px, 260px" width="640" height="1351" loading="lazy" decoding="async" alt="Bildschirm „Meine Versicherung“ mit einer erfundenen Muster-Krankenkasse, Beispiel-Versichertennummer und Servicetelefon." />
+                </picture>
+              </figure>
+            </article>
+
+            <article class="feature">
+              <div class="feature-text">
+                <h3>Hausapotheke</h3>
+                <p>
+                  Eine Checkliste für Verbandsmaterial und Hilfsmittel mit Erinnerung an Ablaufdaten. Dazu eigene Einträge: Name, Menge oder Notiz,
+                  Ablaufdatum und auf Wunsch ein Foto der Packung. Fragen zu deinen Medikamenten besprichst du mit deiner Apotheke oder deinem Arzt.
+                </p>
+              </div>
+              <figure class="phone">
+                <picture>
+                  <source type="image/avif" srcset="/img/app-hausapotheke-320.avif 320w, /img/app-hausapotheke-640.avif 640w" sizes="(min-width: 960px) 300px, 260px" />
+                  <img src="/img/app-hausapotheke-640.webp" srcset="/img/app-hausapotheke-320.webp 320w, /img/app-hausapotheke-640.webp 640w" sizes="(min-width: 960px) 300px, 260px" width="640" height="1351" loading="lazy" decoding="async" alt="Checkliste der Hausapotheke: Verbandsmaterial ist abgehakt, mit Haltbarkeitsdatum." />
+                </picture>
+              </figure>
+            </article>
+
+            <article class="feature">
+              <div class="feature-text">
+                <h3>Vorsorge</h3>
+                <p>
+                  Informationen zu Patientenverfügung, Vorsorgevollmacht und Bestattung, Bestatter in deiner Nähe und neutrale Informationen zur
+                  Sterbegeldversicherung. Bei ausgewählten Bestattern kannst du direkt aus der App eine Anfrage stellen.
+                </p>
+              </div>
+              <figure class="phone">
+                <picture>
+                  <source type="image/avif" srcset="/img/app-vorsorge-320.avif 320w, /img/app-vorsorge-640.avif 640w" sizes="(min-width: 960px) 300px, 260px" />
+                  <img src="/img/app-vorsorge-640.webp" srcset="/img/app-vorsorge-320.webp 320w, /img/app-vorsorge-640.webp 640w" sizes="(min-width: 960px) 300px, 260px" width="640" height="1351" loading="lazy" decoding="async" alt="Bereich „Vorsorge“ mit den Punkten Patientenverfügung, Bestatter und Sterbegeldversicherung." />
+                </picture>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="daten" class="section section-alt" aria-labelledby="daten-titel">
+        <div class="container">
+          <h2 id="daten-titel">Deine Daten bleiben bei dir</h2>
+          <ul class="facts">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /><path d="M3 3l18 18" /></svg>
+              <div>
+                <h3>Kein Konto</h3>
+                <p>Du brauchst keine Anmeldung, keine E-Mail-Adresse und kein Passwort.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /><path d="M3 3l18 18" /></svg>
+              <div>
+                <h3>Kein Tracking, keine Werbung</h3>
+                <p>Die App zählt nicht mit, was du tust, und zeigt keine Werbung. Auch diese Webseite setzt keine Cookies und lädt nichts von fremden Servern.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
+              <div>
+                <h3>Gespeichert auf deinem Gerät</h3>
+                <p>
+                  Notfallpass, Versicherungsangaben, Vorsorge-Angaben, Hausapotheke und Messwerte liegen auf deinem Handy und, falls du das eingeschaltet
+                  hast, in der Sicherung deines Google- bzw. Apple-Kontos. An SanusAnkh werden sie nicht übertragen.
+                </p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" /><path d="M4 7l8 6 8-6" /></svg>
+              <div>
+                <h3>Nur, wenn du es willst</h3>
+                <p>Daten verlassen dein Gerät nur, wenn du selbst etwas abschickst, zum Beispiel eine Anfrage an einen Bestatter.</p>
+              </div>
+            </li>
           </ul>
         </div>
+      </section>
 
-        <div class="card">
-          <h2>Wichtig</h2>
+      <section id="bestatter" class="section" aria-labelledby="bestatter-titel">
+        <div class="container narrow">
+          <h2 id="bestatter-titel">Für Bestattungsunternehmen</h2>
           <p>
-            SanusAnkh ist kein Medizinprodukt. Die App stellt keine Diagnosen, gibt keine individuellen Empfehlungen und ersetzt keine ärztliche
-            Beratung. Im Notfall immer 112 anrufen.
+            In SanusAnkh informieren sich Menschen in Ruhe über Patientenverfügung, Vorsorgevollmacht und Bestattung. Wer vorsorgen möchte oder einen
+            Bestatter sucht, findet in der App Bestattungsunternehmen in der Nähe und kann ausgewählten Bestattern direkt eine Anfrage schicken.
           </p>
+          <p>
+            Für Sie heißt das: Anfragen von Menschen aus Ihrer Region, die vorsorgen möchten oder einen Bestatter suchen, direkt per E-Mail in Ihr
+            Postfach.
+          </p>
+          <div class="contact-box">
+            <p>Sie möchten dabei sein? Schreiben Sie uns:</p>
+            <a class="button button-gold" href="mailto:info@sanusankh.de">info@sanusankh.de</a>
+          </div>
         </div>
-      </main>
+      </section>
 
-      <footer class="site">
-        <a href="/impressum/">Impressum</a>
-        <a href="/datenschutz/">Datenschutzerklärung</a>
-      </footer>
-    </div>
+      <section id="fragen" class="section section-alt" aria-labelledby="fragen-titel">
+        <div class="container narrow">
+          <h2 id="fragen-titel">Fragen und Antworten</h2>
+          <div class="faq">
+            <h3>Was kostet die App?</h3>
+            <p>Nichts. SanusAnkh ist kostenlos, ohne Abo und ohne Werbung.</p>
+
+            <h3>Ist SanusAnkh ein Medizinprodukt?</h3>
+            <p>
+              Nein. Die App sammelt Nummern, Anlaufstellen und Informationen. Sie gibt keine persönlichen Empfehlungen und ersetzt keine ärztliche
+              Beratung. Bei Lebensgefahr rufe sofort den Notruf <span class="badge-112">112</span> an.
+            </p>
+
+            <h3>Wo sind meine Daten?</h3>
+            <p>
+              Auf deinem Gerät. Wenn du die Sicherung deines Handys eingeschaltet hast, sichert das Betriebssystem sie in deinem Google- bzw.
+              Apple-Konto. SanusAnkh hat keinen Zugriff darauf. Mehr dazu steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.
+            </p>
+
+            <h3>Für wen ist die App?</h3>
+            <p>
+              Für alle, die im Ernstfall schnell die richtige Nummer brauchen und für sich und ihre Familie vorsorgen möchten, zum Beispiel ältere
+              Menschen, pflegende Angehörige und Eltern. Die App gibt es auf Deutsch, Englisch, Türkisch, Arabisch, Russisch, Ukrainisch, Polnisch,
+              Italienisch und Französisch.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="/img/symbol.svg" width="48" height="48" alt="" />
+          <span class="footer-name">SanusAnkh</span>
+        </div>
+        <nav aria-label="Rechtliches und Kontakt">
+          <a href="/impressum/">Impressum</a>
+          <a href="/datenschutz/">Datenschutz</a>
+          <a href="mailto:info@sanusankh.de">Kontakt</a>
+        </nav>
+        <p class="footer-note">
+          SanusAnkh ist kein Medizinprodukt. Bei Lebensgefahr sofort <span class="badge-112">112</span> anrufen.
+        </p>
+      </div>
+    </footer>
   </body>
 </html>

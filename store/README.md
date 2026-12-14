@@ -121,6 +121,18 @@ Fehlende Motive aus der Beschreibung (für später): Notfallkarte mit QR-Code, M
 
 `tools/store-shots.mjs` (aus der Web-Version) erzeugt weiterhin App-Icon und Vorstellungsgrafik. **Es überschreibt dabei auch die Screenshots** mit Bildern aus der Web-Version; danach die Gerätebilder mit `git checkout -- store/apple/screenshots store/google/listing/de-DE/images/phoneScreenshots` zurückholen.
 
+## Startseite sanusankh.de
+
+Die Startseite (`index.html`, `src/site/landing.css`) nutzt die Farben aus dem Logo des Kunden (`brand/logo.png`: Schwarz, Gold, Grün) und selbst eingebundene Schriften (`public/fonts/`: Figtree für Text, Marcellus für den Schriftzug). Keine Skripte, keine Cookies, nichts von fremden Servern. Impressum, Datenschutz, `/admin` und die Server-Funktionen sind davon nicht berührt.
+
+- **Store-Knöpfe:** in `src/site/stores.json` die Links eintragen. Leer = „Bald im App Store und bei Google Play“.
+- **Bilder neu erzeugen:** `npm install --no-save sharp qrcode puppeteer-core axe-core`, dann
+  1. nur bei neuen Web-Aufnahmen: `cd mobile && npx expo export --platform web --output-dir <ordner>`, danach `node store/tools/landing-shots.mjs <ordner>` (Notfallkarte, Messwerte, Versicherung, Hausapotheke, Vorsorge nach `raw/web/`),
+  2. `node store/tools/site-assets.mjs` (Bilder in AVIF und WebP nach `public/img/`, Favicons, Vorschaubild `public/og-image.png`, QR-Code),
+  3. `npm run build && node store/tools/check-site.mjs` (Screenshots bei 375 px und 1440 px, Barrierefreiheit mit axe, fremde Anfragen, Cookies).
+- **Symbol:** `brand/symbol.svg` (Ankh mit zwei Blättern, ohne Schriftzug) für Favicon, Fußzeile und Vorschaubild.
+- **QR-Code** auf `https://sanusankh.de` für das Anschreiben an Bestatter: `qr-code/sanusankh-de.png` (1200 px) und `.svg`.
+
 ## Was noch fehlt und von wem
 
 | Was | Von wem |

@@ -1,0 +1,627 @@
+/*
+ * Startseite sanusankh.de. Farben aus dem Logo (store/brand/logo.png), Schriften selbst eingebunden (public/fonts/),
+ * keine externen Schriften oder Skripte, keine Cookies.
+ * Kontraste (WCAG): Schrift #1A1A17 auf #FAF8F2 16:1 · #47443C auf #FAF8F2 9:1 · Schwarz auf Gold #E1A129 8,9:1 ·
+ * Gold #E1A129 auf Schwarz 8,9:1 · #F4EFE2 auf Schwarz 17:1 · Weiß auf Rot #D7263D 5:1 · Grün #26600C auf Weiß 7,6:1 ·
+ * Linien/Symbole #B47816 auf #FAF8F2 3,4:1 (für Grafik reichen 3:1). Gold nie für längere Texte auf hellem Grund.
+ */
+@font-face {
+  font-family: "Figtree";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/figtree-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/figtree-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/figtree-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/figtree-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Marcellus";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/marcellus-400.woff2") format("woff2");
+}
+
+:root {
+  /* Aus dem Logo abgenommen */
+  --black: #070807;
+  --black-soft: #0d0d0b;
+  --gold: #e1a129;
+  --gold-light: #f8c643;
+  --gold-shine: #fee762;
+  --gold-dark: #b47816;
+  --green: #26600c;
+  --green-light: #3e8505;
+  /* Ergänzt */
+  --red: #d7263d;
+  --paper: #faf8f2;
+  --paper-alt: #f2eee3;
+  --card: #ffffff;
+  --ink: #1a1a17;
+  --ink-muted: #47443c;
+  --line: #e4ddcb;
+  --on-dark: #f4efe2;
+  --on-dark-muted: #cfc8b6;
+  --radius: 16px;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Marcellus", "Palatino Linotype", Palatino, Georgia, serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--gold-dark);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: var(--gold-dark);
+}
+
+h3 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container.narrow {
+  max-width: 760px;
+}
+
+/* ---------- Zum Inhalt springen ---------- */
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 10;
+  padding: 12px 18px;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* ---------- Kopfbereich (schwarz) ---------- */
+.hero {
+  /* Flaches Schwarz wie im Logo, damit sich das Logo-Bild nicht als Kasten abhebt */
+  background: var(--black);
+  color: var(--on-dark);
+  padding: 12px 0 48px;
+}
+
+.hero :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--gold-light);
+}
+
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4px 16px 8px;
+  font-size: 17px;
+}
+
+.topnav a {
+  color: var(--on-dark);
+  text-decoration: none;
+  padding: 10px 2px;
+}
+
+.topnav a:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+}
+
+.hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 20px 0;
+  display: grid;
+  gap: 40px;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-logo {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 8px;
+  border-radius: 28px;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(46px, 13vw, 76px);
+  line-height: 1.1;
+  margin: 8px 0 4px;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+  /* Gold-Verlauf nur hier und im Logo */
+  background: linear-gradient(180deg, var(--gold-shine) 0%, var(--gold-light) 35%, var(--gold) 65%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .wordmark {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}
+
+.subtitle {
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0 0 16px;
+}
+
+.lead {
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--on-dark);
+  max-width: 34em;
+  margin: 0 auto 24px;
+}
+
+.stores {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.stores-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.stores-soon {
+  display: inline-block;
+  margin: 0;
+  padding: 14px 22px;
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  text-wrap: balance;
+  color: var(--gold-light);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stores-note {
+  margin: 0;
+  color: var(--on-dark-muted);
+  font-size: 17px;
+}
+
+/* ---------- Knöpfe ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 26px;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-gold {
+  background: var(--gold);
+  color: var(--black);
+  border: 2px solid var(--gold-dark);
+}
+
+.button-gold:hover {
+  background: var(--gold-light);
+}
+
+/* ---------- App-Bildschirme in hellen Rahmen ---------- */
+.phone {
+  margin: 0;
+  width: 260px;
+  padding: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  box-shadow: 0 12px 32px rgba(26, 26, 23, 0.1);
+}
+
+.phone img {
+  width: 100%;
+  aspect-ratio: 640 / 1231;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 21px;
+}
+
+.phone-hero {
+  background: var(--on-dark);
+  border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(225, 161, 41, 0.35), 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.paper {
+  margin: 0;
+  width: 100%;
+  max-width: 560px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(26, 26, 23, 0.1);
+}
+
+.paper figcaption {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Abschnitte ---------- */
+.section {
+  padding: 56px 0;
+}
+
+.section-alt {
+  background: var(--paper-alt);
+}
+
+.section-lead {
+  font-size: 21px;
+  color: var(--ink-muted);
+  margin-bottom: 32px;
+}
+
+.features {
+  display: grid;
+  gap: 56px;
+}
+
+.feature {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+}
+
+.feature-text {
+  max-width: 34em;
+  width: 100%;
+}
+
+.feature-text h3 {
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feature-text h3::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--green-light);
+}
+
+.feature-text p {
+  color: var(--ink-muted);
+}
+
+/* ---------- Deine Daten ---------- */
+.facts {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.facts li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.facts h3 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.facts p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--gold-dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Bestatter ---------- */
+.contact-box {
+  margin-top: 24px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--gold-dark);
+  border-radius: var(--radius);
+}
+
+.contact-box p {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.contact-box .button {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Fragen ---------- */
+.faq h3 {
+  font-size: 22px;
+  margin: 28px 0 6px;
+}
+
+.faq h3:first-child {
+  margin-top: 8px;
+}
+
+.faq p {
+  color: var(--ink-muted);
+}
+
+.badge-112 {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* ---------- Fußzeile (schwarz) ---------- */
+.footer {
+  background: var(--black);
+  color: var(--on-dark);
+  padding: 40px 0 48px;
+}
+
+.footer-inner {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+}
+
+.footer nav a {
+  color: var(--on-dark);
+  padding: 10px 2px;
+  text-decoration-color: var(--gold);
+}
+
+.footer-note {
+  margin: 0;
+  max-width: 34em;
+  color: var(--on-dark);
+}
+
+/* ---------- Breite Bildschirme ---------- */
+@media (min-width: 960px) {
+  body {
+    font-size: 20px;
+  }
+
+  .topnav {
+    justify-content: flex-end;
+  }
+
+  .hero {
+    padding-bottom: 72px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    gap: 64px;
+    padding-top: 24px;
+  }
+
+  .hero-logo {
+    width: 260px;
+    height: 260px;
+    margin: 0 0 8px;
+  }
+
+  .lead {
+    margin-left: 0;
+  }
+
+  .stores {
+    justify-items: start;
+  }
+
+  .phone {
+    width: 300px;
+  }
+
+  .phone-hero {
+    width: 320px;
+  }
+
+  .section {
+    padding: 88px 0;
+  }
+
+  .features {
+    gap: 88px;
+  }
+
+  .feature {
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    justify-items: start;
+    gap: 64px;
+  }
+
+  .feature:nth-child(even) {
+    grid-template-columns: 300px 1fr;
+  }
+
+  .feature:nth-child(even) .feature-text {
+    order: 2;
+  }
+
+  .feature-wide,
+  .feature-wide:nth-child(even) {
+    grid-template-columns: 1fr 560px;
+  }
+
+  .feature-wide .feature-text {
+    order: 0;
+  }
+
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-inner {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .footer nav {
+    justify-self: end;
+  }
+
+  .footer-note {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
