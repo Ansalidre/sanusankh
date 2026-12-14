@@ -76,7 +76,7 @@ function netlifyFunctionDev() {
 function storeButtons() {
   const escape = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const render = () => {
-    const raw = fs.readFileSync(path.resolve(here, "src/site/stores.json"), "utf8").replace(/^﻿/, "");
+    const raw = fs.readFileSync(path.resolve(here, "src/site/stores.json"), "utf8").replace(/^FEFF/, "");
     const { appStore = "", googlePlay = "" } = JSON.parse(raw);
     const links = [
       [appStore, "Laden im App Store"],
